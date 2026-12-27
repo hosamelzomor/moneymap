@@ -5180,6 +5180,10 @@ function renderVehicles(){
       <div class="stats" style="margin-top:8px;">
         <span>${LANG==='ar'?'العداد':'Odometer'}</span><span class="num">${odo!=null? fmtMoney(odo)+' km' : '—'}${v.manualOdometerKm!=null?` <span class="tag" title="${tt('قراءة يدوية — مش من آخر معاملة','Manual reading — not from the last transaction')}" style="font-size:11.5px;">${tt('يدوي','manual')}</span>`:''}</span>
       </div>
+      <div style="display:flex;gap:6px;align-items:center;margin-top:6px;">
+        <input type="number" step="1" data-manual-odo="${v.id}" value="${v.manualOdometerKm!=null?v.manualOdometerKm:''}" placeholder="${tt('قراءة عداد يدوية (كم) — فاضية = من آخر معاملة','Manual odometer (km) — blank = last transaction')}" style="flex:1;min-width:0;background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:7px 8px;">
+        <button class="btn secondary sm" data-save-odo="${v.id}">${tt('حفظ','Save')}</button>
+      </div>
       ${fuelStatus ? `<div class="stats" style="margin-top:4px;">
         <span>${LANG==='ar'?'⛽ مدى الوقود':'⛽ Fuel range'}</span><span class="num" style="color:${fuelStatus.overdue?'var(--negative)':(fuelStatus.remaining<=100?'var(--warning)':'var(--positive)')}">${fuelStatus.overdue?(LANG==='ar'?'الوقود قد نفد':'Likely empty'):(fmtMoney(fuelStatus.remaining)+(LANG==='ar'?' كم متبقية':' km left'))}</span>
       </div>` : ''}
@@ -5224,6 +5228,13 @@ document.getElementById('view-vehicles').addEventListener('click', e=>{
   const viewId = e.target.dataset.viewVehicle;
   const editVehId = e.target.dataset.editVehicle;
   const delId = e.target.dataset.delVehicle;
+  if(e.target.dataset.saveOdo){
+    var inp=document.querySelector('[data-manual-odo="'+e.target.dataset.saveOdo+'"]');
+    var veh=vehicleById(e.target.dataset.saveOdo);
+    if(veh&&inp){ veh.manualOdometerKm=inp.value!==''?Number(inp.value):null; saveDB(); renderAll();
+      toast(LANG==='ar'?'اتحفظت قراءة العداد':'Odometer reading saved'); }
+    return;
+  }
   if(e.target.dataset.addVlog) return openModal('vehicle-log', {vehicleId: e.target.dataset.addVlog});
   if(viewId) return openModal('vehicle-detail', {vehicleId: viewId});
   if(editVehId) return openModal('vehicle-edit', {vehicleId: editVehId});
