@@ -1205,6 +1205,21 @@
     body .settings-panel,body .notify-panel{top:98px !important;}
   }
 
+  /* Desktop density: less unused space (2026-12-27) */
+  @media (min-width:761px){
+    .content{padding:18px 24px 40px;max-width:1180px;}
+    .topbar{margin-bottom:14px;}
+    .card{padding:14px 16px;}
+    .grid{gap:10px;}
+    .dash-top,.dash-strip{gap:10px;margin-bottom:10px;}
+    .dash-month{padding:12px 14px;gap:10px;}
+    .section-title{margin:16px 0 8px;}
+    table td,table th{padding:7px 10px;}
+    .f16-panel{padding:14px 16px;margin-top:12px;}
+    #rep-filter-bar .field{max-width:340px;}
+    input[data-fx]{direction:ltr !important;text-align:left !important;}
+  }
+
   /* Dashboard first row: Current Balance + Free Money side by side (2026-12-27) */
   .dash-top{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
   .dash-top .card{padding:16px;min-width:0;margin-bottom:0;}
@@ -1575,7 +1590,7 @@
         <button class="btn" data-open-modal="vehicle">+ New Vehicle</button>
       </div>
       <div style="margin-bottom:14px;">
-        <label id="veh-fuel-price-label" style="display:block;margin-bottom:6px;">⛽ Fuel Prices (EGP / liter)</label>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;"><label id="veh-fuel-price-label">⛽ Fuel Prices (EGP / liter)</label><button type="button" class="btn secondary sm" id="btn-fuel-current">⛽ الأسعار الحالية في مصر</button></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <div class="field" style="margin:0;flex:1;min-width:110px;"><label data-fuel-lbl="80">80</label><input type="number" step="0.01" min="0" data-fuel-price-type="80" placeholder="—"></div>
           <div class="field" style="margin:0;flex:1;min-width:110px;"><label data-fuel-lbl="92">92</label><input type="number" step="0.01" min="0" data-fuel-price-type="92" placeholder="24.25"></div>
@@ -3774,7 +3789,7 @@ function renderAccounts(){
     <tr>
       <td class="td-date" data-label="">${r.currency}${r.currency==='EGP' ? ' <span class="tag">base</span>' : ''}</td>
       <td class="amt" data-label="${t('th_rate_egp')}">
-        <input type="number" step="0.0001" value="${r.currency==='EGP' ? 1 : r.rateToEGP}" data-fx="${r.currency}" ${r.currency==='EGP' ? 'disabled title="' + tt('الجنيه هو العملة الأساسية وسعره ثابت ١','EGP is the base currency, fixed at 1') + '"' : ''}
+        <input dir="ltr" type="number" step="0.0001" value="${r.currency==='EGP' ? 1 : r.rateToEGP}" data-fx="${r.currency}" ${r.currency==='EGP' ? 'disabled title="' + tt('الجنيه هو العملة الأساسية وسعره ثابت ١','EGP is the base currency, fixed at 1') + '"' : ''}
           style="width:120px;min-height:40px;background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:9px 8px;text-align:right;font-family:var(--font-mono);">
       </td>
     </tr>`).join('');
@@ -5166,6 +5181,12 @@ function renderVehicles(){
   }).join('');
   renderVehicleLogsPanel();
 }
+document.getElementById('btn-fuel-current')?.addEventListener('click', ()=>{
+  // Latest official Egypt fuel prices (Dec 2026 pricing committee):
+  DB.fuelPrices = {'80':22.75,'92':24.50,'95':26.50,'diesel':22.50};
+  saveDB(); renderAll();
+  toast(LANG==='ar'?'اتكتبت أسعار البنزين الحالية في مصر (ديسمبر ٢٠٢٦) — تقدر تعدل أي سعر يدوي':'Current Egypt fuel prices filled (Dec 2026) — edit any price manually');
+});
 document.querySelectorAll('[data-fuel-price-type]').forEach(inp=>{
   inp.addEventListener('change', e=>{
     const val = Number(e.target.value);
