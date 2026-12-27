@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="manifest" href="manifest.json?v=4">
+<link rel="manifest" href="manifest.json?v=5">
 <meta name="theme-color" content="#0B0E14">
 <link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="icon-192.png?v=1" type="image/png" sizes="192x192">
@@ -9617,7 +9617,7 @@ document.getElementById('guide-tabs')?.addEventListener('click', e => {
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js?v=52').then(function (reg) {
+    navigator.serviceWorker.register('sw.js?v=53').then(function (reg) {
       if (reg && reg.update) reg.update().catch(function () {});
     }).catch(function () {});
   });
@@ -9625,8 +9625,8 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('controllerchange', function () {
     if (__mmSwReloaded) return; __mmSwReloaded = true;
     try {
-      if (sessionStorage.getItem('moneymap_sw_reloaded') === '52') return;
-      sessionStorage.setItem('moneymap_sw_reloaded', '52');
+      if (sessionStorage.getItem('moneymap_sw_reloaded') === '53') return;
+      sessionStorage.setItem('moneymap_sw_reloaded', '53');
     } catch (e) {}
     location.reload();
   });
@@ -10198,16 +10198,16 @@ function showLock(){
   // animation, no overlay above it, direct handlers attached at creation.
   var keys='';
   ['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(function(k){
-    keys+=k?'<button type="button" class="f16-key" data-k="'+k+'">'+k+'</button>':'<span></span>';
+    keys+=k?'<button type="button" class="f16-key" data-k="'+k+'" onclick="window.__mmLockKey&&window.__mmLockKey(\''+k+'\')">'+k+'</button>':'<span></span>';
   });
   el.innerHTML='<div class="f16-lockbox"><h2>🔒 MoneyMap</h2>'+
    '<p>'+T('اكتب الرقم السري للفتح','Enter your PIN to unlock')+'</p>'+
    '<div id="f16-dots" aria-live="polite" style="font-size:30px;letter-spacing:8px;min-height:44px"></div>'+
    '<div class="f16-pad">'+keys+'</div>'+
-   '<div class="f16-row" style="justify-content:center"><button type="button" class="btn" id="f16-unlock">'+T('فتح','Unlock')+'</button></div>'+
-   (bioEnabled?'<div class="f16-row" style="justify-content:center;margin-top:6px"><button type="button" class="btn" id="f16-bio">👆 '+T('الفتح بالبصمة','Unlock with fingerprint')+'</button></div>':'')+
+   '<div class="f16-row" style="justify-content:center"><button type="button" class="btn" id="f16-unlock" onclick="window.__mmLockUnlock&&window.__mmLockUnlock()">'+T('فتح','Unlock')+'</button></div>'+
+   (bioEnabled?'<div class="f16-row" style="justify-content:center;margin-top:6px"><button type="button" class="btn" id="f16-bio" onclick="window.__mmLockBio&&window.__mmLockBio()">👆 '+T('الفتح بالبصمة','Unlock with fingerprint')+'</button></div>':'')+
    '<p id="f16-lock-msg" aria-live="polite"></p>'+
-   '<p style="font-size:11px;opacity:.55">v52</p></div>';
+   '<p style="font-size:11px;opacity:.55">v53</p></div>';
   document.body.appendChild(el);
   var pin='',attemptCount=0,lockoutUntil=0,bioInFlight=false,bioAbort=null,bioWatchdog=null;
   function msgEl(){return document.getElementById('f16-lock-msg');}
@@ -10237,16 +10237,15 @@ function showLock(){
       msg.textContent=T('الرقم غلط','Wrong PIN')+(delay?T(' — القفل مؤقتًا ',' — locked for ')+(delay/1000)+T(' ثانية','s'):'');
     }
   }
-  el.querySelectorAll('.f16-key').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var k=btn.getAttribute('data-k');
-      if(k==='⌫')pin=pin.slice(0,-1);
-      else if(pin.length<12)pin+=k;
-      drawDots();
-      if(msgEl())msgEl().textContent='';
-    });
-  });
-  document.getElementById('f16-unlock').addEventListener('click',tryUnlock);
+  // Inline onclick handlers (v53): bound in the generated HTML itself,
+  // so taps work even if later init code hiccups.
+  window.__mmLockKey=function(k){
+    if(k==='⌫')pin=pin.slice(0,-1);
+    else if(pin.length<12)pin+=k;
+    drawDots();
+    if(msgEl())msgEl().textContent='';
+  };
+  window.__mmLockUnlock=function(){tryUnlock();};
   el.addEventListener('keydown',function(e){
     if(/^[0-9]$/.test(e.key)&&pin.length<12){pin+=e.key;drawDots();}
     else if(e.key==='Backspace'){pin=pin.slice(0,-1);drawDots();}
@@ -10278,8 +10277,7 @@ function showLock(){
       stopBiometric(T('ما تمتش البصمة، استخدم الرقم السري أو حاول تاني','Biometric did not complete — use your PIN or try again'));
     });
   }
-  var bioBtn=document.getElementById('f16-bio');
-  if(bioBtn)bioBtn.addEventListener('click',tryBiometric);
+  window.__mmLockBio=function(){tryBiometric();};
 }
 async function registerBiometric(){
   if(!window.PublicKeyCredential)throw new Error('unsupported');
@@ -10857,6 +10855,7 @@ window.MM16={requiredIncome:requiredIncome,forecast:forecast,zakatCalc:zakatCalc
 
   function enterView(view){
     if(!view) return;
+    lastEntered = view.id;
     var order = navOrder();
     var name = view.id.replace('view-','');
     var rtl = document.documentElement.dir === 'rtl';
@@ -10873,12 +10872,23 @@ window.MM16={requiredIncome:requiredIncome,forecast:forecast,zakatCalc:zakatCalc
     scanNumbers(view);
   }
 
-  /* view switches (showView toggles .active) */
+  /* view switches (showView toggles .active).
+     ROOT-CAUSE FIX (2026-12-27 v53): enterView() itself toggles the
+     mm-view-enter class on the view, which re-triggered this observer,
+     which called enterView again — an infinite microtask loop that
+     pegged the main thread and made every tap on the phone dead
+     (lock screen included). Guard: only react when the active view
+     actually changed, and never re-enter for our own class toggle. */
+  var lastEntered = null;
   var viewObs = new MutationObserver(function(muts){
     muts.forEach(function(mu){
       var v = mu.target;
       if(v.classList && v.classList.contains('view') && v.classList.contains('active')){
+        if(lastEntered === v.id) return;
+        lastEntered = v.id;
         enterView(v);
+      } else if(v.classList && v.classList.contains('view') && lastEntered === v.id){
+        lastEntered = null;
       }
     });
   });
