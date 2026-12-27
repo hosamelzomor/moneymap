@@ -5120,6 +5120,24 @@ function _renderReportsInner(){
 
 /* ---------------------------- RENDER: VEHICLES ---------------------------- */
 function renderVehicles(){
+  // Reorganized 2026-12-27: vehicle cards first, fuel prices folded below,
+  // logs always visible under the cards (no subtab).
+  (function(){
+    var sub=document.getElementById('veh-subtab-group'); if(sub)sub.style.display='none';
+    var logs=document.getElementById('veh-logs-panel'); if(logs)logs.style.display='block';
+    var cards=document.getElementById('veh-cards-panel');
+    var fuelBtn=document.getElementById('btn-fuel-current');
+    if(cards&&fuelBtn&&!document.getElementById('veh-fuel-fold')){
+      var fuelBlock=fuelBtn.closest('div').parentElement;
+      var fold=document.createElement('details'); fold.id='veh-fuel-fold';
+      fold.style.cssText='margin:14px 0;border:1px solid var(--border);border-radius:10px;padding:10px 14px;';
+      var sum=document.createElement('summary');
+      sum.style.cssText='cursor:pointer;font-weight:700;';
+      sum.textContent=(typeof LANG!=='undefined'&&LANG==='ar')?'⛽ أسعار الوقود':'⛽ Fuel prices';
+      fold.appendChild(sum); fold.appendChild(fuelBlock);
+      cards.after(fold);
+    }
+  })();
   document.querySelectorAll('[data-fuel-price-type]').forEach(inp=>{
     const p = DB.fuelPrices ? DB.fuelPrices[inp.dataset.fuelPriceType] : null;
     inp.value = p!=null ? p : '';
@@ -5173,6 +5191,7 @@ function renderVehicles(){
       </div>` : ''}
       ${docsCount? `<div class="meta" style="margin-top:8px;">${tt(`${docsCount} مستند متابَع`, `${docsCount} document${docsCount===1?'':'s'} tracked`)}</div>` : ''}
       <div class="actions">
+        <button class="btn sm" data-add-vlog="${v.id}">⛽ ${tt('تسجيل تفويلة / صيانة','Log fuel / service')}</button>
         <button class="btn secondary sm" data-view-vehicle="${v.id}">${t('veh_view_log')}</button>
         <button class="btn ghost sm" data-edit-vehicle="${v.id}">${t('veh_btn_edit')}</button>
         <button class="btn ghost sm" data-del-vehicle="${v.id}">${t('veh_btn_delete')}</button>
@@ -5199,6 +5218,7 @@ document.getElementById('view-vehicles').addEventListener('click', e=>{
   const viewId = e.target.dataset.viewVehicle;
   const editVehId = e.target.dataset.editVehicle;
   const delId = e.target.dataset.delVehicle;
+  if(e.target.dataset.addVlog) return openModal('vehicle-log', {vehicleId: e.target.dataset.addVlog});
   if(viewId) return openModal('vehicle-detail', {vehicleId: viewId});
   if(editVehId) return openModal('vehicle-edit', {vehicleId: editVehId});
   if(delId){
