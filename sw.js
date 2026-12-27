@@ -2,8 +2,8 @@
    HTML is network-first so updates always win when online;
    the cache is only an offline fallback. Cross-origin requests
    (Google Drive / OAuth / fonts) are never intercepted or cached. */
-const CACHE = 'fintrack-public-shell-v59';
-const SHELL = ['./index.html', './manifest.json?v=11', './icon.svg?v=2',
+const CACHE = 'fintrack-public-shell-v60';
+const SHELL = ['./index.html', './manifest.json?v=12', './icon.svg?v=2',
   './icon-192.png?v=1', './icon-512.png?v=1', './icon-maskable-192.png?v=1',
   './icon-maskable-512.png?v=1', './apple-touch-icon.png?v=1'];
 
@@ -30,7 +30,7 @@ self.addEventListener('fetch', (event) => {
   const isHTML = req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/');
   // Manifest/icons network-first too: cache-first kept serving the old logo
   // after rebrands (2026-12-26 bug). Cache is only the offline fallback.
-  const isBrand = /\/(manifest\.json|icon\.svg|og-image\.svg|icon(-maskable)?-(192|512)\.png|apple-touch-icon\.png)$/.test(url.pathname);
+  const isBrand = /\/(manifest\.json|icon\.svg|og-image\.svg|revoked\.json|revoked\.json|revoked\.json|icon(-maskable)?-(192|512)\.png|apple-touch-icon\.png)$/.test(url.pathname);
   if (isHTML || isBrand) {
     // Network-first: a fresh version always wins when online.
     event.respondWith(
