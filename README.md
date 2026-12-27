@@ -25,6 +25,15 @@ offline.
   **your own** Google Drive (an existing legacy `fintrack-data.json` keeps being used), with the `drive.file` permission only (the file
   the app itself created). The system owner cannot access your data.
 
+## الأمان والخصوصية — Security & privacy
+
+- بياناتك على جهازك، ولو فعّلت المزامنة ففي ملف واحد داخل Google Drive بتاعك انت. مفيش تتبع ولا تحليلات ولا إعلانات، والاتصالات الخارجية لأسعار الدهب والفضة والصرف والخطوط وGoogle بس، من غير أي بيانات مالية.
+- صلاحية Drive هي `drive.file` فقط (الملف اللي أنشأه التطبيق نفسه)، وتقدر تقطع الاتصال وإلغاء الصلاحية من داخل النظام.
+- القفل بالرقم السري/البصمة شاشة خصوصية للواجهة، مش تشفير للبيانات نفسها. النسخ المستوردة بتتفحص قبل حفظها، وملف النسخة الاحتياطية فيه كل بياناتك فاحفظه في مكان آمن.
+- Your data stays on your device, and with sync enabled, in a single file in your own Google Drive. No tracking, analytics, or ads; external connections are only for gold/silver/FX prices, fonts, and Google, with no financial data sent.
+- The Drive permission is `drive.file` only (the file the app created itself), and you can disconnect and revoke it inside the app.
+- The PIN/biometric lock is a privacy screen for the interface, not encryption of the data itself. Imported backups are validated before saving, and the backup file contains all your data, so keep it somewhere safe.
+
 ## الاستخدام — Usage
 
 افتح رابط النظام من المتصفح، وهيقابلك معالج إعداد البداية: حساباتك وأرصدتها الافتتاحية، اللي ليك واللي عليك ولمين، وبنود الدخل والمصاريف وفروعها. كل خطوة قابلة للتخطي، وتقدر تعيد فتح المعالج من دليل الاستخدام.

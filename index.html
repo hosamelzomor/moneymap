@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://xaus.com https://api.gold-api.com https://open.er-api.com; frame-src https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="manifest" href="manifest.json?v=9">
+<link rel="manifest" href="manifest.json?v=10">
 <meta name="theme-color" content="#0B0E14">
 <link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="icon-192.png?v=1" type="image/png" sizes="192x192">
@@ -1350,8 +1352,8 @@
       en: {'guide-content-reports': '<div class="g-section-title">📈 Reports</div><p class="g-p">The Reports page gives you an analytical view of your spending and income, with filtering by period and category.</p><div class="g-section-title">Available Filters</div><div class="g-table-wrap"><table><thead><tr><th>Filter</th><th>Options</th></tr></thead><tbody><tr><td><strong>Period</strong></td><td>All time / This year / Last 6 months / Last 3 months / This month / Custom</td></tr><tr><td><strong>Category</strong></td><td>Multi-select tree list — parent or sub-categories</td></tr></tbody></table></div><div class="g-section-title">What You See in Reports</div><div class="g-card"><div class="g-card-body">📊 <strong>Monthly chart:</strong> Bar/line chart of spending month by month<br><br>🗂️ <strong>Category table:</strong> Total per category for the current month + the full period<br><br>📅 <strong>Monthly breakdown:</strong> Total spending month by month, in descending order</div></div><div class="g-section-title">Tips for Reports</div><div class="g-card"><div class="g-card-body">📊 Filter by a single category to see its spending precisely<br>📅 Pick the last 3 months to see your spending trend<br>🎯 Compare reports against budgets for full control over spending</div></div><div class="g-section-title">Report insights</div><p class="g-p">Beyond the monthly chart, category table and monthly breakdown, Reports include a Where your money went section splitting spending into fixed and variable by each branch setting in the category edit form, plus income, expenses and net month by month. Tapping any figure or category opens the transactions behind it. The chart toggles between bars and line, filters cover period (all time, this year, last 6 or 3 months, this month, or a custom from/to range) and multi-select category tree, and clear filters restores the full view.</p><div class="g-section-title">🔮 Month-end forecast</div><p class="g-p">The Month-end forecast line inside the Free Money card on the dashboard estimates where you will end the month: current balance + upcoming recurring minus commitments due this month minus your average daily spend over the remaining days; tap it to expand each component.</p><div class="g-section-title">💼 What should your income be?</div><p class="g-p">A summary card on the dashboard under the month cards; tap it for full details. Computed from your complete recorded months: at least 3, and up to the last 12 when available, weighted toward the recent ones (last 3 months weight 3, next 3 weight 2, older weight 1) so seasonality smooths out without the distant past outweighing the present. A month counts as recorded if it has income or expenses. Under the number you will see Based on the last X months with the exact count used: Survival income (fixed essentials + commitments), Same-lifestyle income (your actual average spending + fixed commitments), and Comfortable income (same lifestyle while saving 20% of income). Large seasonal expenses like licence and school are provisioned over 12 months instead of landing at once, and the result is compared with your recorded income: coverage percentage and monthly gap or surplus. With fewer than 3 recorded months it says Still collecting data with your progress, no made-up number. A large gap triggers a monthly bell nudge.</p>'}
     },
     drive: {
-      ar: {'guide-content-drive': '<div class="g-section-title">☁️ ربط Google Drive بضغطة واحدة</div><p class="g-p">بياناتك بتتسجل على جهازك. ربط Drive اختياري، وفايدته المزامنة بين أجهزتك ونسخة احتياطية دايمًا موجودة.</p><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">دوس زرار الإعدادات ⚙️ فوق، وبعدين ربط Google Drive 🔗</div><div class="g-step-desc">زرار الربط موجود جوه قائمة الإعدادات ⚙️ اللي فوق.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">وافق في نافذة Google</div><div class="g-step-desc">اختار حسابك ووافق على صلاحية واحدة بس: رؤية وتعديل الملفات اللي أنشأها التطبيق نفسه.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">خلاص، اتربط ✓</div><div class="g-step-desc">بيتنشأ ملف <code>moneymap-data.json</code> في Drive بتاعك انت، وكل تغيير بعد كده بيتزامن تلقائيًا. ولو عندك من قبل ملف <code>fintrack-data.json</code> من النسخة القديمة، النظام هيكمل مزامنة عليه زي ما هو من غير ما يعمل ملف جديد.</div></div></div></div><div class="g-callout tip">✓ النظام بيشوف ملف البيانات بتاعه بس، مش أي ملفات تانية في Drive بتاعك.</div><div class="g-section-title">مؤشرات حالة الـ Sync</div><div class="g-card"><div class="g-card-body">🟢 <strong>Google Drive: synced</strong> — كل حاجة متزامنة<br>🟡 <strong>Google Drive: syncing…</strong> — بيرفع دلوقتي<br>🔴 <strong>Google Drive: sync error</strong> — في مشكلة (تحقق من الانترنت)<br>⚪ <strong>Google Drive: not connected</strong> — مش مربوط بـ Drive</div></div><div class="g-section-title">أسئلة شائعة</div><div class="g-faq"><div class="g-faq-item"><div class="g-faq-q">بياناتي بتروح فين؟</div><div class="g-faq-a">على جهازك، ولو ربطت Drive ففي ملف واحد في Drive بتاعك انت. مفيش سيرفر بيستقبل بياناتك.</div></div><div class="g-faq-item"><div class="g-faq-q">صاحب النظام يقدر يشوف بياناتي؟</div><div class="g-faq-a">لا. ملف البيانات في حسابك انت، والنظام بيطلب صلاحية <code>drive.file</code> فقط، يعني الملف اللي أنشأه هو بس.</div></div><div class="g-faq-item"><div class="g-faq-q">إيه اللي بيحصل لو انقطع الانترنت؟</div><div class="g-faq-a">النظام بيكمل شغلك عادي وبياناتك بتتحفظ محليًا، والمزامنة بتتم تلقائيًا لما النت يرجع.</div></div><div class="g-faq-item"><div class="g-faq-q">النافذة مش بتظهر لما أضغط زرار الربط</div><div class="g-faq-a">المتصفح غالبًا بيمنع النوافذ المنبثقة. اسمح لـ MoneyMap بفتح النوافذ المنبثقة من إعدادات المتصفح وحاول تاني.</div></div></div><div class="g-section-title">🔒 الخصوصية</div><p class="g-p">MoneyMap بيشتغل بالكامل على جهازك. بياناتك المالية بتتسجل في متصفحك، ولو فعّلت مزامنة Drive بتتسجل كمان في ملف واحد داخل Google Drive الخاص بيك. لا يوجد سيرفر تابع لصاحب النظام يستقبل بياناتك أو يخزنها، وصاحب النظام لا يستطيع الوصول إليها. تقدر في أي وقت تقطع اتصال Drive من داخل النظام، أو تمسح بياناتك من جهازك وDrive بتاعك بنفسك. للتواصل: <a href="mailto:hosam.elzomor@gmail.com">hosam.elzomor@gmail.com</a></p><div class="g-section-title">المزامنة والتعارض والتحكم اليدوي</div><p class="g-p">بعد الربط، كل تغيير بيتزامن تلقائيًا، ولما تفتح النظام ونسخة Drive أحدث وانت معندكش تغييرات محلية غير متزامنة، بيجلبها لوحده ويقولك «اتحدّثت بياناتك من Drive تلقائيًا». لو فيه تغييرات محلية لسه ما اتزامنتش ونسخة Drive أحدث، بيظهر تحذير تعارض بدل ما يمسح شغلك، وانت تختار. من نافذة المزامنة (زرار الإعدادات ⚙️ فوق، وبعدين ربط Google Drive) تقدر تعمل «⬇ جلب من Drive» أو «⬆ رفع على Drive» يدويًا، وتقطع الاتصال في أي وقت. خلي بالك: تصدير واستيراد النسخة الاحتياطية في الإعدادات دول ملف نسخة احتياطية، مش Drive. وفيه إعداد متقدم اختياري لو عايز تستخدم OAuth Client ID خاص بيك بدل الافتراضي. مؤشر الحالة فوق بيوريك متزامن أو بيزامن أو فيه خطأ أو تعارض أو تغييرات غير متزامنة، مع وقت آخر مزامنة.</p>'},
-      en: {'guide-content-drive': '<div class="g-section-title">☁️ Connect Google Drive in one tap</div><p class="g-p">Your data is saved on your device. Connecting Drive is optional; it adds sync across your devices and an always-on backup.</p><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">Tap Settings ⚙️ at the top, then Connect Google Drive 🔗</div><div class="g-step-desc">The Connect button is inside the Settings ⚙️ menu at the top.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">Approve in the Google window</div><div class="g-step-desc">Pick your account and approve a single permission: view and edit only the files this app created.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">Done ✓</div><div class="g-step-desc">A <code>moneymap-data.json</code> file is created in YOUR Drive, and every change syncs automatically from then on. If you already have a <code>fintrack-data.json</code> from the old version, the app keeps syncing that same file instead of creating a new one.</div></div></div></div><div class="g-callout tip">✓ The app can only see its own data file — never any other files in your Drive.</div><div class="g-section-title">Sync status indicators</div><div class="g-card"><div class="g-card-body">🟢 <strong>Google Drive: synced</strong> — everything is in sync<br>🟡 <strong>Google Drive: syncing…</strong> — uploading now<br>🔴 <strong>Google Drive: sync error</strong> — something is wrong (check your connection)<br>⚪ <strong>Google Drive: not connected</strong> — Drive is not linked</div></div><div class="g-section-title">FAQ</div><div class="g-faq"><div class="g-faq-item"><div class="g-faq-q">Where does my data go?</div><div class="g-faq-a">On your device, and if you connect Drive, in a single file in your own Drive. No server receives your data.</div></div><div class="g-faq-item"><div class="g-faq-q">Can the system owner see my data?</div><div class="g-faq-a">No. The data file lives in your account, and the app only requests the <code>drive.file</code> permission — its own file only.</div></div><div class="g-faq-item"><div class="g-faq-q">What happens if the internet drops?</div><div class="g-faq-a">The app keeps working and saves locally; sync resumes automatically when you are back online.</div></div><div class="g-faq-item"><div class="g-faq-q">The Google window does not appear</div><div class="g-faq-a">Your browser is probably blocking popups. Allow popups for MoneyMap in your browser settings and try again.</div></div></div><div class="g-section-title">🔒 Privacy</div><p class="g-p">MoneyMap runs entirely on your device. Your financial data is stored in your browser, and if you enable Drive sync, also in a single file inside your own Google Drive. There is no server run by the system owner that receives or stores your data, and the owner cannot access it. You can disconnect Drive inside the app at any time, or delete your data from your device and your Drive yourself. Contact: <a href="mailto:hosam.elzomor@gmail.com">hosam.elzomor@gmail.com</a></p><div class="g-section-title">Sync, conflicts and manual control</div><p class="g-p">After connecting, every change syncs automatically, and when you open the app with a newer Drive copy and no unsynced local changes, it pulls it by itself and tells you your data was updated from Drive. If you have unsynced local changes and Drive is newer, a conflict warning appears instead of overwriting your work, and you choose. From the sync window (Settings ⚙️ at the top, then Connect Google Drive) you can Force Pull from Drive or Force Push to Drive manually, and disconnect at any time. Note: export and import in Settings handle a backup file, they are not Drive. An optional advanced setting lets you use your own OAuth Client ID instead of the built-in one. The status indicator at the top shows synced, syncing, error, conflict or unsynced changes, with the last sync time.</p>'}
+      ar: {'guide-content-drive': '<div class="g-section-title">☁️ ربط Google Drive بضغطة واحدة</div><p class="g-p">بياناتك بتتسجل على جهازك. ربط Drive اختياري، وفايدته المزامنة بين أجهزتك ونسخة احتياطية دايمًا موجودة.</p><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">دوس زرار الإعدادات ⚙️ فوق، وبعدين ربط Google Drive 🔗</div><div class="g-step-desc">زرار الربط موجود جوه قائمة الإعدادات ⚙️ اللي فوق.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">وافق في نافذة Google</div><div class="g-step-desc">اختار حسابك ووافق على صلاحية واحدة بس: رؤية وتعديل الملفات اللي أنشأها التطبيق نفسه.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">خلاص، اتربط ✓</div><div class="g-step-desc">بيتنشأ ملف <code>moneymap-data.json</code> في Drive بتاعك انت، وكل تغيير بعد كده بيتزامن تلقائيًا. ولو عندك من قبل ملف <code>fintrack-data.json</code> من النسخة القديمة، النظام هيكمل مزامنة عليه زي ما هو من غير ما يعمل ملف جديد.</div></div></div></div><div class="g-callout tip">✓ النظام بيشوف ملف البيانات بتاعه بس، مش أي ملفات تانية في Drive بتاعك.</div><div class="g-section-title">مؤشرات حالة الـ Sync</div><div class="g-card"><div class="g-card-body">🟢 <strong>Google Drive: synced</strong> — كل حاجة متزامنة<br>🟡 <strong>Google Drive: syncing…</strong> — بيرفع دلوقتي<br>🔴 <strong>Google Drive: sync error</strong> — في مشكلة (تحقق من الانترنت)<br>⚪ <strong>Google Drive: not connected</strong> — مش مربوط بـ Drive</div></div><div class="g-section-title">أسئلة شائعة</div><div class="g-faq"><div class="g-faq-item"><div class="g-faq-q">بياناتي بتروح فين؟</div><div class="g-faq-a">على جهازك، ولو ربطت Drive ففي ملف واحد في Drive بتاعك انت. مفيش سيرفر بيستقبل بياناتك.</div></div><div class="g-faq-item"><div class="g-faq-q">صاحب النظام يقدر يشوف بياناتي؟</div><div class="g-faq-a">لا. ملف البيانات في حسابك انت، والنظام بيطلب صلاحية <code>drive.file</code> فقط، يعني الملف اللي أنشأه هو بس.</div></div><div class="g-faq-item"><div class="g-faq-q">إيه اللي بيحصل لو انقطع الانترنت؟</div><div class="g-faq-a">النظام بيكمل شغلك عادي وبياناتك بتتحفظ محليًا، والمزامنة بتتم تلقائيًا لما النت يرجع.</div></div><div class="g-faq-item"><div class="g-faq-q">النافذة مش بتظهر لما أضغط زرار الربط</div><div class="g-faq-a">المتصفح غالبًا بيمنع النوافذ المنبثقة. اسمح لـ MoneyMap بفتح النوافذ المنبثقة من إعدادات المتصفح وحاول تاني.</div></div></div><div class="g-section-title">🔒 الخصوصية</div><p class="g-p">MoneyMap بيشتغل بالكامل على جهازك. بياناتك المالية بتتسجل في متصفحك، ولو فعّلت مزامنة Drive بتتسجل كمان في ملف واحد داخل Google Drive الخاص بيك. لا يوجد سيرفر تابع لصاحب النظام يستقبل بياناتك أو يخزنها، وصاحب النظام لا يستطيع الوصول إليها. تقدر في أي وقت تقطع اتصال Drive من داخل النظام، أو تمسح بياناتك من جهازك وDrive بتاعك بنفسك. للتواصل: <a href="mailto:hosam.elzomor@gmail.com">hosam.elzomor@gmail.com</a></p><div class="g-section-title">المزامنة والتعارض والتحكم اليدوي</div><p class="g-p">بعد الربط، كل تغيير بيتزامن تلقائيًا، ولما تفتح النظام ونسخة Drive أحدث وانت معندكش تغييرات محلية غير متزامنة، بيجلبها لوحده ويقولك «اتحدّثت بياناتك من Drive تلقائيًا». لو فيه تغييرات محلية لسه ما اتزامنتش ونسخة Drive أحدث، بيظهر تحذير تعارض بدل ما يمسح شغلك، وانت تختار. من نافذة المزامنة (زرار الإعدادات ⚙️ فوق، وبعدين ربط Google Drive) تقدر تعمل «⬇ جلب من Drive» أو «⬆ رفع على Drive» يدويًا، وتقطع الاتصال في أي وقت. خلي بالك: تصدير واستيراد النسخة الاحتياطية في الإعدادات دول ملف نسخة احتياطية، مش Drive. وفيه إعداد متقدم اختياري لو عايز تستخدم OAuth Client ID خاص بيك بدل الافتراضي. مؤشر الحالة فوق بيوريك متزامن أو بيزامن أو فيه خطأ أو تعارض أو تغييرات غير متزامنة، مع وقت آخر مزامنة.</p><div class="g-section-title">🛡️ الأمان والخصوصية</div><p class="g-p">بياناتك المالية بتتسجل على جهازك في المتصفح، ولو فعّلت المزامنة بتتسجل كمان في ملف واحد داخل Google Drive بتاعك انت. مفيش سيرفر تابع لصاحب النظام بيستقبل بياناتك أو يخزنها، وصاحب النظام ما يقدرش يوصلها.</p><div class="g-card"><div class="g-card-body">🚫 <strong>مفيش تتبع ولا تحليلات:</strong> النظام ما بيستخدمش أدوات تتبع أو إعلانات أو تحليلات استخدام.<br>🌐 <strong>اتصالات خارجية محدودة:</strong> أسعار الدهب والفضة والصرف والخطوط وGoogle لتسجيل الدخول والمزامنة بس، وكلها من غير أي بيانات مالية من عندك.<br>🔑 <strong>صلاحية Drive الأضيق:</strong> النظام بيطلب صلاحية <code>drive.file</code> فقط، يعني يقدر يشوف ويعدّل الملف اللي أنشأه هو بس، مش أي ملفات تانية في Drive بتاعك. وتقدر تقطع الاتصال وإلغاء الصلاحية من داخل النظام في أي وقت.<br>🔒 <strong>القفل شاشة خصوصية، مش تشفير:</strong> الرقم السري والبصمة بيمنعوا فتح الواجهة على الجهاز، لكنهم ما بيشفّروش البيانات نفسها. الرقم الجديد من ٦ لـ١٢ رقم وبيتخزن بصورة مشفرة الاتجاه (PBKDF2 مع ملح عشوائي)، والمحاولات الغلط المتكررة بتقفل مؤقتًا. لو حد وصل لجهازك وملفات المتصفح يقدر يوصل للبيانات، فحافظ على قفل جهازك نفسه.<br>📥 <strong>استيراد النسخ الاحتياطية:</strong> أي نسخة مستوردة أو جاية من Drive أو لقطة محلية بتتفحص بنيتها وحجمها قبل ما تتحفظ، والنسخة غير الصالحة بتترفض من غير ما تمس بياناتك الحالية. ملف النسخة الاحتياطية نفسه فيه كل بياناتك، فاحفظه في مكان آمن وما تبعتوش لحد.</div></div>'},
+      en: {'guide-content-drive': '<div class="g-section-title">☁️ Connect Google Drive in one tap</div><p class="g-p">Your data is saved on your device. Connecting Drive is optional; it adds sync across your devices and an always-on backup.</p><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">Tap Settings ⚙️ at the top, then Connect Google Drive 🔗</div><div class="g-step-desc">The Connect button is inside the Settings ⚙️ menu at the top.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">Approve in the Google window</div><div class="g-step-desc">Pick your account and approve a single permission: view and edit only the files this app created.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">Done ✓</div><div class="g-step-desc">A <code>moneymap-data.json</code> file is created in YOUR Drive, and every change syncs automatically from then on. If you already have a <code>fintrack-data.json</code> from the old version, the app keeps syncing that same file instead of creating a new one.</div></div></div></div><div class="g-callout tip">✓ The app can only see its own data file — never any other files in your Drive.</div><div class="g-section-title">Sync status indicators</div><div class="g-card"><div class="g-card-body">🟢 <strong>Google Drive: synced</strong> — everything is in sync<br>🟡 <strong>Google Drive: syncing…</strong> — uploading now<br>🔴 <strong>Google Drive: sync error</strong> — something is wrong (check your connection)<br>⚪ <strong>Google Drive: not connected</strong> — Drive is not linked</div></div><div class="g-section-title">FAQ</div><div class="g-faq"><div class="g-faq-item"><div class="g-faq-q">Where does my data go?</div><div class="g-faq-a">On your device, and if you connect Drive, in a single file in your own Drive. No server receives your data.</div></div><div class="g-faq-item"><div class="g-faq-q">Can the system owner see my data?</div><div class="g-faq-a">No. The data file lives in your account, and the app only requests the <code>drive.file</code> permission — its own file only.</div></div><div class="g-faq-item"><div class="g-faq-q">What happens if the internet drops?</div><div class="g-faq-a">The app keeps working and saves locally; sync resumes automatically when you are back online.</div></div><div class="g-faq-item"><div class="g-faq-q">The Google window does not appear</div><div class="g-faq-a">Your browser is probably blocking popups. Allow popups for MoneyMap in your browser settings and try again.</div></div></div><div class="g-section-title">🔒 Privacy</div><p class="g-p">MoneyMap runs entirely on your device. Your financial data is stored in your browser, and if you enable Drive sync, also in a single file inside your own Google Drive. There is no server run by the system owner that receives or stores your data, and the owner cannot access it. You can disconnect Drive inside the app at any time, or delete your data from your device and your Drive yourself. Contact: <a href="mailto:hosam.elzomor@gmail.com">hosam.elzomor@gmail.com</a></p><div class="g-section-title">Sync, conflicts and manual control</div><p class="g-p">After connecting, every change syncs automatically, and when you open the app with a newer Drive copy and no unsynced local changes, it pulls it by itself and tells you your data was updated from Drive. If you have unsynced local changes and Drive is newer, a conflict warning appears instead of overwriting your work, and you choose. From the sync window (Settings ⚙️ at the top, then Connect Google Drive) you can Force Pull from Drive or Force Push to Drive manually, and disconnect at any time. Note: export and import in Settings handle a backup file, they are not Drive. An optional advanced setting lets you use your own OAuth Client ID instead of the built-in one. The status indicator at the top shows synced, syncing, error, conflict or unsynced changes, with the last sync time.</p><div class="g-section-title">🛡️ Security &amp; privacy</div><p class="g-p">Your financial data is stored on your device in your browser, and if you enable sync, also in a single file inside your own Google Drive. There is no server run by the system owner that receives or stores your data, and the owner cannot access it.</p><div class="g-card"><div class="g-card-body">🚫 <strong>No tracking or analytics:</strong> the app uses no trackers, ads, or usage analytics.<br>🌐 <strong>Limited external connections:</strong> gold/silver/FX prices, fonts, and Google for sign-in and sync only — none of them receive any of your financial data.<br>🔑 <strong>Narrowest Drive permission:</strong> the app requests only the <code>drive.file</code> scope, so it can see and edit only the file it created itself, never your other Drive files. You can disconnect and revoke that permission inside the app at any time.<br>🔒 <strong>The lock is a privacy screen, not encryption:</strong> the PIN and biometric stop the interface from opening on the device, but they do not encrypt the data itself. A new PIN is 6–12 digits, stored as a salted PBKDF2 hash, and repeated wrong attempts lock temporarily. Anyone with access to your device and browser files could reach the data, so keep your device itself locked.<br>📥 <strong>Backup imports:</strong> any imported backup, Drive copy, or local snapshot is structurally validated and size-checked before it is saved; an invalid copy is rejected without touching your current data. The backup file itself contains all your data — keep it somewhere safe and do not send it to anyone.</div></div>'}
     }
   };
 </script>
@@ -2063,6 +2065,7 @@
         <div class="guide-panel" id="guide-tab-drive">
           <div id="guide-content-drive">
           <div class="g-section-title">☁️ ربط Google Drive بضغطة واحدة</div><p class="g-p">بياناتك بتتسجل على جهازك. ربط Drive اختياري، وفايدته المزامنة بين أجهزتك ونسخة احتياطية دايمًا موجودة.</p><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">دوس زرار الإعدادات ⚙️ فوق، وبعدين ربط Google Drive 🔗</div><div class="g-step-desc">زرار الربط موجود جوه قائمة الإعدادات ⚙️ اللي فوق.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">وافق في نافذة Google</div><div class="g-step-desc">اختار حسابك ووافق على صلاحية واحدة بس: رؤية وتعديل الملفات اللي أنشأها التطبيق نفسه.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">خلاص، اتربط ✓</div><div class="g-step-desc">بيتنشأ ملف <code>moneymap-data.json</code> في Drive بتاعك انت، وكل تغيير بعد كده بيتزامن تلقائيًا. ولو عندك من قبل ملف <code>fintrack-data.json</code> من النسخة القديمة، النظام هيكمل مزامنة عليه زي ما هو من غير ما يعمل ملف جديد.</div></div></div></div><div class="g-callout tip">✓ النظام بيشوف ملف البيانات بتاعه بس، مش أي ملفات تانية في Drive بتاعك.</div><div class="g-section-title">مؤشرات حالة الـ Sync</div><div class="g-card"><div class="g-card-body">🟢 <strong>Google Drive: synced</strong> — كل حاجة متزامنة<br>🟡 <strong>Google Drive: syncing…</strong> — بيرفع دلوقتي<br>🔴 <strong>Google Drive: sync error</strong> — في مشكلة (تحقق من الانترنت)<br>⚪ <strong>Google Drive: not connected</strong> — مش مربوط بـ Drive</div></div><div class="g-section-title">أسئلة شائعة</div><div class="g-faq"><div class="g-faq-item"><div class="g-faq-q">بياناتي بتروح فين؟</div><div class="g-faq-a">على جهازك، ولو ربطت Drive ففي ملف واحد في Drive بتاعك انت. مفيش سيرفر بيستقبل بياناتك.</div></div><div class="g-faq-item"><div class="g-faq-q">صاحب النظام يقدر يشوف بياناتي؟</div><div class="g-faq-a">لا. ملف البيانات في حسابك انت، والنظام بيطلب صلاحية <code>drive.file</code> فقط، يعني الملف اللي أنشأه هو بس.</div></div><div class="g-faq-item"><div class="g-faq-q">إيه اللي بيحصل لو انقطع الانترنت؟</div><div class="g-faq-a">النظام بيكمل شغلك عادي وبياناتك بتتحفظ محليًا، والمزامنة بتتم تلقائيًا لما النت يرجع.</div></div><div class="g-faq-item"><div class="g-faq-q">النافذة مش بتظهر لما أضغط زرار الربط</div><div class="g-faq-a">المتصفح غالبًا بيمنع النوافذ المنبثقة. اسمح لـ MoneyMap بفتح النوافذ المنبثقة من إعدادات المتصفح وحاول تاني.</div></div></div><div class="g-section-title">🔒 الخصوصية</div><p class="g-p">MoneyMap بيشتغل بالكامل على جهازك. بياناتك المالية بتتسجل في متصفحك، ولو فعّلت مزامنة Drive بتتسجل كمان في ملف واحد داخل Google Drive الخاص بيك. لا يوجد سيرفر تابع لصاحب النظام يستقبل بياناتك أو يخزنها، وصاحب النظام لا يستطيع الوصول إليها. تقدر في أي وقت تقطع اتصال Drive من داخل النظام، أو تمسح بياناتك من جهازك وDrive بتاعك بنفسك. للتواصل: <a href="mailto:hosam.elzomor@gmail.com">hosam.elzomor@gmail.com</a></p>
+<div class="g-section-title">🛡️ الأمان والخصوصية</div><p class="g-p">بياناتك المالية بتتسجل على جهازك في المتصفح، ولو فعّلت المزامنة بتتسجل كمان في ملف واحد داخل Google Drive بتاعك انت. مفيش سيرفر تابع لصاحب النظام بيستقبل بياناتك أو يخزنها، وصاحب النظام ما يقدرش يوصلها.</p><div class="g-card"><div class="g-card-body">🚫 <strong>مفيش تتبع ولا تحليلات:</strong> النظام ما بيستخدمش أدوات تتبع أو إعلانات أو تحليلات استخدام.<br>🌐 <strong>اتصالات خارجية محدودة:</strong> أسعار الدهب والفضة والصرف والخطوط وGoogle لتسجيل الدخول والمزامنة بس، وكلها من غير أي بيانات مالية من عندك.<br>🔑 <strong>صلاحية Drive الأضيق:</strong> النظام بيطلب صلاحية <code>drive.file</code> فقط، يعني يقدر يشوف ويعدّل الملف اللي أنشأه هو بس، مش أي ملفات تانية في Drive بتاعك. وتقدر تقطع الاتصال وإلغاء الصلاحية من داخل النظام في أي وقت.<br>🔒 <strong>القفل شاشة خصوصية، مش تشفير:</strong> الرقم السري والبصمة بيمنعوا فتح الواجهة على الجهاز، لكنهم ما بيشفّروش البيانات نفسها. الرقم الجديد من ٦ لـ١٢ رقم وبيتخزن بصورة مشفرة الاتجاه (PBKDF2 مع ملح عشوائي)، والمحاولات الغلط المتكررة بتقفل مؤقتًا. لو حد وصل لجهازك وملفات المتصفح يقدر يوصل للبيانات، فحافظ على قفل جهازك نفسه.<br>📥 <strong>استيراد النسخ الاحتياطية:</strong> أي نسخة مستوردة أو جاية من Drive أو لقطة محلية بتتفحص بنيتها وحجمها قبل ما تتحفظ، والنسخة غير الصالحة بتترفض من غير ما تمس بياناتك الحالية. ملف النسخة الاحتياطية نفسه فيه كل بياناتك، فاحفظه في مكان آمن وما تبعتوش لحد.</div></div>
           </div>
         </div>
 
@@ -2093,6 +2096,127 @@ let LANG = (function(){ try{ return localStorage.getItem('fintrack_lang')||'ar';
 // Compact bilingual string helper for inline use in modal templates: tt(arabic, english)
 function tt(ar, en){ return LANG==='ar' ? ar : en; }
 
+/* ===== Security v58: HTML escaping + import validation =====
+   esc() is the single escaping helper for user data rendered into HTML
+   (names, notes, people, labels, currencies, ids). CSV export and
+   textContent assignments deliberately do NOT use it. */
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+/* validateDB(db, {byteLength}) — strict structural validation for any data
+   entering the app from outside the current session: backup import, Drive
+   pull, snapshot/demo restore. Throws (and nothing is saved) on: oversize
+   payloads (~10MB), non-object roots, __proto__/constructor/prototype keys
+   anywhere, collections that are not arrays of plain objects, ids outside
+   ^[A-Za-z0-9_-]{1,64}$, non-finite numbers in numeric fields, and absurd
+   collection sizes. Currencies are repaired to a 3-letter code (EGP
+   fallback); numeric strings in numeric fields are coerced; < > are
+   stripped from name/note/person/label. Unknown extra fields are kept
+   (forward compatibility), after the prototype-pollution scan. */
+function validateDB(db, opts){
+  opts = opts || {};
+  var MAX_BYTES = 10 * 1024 * 1024;
+  if(opts.byteLength != null && opts.byteLength > MAX_BYTES)
+    throw new Error('Backup is too large (max 10MB)');
+  if(!db || typeof db !== 'object' || Array.isArray(db))
+    throw new Error('Not a valid MoneyMap backup');
+  // Prototype-pollution + size scan over the whole payload.
+  var stack = [db], nodes = 0;
+  while(stack.length){
+    var cur = stack.pop();
+    if(++nodes > 500000) throw new Error('Backup is too large');
+    if(cur && typeof cur === 'object'){
+      var keys = Object.keys(cur);
+      for(var ki = 0; ki < keys.length; ki++){
+        var k = keys[ki];
+        if(k === '__proto__' || k === 'constructor' || k === 'prototype')
+          throw new Error('Backup contains a forbidden key: ' + k);
+        var v = cur[k];
+        if(v && typeof v === 'object') stack.push(v);
+        else if(typeof v === 'string' && v.length > 100000)
+          throw new Error('Backup contains an oversized text field');
+        else if(typeof v === 'number' && !isFinite(v))
+          throw new Error('Backup contains a non-finite number');
+      }
+    }
+  }
+  var COLLECTIONS = ['accounts','transactions','categories','commitments',
+    'commitmentPayments','vehicles','vehicleLogs','vehicleDocs','vehicleParts',
+    'budgets','assets','liabilities','debts','gold','silver','diamonds',
+    'recurring','goals','netWorthHistory','reconciliations','fxRates'];
+  var ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
+  var ID_FIELDS = ['id','accountId','categoryId','parentId','vehicleId',
+    'commitmentId','linkedTransactionId','transferPairId','recurringId',
+    'splitGroupId','partId','destAccountId'];
+  var NUM_FIELDS = ['amount','openingBalance','value','monthlyLimit',
+    'totalAmount','installmentAmount','totalInstallments','weightGrams',
+    'count','karat','purity','purchasePriceEGP','manualValueEGP','carats',
+    'rateToEGP','odometerKm','liters','pricePerLiter','currentValue',
+    'manualOdometerKm','oilIntervalKm','tankRangeKm','intervalKm',
+    'intervalDays','createdAt','target','saved','balance','systemBalance',
+    'actualBalance','difference','kmPerLiter','fuelPrice'];
+  var TEXT_FIELDS = ['name','note','person','label'];
+  function plainObject(x){ return !!x && typeof x === 'object' && !Array.isArray(x); }
+  COLLECTIONS.forEach(function(name){
+    if(db[name] == null){ db[name] = []; return; }
+    if(!Array.isArray(db[name]))
+      throw new Error('Backup field "' + name + '" must be a list');
+    if(db[name].length > 100000)
+      throw new Error('Backup field "' + name + '" is too large');
+    db[name].forEach(function(item){
+      if(!plainObject(item))
+        throw new Error('Backup field "' + name + '" must contain objects');
+      ID_FIELDS.forEach(function(f){
+        var val = item[f];
+        if(val == null || val === '') return;
+        if(typeof val !== 'string' || !ID_RE.test(val))
+          throw new Error('Backup contains an invalid id in "' + name + '.' + f + '"');
+      });
+      if(item.currency != null && item.currency !== ''){
+        var cur2 = String(item.currency).trim().toUpperCase();
+        item.currency = /^[A-Z]{3}$/.test(cur2) ? cur2 : 'EGP';
+      }
+      NUM_FIELDS.forEach(function(f){
+        var val = item[f];
+        if(val == null || val === '') return;
+        var num = Number(val);
+        if(!isFinite(num))
+          throw new Error('Backup contains a non-numeric "' + name + '.' + f + '"');
+        item[f] = num;
+      });
+      TEXT_FIELDS.forEach(function(f){
+        if(typeof item[f] === 'string') item[f] = item[f].replace(/[<>]/g, '');
+      });
+    });
+  });
+  if(!Array.isArray(db.accounts) || !Array.isArray(db.transactions))
+    throw new Error('Not a valid MoneyMap backup');
+  // fxRates rows without a sane currency/rate are dropped, EGP always present.
+  db.fxRates = db.fxRates.filter(function(r){
+    return /^[A-Z]{3}$/.test(r.currency || '') &&
+           isFinite(r.rateToEGP) && r.rateToEGP > 0 && r.rateToEGP < 1e7;
+  });
+  if(!db.fxRates.some(function(r){ return r.currency === 'EGP'; }))
+    db.fxRates.unshift({currency:'EGP', rateToEGP:1});
+  if(db.settings != null && !plainObject(db.settings))
+    throw new Error('Backup settings must be an object');
+  db.settings = db.settings || {};
+  if(db.fuelPrices != null){
+    if(!plainObject(db.fuelPrices))
+      throw new Error('Backup fuelPrices must be an object');
+    Object.keys(db.fuelPrices).forEach(function(k){
+      var val = db.fuelPrices[k];
+      if(val != null && val !== '' && !isFinite(Number(val)))
+        throw new Error('Backup contains a non-numeric fuel price');
+      if(val != null && val !== '') db.fuelPrices[k] = Number(val);
+    });
+  }
+  return db;
+}
+
+
 /* =========================================================================
    MoneyMap — Milestone 1
    Modules: Accounts, Transactions, Categories, Balance/Net Worth, Commitments
@@ -2118,6 +2242,22 @@ function uid(prefix){ return prefix + '_' + Math.random().toString(36).slice(2,9
 // Keeps older saved databases (local or pulled from Drive) compatible with newer
 // app versions — fills in any fields/collections/categories added since they last saved.
 function migrateDB(db){
+  // Security v58: strip angle brackets from free-text fields on every load
+  // (local, import, Drive, snapshot). Display escaping via esc() is the
+  // primary defence; this keeps stored payloads inert even if a template
+  // is ever missed.
+  if(db && typeof db === 'object'){
+    Object.keys(db).forEach(function(key){
+      var col = db[key];
+      if(!Array.isArray(col)) return;
+      col.forEach(function(item){
+        if(!item || typeof item !== 'object') return;
+        ['name','note','person','label'].forEach(function(f){
+          if(typeof item[f] === 'string') item[f] = item[f].replace(/[<>]/g, '');
+        });
+      });
+    });
+  }
   // Import guard: drop transactions with a non-numeric amount instead of
   // letting NaN poison every balance (message shown by the import handler).
   if(Array.isArray(db.transactions)){
@@ -2869,7 +3009,7 @@ function fuelTypeLabel(ft){
   return ft==='diesel' ? tt('ديزل','Diesel') : tt('بنزين '+ft, 'Petrol '+ft);
 }
 function fuelTypeOptions(selected){
-  return FUEL_TYPES.map(ft=>`<option value="${ft}" ${ft===(selected||'92')?'selected':''}>${fuelTypeLabel(ft)}</option>`).join('');
+  return FUEL_TYPES.map(ft=>`<option value="${esc(ft)}" ${ft===(selected||'92')?'selected':''}>${fuelTypeLabel(ft)}</option>`).join('');
 }
 function fuelPriceFor(vehicleId, fuelType, override){
   const ov = Number(override);
@@ -2902,7 +3042,7 @@ function computeLitersFromAmount(amount, vehicleId, fuelType, priceOverride){
 function vehicleOptionsAll(selectedId){
   if(!DB.vehicles.length) return '<option value="">— No vehicles yet, add one from the Vehicles tab —</option>';
   return '<option value="">— Select vehicle —</option>' + DB.vehicles.map(v=>
-    `<option value="${v.id}" ${v.id===selectedId?'selected':''}>${v.type==='scooter'?'🛵':'🚗'} ${v.name}</option>`
+    `<option value="${esc(v.id)}" ${esc(v.id===selectedId?'selected':'')}>${esc(v.type==='scooter'?'🛵':'🚗')} ${esc(v.name)}</option>`
   ).join('');
 }
 // Unified expense list for category totals: regular expense transactions, PLUS vehicle logs that
@@ -3042,6 +3182,16 @@ function setClientId(id){ localStorage.setItem('fintrack_client_id', normalizeCl
     if(!m) return;
     const id = normalizeClientId(decodeURIComponent(m[1]));
     history.replaceState(null, '', location.pathname + location.search);
+    // Security v58: never silently replace a different saved Client ID
+    // from a link — an attacker link could reroute Drive sync. The user
+    // must explicitly confirm replacing their existing ID.
+    const existingId = normalizeClientId(localStorage.getItem('fintrack_client_id') || '');
+    if(id && existingId && existingId !== id){
+      const okReplace = confirm(LANG==='ar'
+        ? 'الرابط ده بيحاول يغيّر Google Client ID المحفوظ على الجهاز ده. تكمل وتستبدله؟'
+        : 'This link is trying to change the Google Client ID saved on this device. Replace it?');
+      if(!okReplace) return;
+    }
     if(id){
       localStorage.setItem('fintrack_client_id', id);
       localStorage.removeItem('fintrack_drive_consented');
@@ -3177,6 +3327,13 @@ async function onTokenResponse(resp){
 }
 
 function disconnectDrive(){
+  // Security v58: revoke the OAuth grant itself, not just local state.
+  try{
+    if(driveAccessToken && typeof google !== 'undefined' && google.accounts &&
+       google.accounts.oauth2 && google.accounts.oauth2.revoke){
+      google.accounts.oauth2.revoke(driveAccessToken, function(){});
+    }
+  }catch(e){}
   driveAccessToken = null; driveFileId = null; driveFileName = null;
   localStorage.removeItem('fintrack_drive_consented');
   clearTokenFromSession();
@@ -3331,6 +3488,7 @@ async function driveInitialSync(){
   if(file){
     driveFileId = file.id;
     const remote = await driveDownload(file.id);
+    validateDB(remote); // v58: reject malformed Drive data before saving
     DB = migrateDB(remote);
     saveLocalOnly();
     renderAll();
@@ -3347,6 +3505,7 @@ async function drivePullOverwriteLocal(){
   if(!file) throw new Error('No file found in Drive yet');
   driveFileId = file.id;
   const remote = await driveDownload(file.id);
+  validateDB(remote); // v58: reject malformed Drive data before saving
   DB = migrateDB(remote);
   saveLocalOnly();
   renderAll();
@@ -3663,9 +3822,9 @@ function renderDashboard(){
   document.getElementById('dash-accounts-body').innerHTML = DB.accounts.filter(a=>!a.excludeFromNetWorth).map(a=>{
     const bal = accountBalance(a);
     return `<tr>
-      <td class="td-date" data-label="">${a.name}</td>
-      <td data-label="${t('th_type')}"><span class="tag">${({cash:tt('كاش','Cash'),bank:tt('بنك','Bank'),wallet:tt('محفظة','Wallet')})[a.type]||a.type}</span></td>
-      <td class="amt ${bal<0?'neg':''}" data-label="${t('th_balance')}">${a.currency} ${fmtMoney(bal)}</td>
+      <td class="td-date" data-label="">${esc(a.name)}</td>
+      <td data-label="${t('th_type')}"><span class="tag">${esc(({cash:tt('كاش','Cash'),bank:tt('بنك','Bank'),wallet:tt('محفظة','Wallet')})[a.type]||a.type)}</span></td>
+      <td class="amt ${bal<0?'neg':''}" data-label="${t('th_balance')}">${esc(a.currency)} ${fmtMoney(bal)}</td>
     </tr>`;
   }).join('') || `<tr><td colspan="3" class="empty">${t('empty_no_accounts')}<div><button type="button" class="btn sm" data-open-modal="account">+ ${tt('أضف حساب','Add account')}</button></div></td></tr>`;
 
@@ -3735,10 +3894,10 @@ function renderDashboard(){
   document.getElementById('dash-due-list').innerHTML = dueItems.length ? dueItems.map(d=>`
     <div class="card" style="margin-bottom:10px;padding:12px 14px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <div style="font-size:13px;font-weight:500;">${d.label}</div>
+        <div style="font-size:13px;font-weight:500;">${esc(d.label)}</div>
         <span class="tag ${d.days<0?'expense':'warning'}">${d.days<0 ? t('due_overdue',Math.abs(d.days)) : t('due_days',d.days)}</span>
       </div>
-      <div style="font-size:11.5px;color:var(--text-faint);margin-top:4px;">${fmtDate(d.date)}</div>
+      <div style="font-size:11.5px;color:var(--text-faint);margin-top:4px;">${esc(fmtDate(d.date))}</div>
     </div>`).join('') : `<div class="empty" style="border:1px solid var(--border);border-radius:10px;">${t('empty_due_soon')}</div>`;
 
   // Quick Add (added 2026-12-07): one-tap recurring entries — commitment
@@ -3751,7 +3910,7 @@ function renderDashboard(){
     const chips = [];
     DB.commitments.filter(c=>c.status!=='completed' && c.installmentAmount).forEach(c=>{
       if(commitmentPayments(c.id).length >= (c.totalInstallments||Infinity)) return;
-      chips.push(`<button type="button" class="btn secondary sm" data-quick-commit="${c.id}">⚡ ${c.name} — ${fmtMoney(c.installmentAmount)}</button>`);
+      chips.push(`<button type="button" class="btn secondary sm" data-quick-commit="${esc(c.id)}">⚡ ${esc(c.name)} — ${fmtMoney(c.installmentAmount)}</button>`);
     });
     chips.push(`<button type="button" class="btn secondary sm" data-quick-cat="cat_car_fuel">⛽ ${tt('بنزين العربية','Car fuel')}</button>`);
     chips.push(`<button type="button" class="btn secondary sm" data-quick-cat="cat_scooter_fuel">🛵 ${tt('بنزين السكوتر','Scooter fuel')}</button>`);
@@ -3783,11 +3942,11 @@ function renderDashboard(){
     const sign = tx.type==='income'||tx.type==='transfer_in' ? '+' : '-';
     const cls = tx.type==='income'||tx.type==='transfer_in' ? 'pos':'neg';
     return `<tr>
-      <td class="td-date" data-label="">${fmtDate(tx.date)}</td>
-      <td data-label="${t('th_account')}">${acc?acc.name:'—'}</td>
-      <td data-label="${t('th_category')}">${tx.type.startsWith('transfer') ? `<span class="tag">${t('transfer_tag')}</span>` : categoryLabel(tx.categoryId)}</td>
-      <td class="td-note" dir="auto" data-label="${t('th_note')}">${tx.note||''}</td>
-      <td class="amt ${cls}" data-label="${t('th_amount')}">${sign}${tx.currency} ${fmtMoney(tx.amount)}</td>
+      <td class="td-date" data-label="">${esc(fmtDate(tx.date))}</td>
+      <td data-label="${t('th_account')}">${esc(acc?acc.name:'—')}</td>
+      <td data-label="${t('th_category')}">${tx.type.startsWith('transfer') ? `<span class="tag">${t('transfer_tag')}</span>` : esc(categoryLabel(tx.categoryId))}</td>
+      <td class="td-note" dir="auto" data-label="${t('th_note')}">${esc(tx.note||'')}</td>
+      <td class="amt ${cls}" data-label="${t('th_amount')}">${sign}${esc(tx.currency)} ${fmtMoney(tx.amount)}</td>
     </tr>`;
   }).join('') || `<tr><td colspan="5" class="empty">${t('empty_no_txn')}<div><button type="button" class="btn sm" data-open-modal="transaction">+ ${tt('أضف معاملة','Add transaction')}</button></div></td></tr>`;
 }
@@ -3796,16 +3955,16 @@ function renderDashboard(){
 function accountRowHTML(a, archivedView){
   const bal = accountBalance(a);
   return `<tr>
-      <td class="td-date" data-label="">${a.name}${a.excludeFromNetWorth?` <span class="tag">${t('archived_tag')}</span>`:''}${a.hiddenFromAccountsList?` <span class="tag">${tt('مخفي','Hidden')}</span>`:''}</td>
-      <td data-label="${t('th_type')}"><span class="tag">${({cash:tt('كاش','Cash'),bank:tt('بنك','Bank'),wallet:tt('محفظة','Wallet')})[a.type]||a.type}</span></td>
-      <td data-label="${t('th_currency')}">${a.currency}</td>
+      <td class="td-date" data-label="">${esc(a.name)}${a.excludeFromNetWorth?` <span class="tag">${t('archived_tag')}</span>`:''}${a.hiddenFromAccountsList?` <span class="tag">${tt('مخفي','Hidden')}</span>`:''}</td>
+      <td data-label="${t('th_type')}"><span class="tag">${esc(({cash:tt('كاش','Cash'),bank:tt('بنك','Bank'),wallet:tt('محفظة','Wallet')})[a.type]||a.type)}</span></td>
+      <td data-label="${t('th_currency')}">${esc(a.currency)}</td>
       <td class="amt" data-label="${t('th_opening')}">${fmtMoney(a.openingBalance)}</td>
       <td class="amt ${bal<0?'neg':''}" data-label="${t('th_current_balance')}">${fmtMoney(bal)}</td>
       <td class="td-actions">
-        <button class="btn ghost sm" data-edit-account="${a.id}">${t('btn_edit')}</button>
-        <button class="btn ghost sm" data-reconcile-account="${a.id}">${t('btn_reconcile')}</button>
-        ${archivedView ? `<button class="btn ghost sm" data-unhide-account="${a.id}">${tt('إظهار','Unhide')}</button>` : ''}
-        <button class="btn ghost sm" data-del-account="${a.id}">${t('btn_delete')}</button>
+        <button class="btn ghost sm" data-edit-account="${esc(a.id)}">${t('btn_edit')}</button>
+        <button class="btn ghost sm" data-reconcile-account="${esc(a.id)}">${t('btn_reconcile')}</button>
+        ${archivedView ? `<button class="btn ghost sm" data-unhide-account="${esc(a.id)}">${tt('إظهار','Unhide')}</button>` : ''}
+        <button class="btn ghost sm" data-del-account="${esc(a.id)}">${t('btn_delete')}</button>
       </td>
     </tr>`;
 }
@@ -3824,16 +3983,16 @@ function renderAccounts(){
 
   document.getElementById('fx-body').innerHTML = DB.fxRates.map(r=>`
     <tr>
-      <td class="td-date" data-label="">${r.currency}${r.currency==='EGP' ? ' <span class="tag">base</span>' : ''}</td>
+      <td class="td-date" data-label="">${esc(r.currency)}${esc(r.currency)==='EGP' ? ' <span class="tag">base</span>' : ''}</td>
       <td class="amt" data-label="${t('th_rate_egp')}">
-        <input dir="ltr" type="number" step="0.0001" value="${r.currency==='EGP' ? 1 : r.rateToEGP}" data-fx="${r.currency}" ${r.currency==='EGP' ? 'disabled title="' + tt('الجنيه هو العملة الأساسية وسعره ثابت ١','EGP is the base currency, fixed at 1') + '"' : ''}
+        <input dir="ltr" type="number" step="0.0001" value="${esc(r.currency==='EGP' ? 1 : r.rateToEGP)}" data-fx="${esc(r.currency)}" ${esc(r.currency==='EGP' ? 'disabled title="' + tt('الجنيه هو العملة الأساسية وسعره ثابت ١','EGP is the base currency, fixed at 1') + '"' : '')}
           style="width:120px;min-height:40px;background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:9px 8px;text-align:right;font-family:var(--font-mono);">
       </td>
     </tr>`).join('');
 
   const _unknownFx = unknownFxCurrencies();
   if(_unknownFx.length){
-    document.getElementById('fx-body').innerHTML += `<tr><td colspan="2" style="color:var(--warning);font-weight:600;">⚠ ${tt('عملة من غير سعر صرف:','Currency with no exchange rate:')} ${_unknownFx.join(', ')} — ${tt('بتتحسب مؤقتًا ١:١ بالجنيه لحد ما تضيف سعرها. ضيفها في أسعار الصرف عشان الأرقام تبقى صح.','counted temporarily 1:1 in EGP until you add its rate. Add it under exchange rates so totals are right.')}</td></tr>`;
+    document.getElementById('fx-body').innerHTML += `<tr><td colspan="2" style="color:var(--warning);font-weight:600;">⚠ ${tt('عملة من غير سعر صرف:','Currency with no exchange rate:')} ${esc(_unknownFx.join(', '))} — ${tt('بتتحسب مؤقتًا ١:١ بالجنيه لحد ما تضيف سعرها. ضيفها في أسعار الصرف عشان الأرقام تبقى صح.','counted temporarily 1:1 in EGP until you add its rate. Add it under exchange rates so totals are right.')}</td></tr>`;
   }
   const reconWrap = document.getElementById('recon-history-wrap');
   if(reconWrap){
@@ -3844,12 +4003,12 @@ function renderAccounts(){
       reconBody.innerHTML = recent.map(r=>{
         const acc = accountById(r.accountId);
         return `<tr>
-          <td class="td-date" data-label="">${fmtDate(r.date)}</td>
-          <td data-label="${t('th_account')}">${acc?acc.name:'—'}</td>
+          <td class="td-date" data-label="">${esc(fmtDate(r.date))}</td>
+          <td data-label="${t('th_account')}">${esc(acc?acc.name:'—')}</td>
           <td class="amt" data-label="${tt('النظام','System')}">${fmtMoney(r.systemBalance)}</td>
           <td class="amt" data-label="${tt('الفعلي','Actual')}">${fmtMoney(r.actualBalance)}</td>
           <td class="amt ${r.difference<0?'neg':'pos'}" data-label="">${r.difference>0?'+':''}${fmtMoney(r.difference)}</td>
-          <td data-label="">${r.source==='all' ? tt('مطابقة الكل','Reconcile All') : tt('فردي','Single')}</td>
+          <td data-label="">${esc(r.source==='all' ? tt('مطابقة الكل','Reconcile All') : tt('فردي','Single'))}</td>
         </tr>`;
       }).join('') || `<tr><td colspan="6" class="empty">${tt('لا يوجد سجل مطابقة بعد','No reconciliation history yet')}</td></tr>`;
     }
@@ -3870,10 +4029,10 @@ function renderAccounts(){
         const sign = padj.type==='income' ? '+' : '-';
         const cls = padj.type==='income' ? 'pos' : 'neg';
         return `<tr>
-          <td class="td-date" data-label="">${fmtDate(padj.date)}</td>
-          <td data-label="${t('th_account')}">${acc?acc.name:'—'}</td>
-          <td class="amt ${cls}" data-label="${t('th_amount')}">${sign}${padj.currency} ${fmtMoney(padj.amount)}</td>
-          <td class="td-actions"><button class="btn ghost sm" data-close-adj="${padj.id}">${tt('تصنيف / إقفال','Categorize / Close')}</button></td>
+          <td class="td-date" data-label="">${esc(fmtDate(padj.date))}</td>
+          <td data-label="${t('th_account')}">${esc(acc?acc.name:'—')}</td>
+          <td class="amt ${cls}" data-label="${t('th_amount')}">${sign}${esc(padj.currency)} ${fmtMoney(padj.amount)}</td>
+          <td class="td-actions"><button class="btn ghost sm" data-close-adj="${esc(padj.id)}">${tt('تصنيف / إقفال','Categorize / Close')}</button></td>
         </tr>`;
       }).join('') || `<tr><td colspan="4" class="empty">${tt('مفيش فروق معلّقة دلوقتي','No pending differences right now')}</td></tr>`;
     }
@@ -3966,14 +4125,14 @@ function renderWealth(){
 
   document.getElementById('wealth-assets-body').innerHTML = (DB.assets||[]).map(a=>`
     <tr>
-      <td class="td-date" data-label="">${a.name}</td>
-      <td data-label="${t('th_currency')}">${a.currency}</td>
+      <td class="td-date" data-label="">${esc(a.name)}</td>
+      <td data-label="${t('th_currency')}">${esc(a.currency)}</td>
       <td class="amt" data-label="${tt('القيمة','Value')}">${fmtMoney(a.value)}</td>
-      <td class="amt" data-label="${tt('بالجنيه','Value (EGP)')}">${fmtMoney(toEGP(a.value, a.currency))}</td>
-      <td class="td-note" dir="auto" data-label="${t('th_note')}">${a.note||''}</td>
+      <td class="amt" data-label="${tt('بالجنيه','Value (EGP)')}">${esc(fmtMoney(toEGP(a.value, a.currency)))}</td>
+      <td class="td-note" dir="auto" data-label="${t('th_note')}">${esc(a.note||'')}</td>
       <td class="td-actions">
-        <button class="btn ghost sm" data-edit-asset="${a.id}">${t('btn_edit')}</button>
-        <button class="btn ghost sm" data-del-asset="${a.id}">${t('btn_delete')}</button>
+        <button class="btn ghost sm" data-edit-asset="${esc(a.id)}">${t('btn_edit')}</button>
+        <button class="btn ghost sm" data-del-asset="${esc(a.id)}">${t('btn_delete')}</button>
       </td>
     </tr>`).join('') + ((DB.assets||[]).length ? `<tr style="background:var(--surface-2);">
       <td colspan="3" style="font-weight:700;">${tt('الإجمالي','Total')}</td>
@@ -3982,14 +4141,14 @@ function renderWealth(){
 
   document.getElementById('wealth-liabilities-body').innerHTML = (DB.liabilities||[]).map(l=>`
     <tr>
-      <td class="td-date" data-label="">${l.name}</td>
-      <td data-label="${t('th_currency')}">${l.currency}</td>
+      <td class="td-date" data-label="">${esc(l.name)}</td>
+      <td data-label="${t('th_currency')}">${esc(l.currency)}</td>
       <td class="amt" data-label="${tt('المتبقي','Remaining')}">${fmtMoney(l.value)}</td>
-      <td class="amt" data-label="${tt('بالجنيه','Value (EGP)')}">${fmtMoney(toEGP(l.value, l.currency))}</td>
-      <td class="td-note" dir="auto" data-label="${t('th_note')}">${l.note||''}</td>
+      <td class="amt" data-label="${tt('بالجنيه','Value (EGP)')}">${esc(fmtMoney(toEGP(l.value, l.currency)))}</td>
+      <td class="td-note" dir="auto" data-label="${t('th_note')}">${esc(l.note||'')}</td>
       <td class="td-actions">
-        <button class="btn ghost sm" data-edit-liability="${l.id}">${t('btn_edit')}</button>
-        <button class="btn ghost sm" data-del-liability="${l.id}">${t('btn_delete')}</button>
+        <button class="btn ghost sm" data-edit-liability="${esc(l.id)}">${t('btn_edit')}</button>
+        <button class="btn ghost sm" data-del-liability="${esc(l.id)}">${t('btn_delete')}</button>
       </td>
     </tr>`).join('') + ((DB.liabilities||[]).length ? `<tr style="background:var(--surface-2);">
       <td colspan="3" style="font-weight:700;">${tt('الإجمالي','Total')}</td>
@@ -3999,13 +4158,13 @@ function renderWealth(){
   const activeCommitments = DB.commitments.filter(c=>c.status!=='completed' && commitmentRemaining(c)>0);
   document.getElementById('wealth-commitments-body').innerHTML = activeCommitments.map(c=>`
     <tr>
-      <td data-label="${tt('الالتزام','Commitment')}">${c.name}</td>
+      <td data-label="${tt('الالتزام','Commitment')}">${esc(c.name)}</td>
       <td class="amt" data-label="${tt('المتبقي','Remaining')}">${fmtMoney(commitmentRemainingEGP(c))}</td>
     </tr>`).join('') || `<tr><td colspan="2" class="empty">${tt('لا يوجد التزامات نشطة','No active commitments')}<div><button type="button" class="btn sm" data-open-modal="commitment">+ ${tt('أضف التزام','Add commitment')}</button></div></td></tr>`;
 
   document.getElementById('wealth-vehicles-body').innerHTML = (DB.vehicles||[]).map(v=>`
     <tr>
-      <td data-label="${t('th_vehicle')}">${v.name}</td>
+      <td data-label="${t('th_vehicle')}">${esc(v.name)}</td>
       <td class="amt" data-label="${tt('القيمة الحالية','Current value')}">${v.currentValue!=null ? fmtMoney(v.currentValue) : tt('غير محدد','Not set')}</td>
     </tr>`).join('') || `<tr><td colspan="2" class="empty">${tt('لا يوجد مركبات بعد','No vehicles yet')}<div><button type="button" class="btn sm" data-open-modal="vehicle">+ ${tt('أضف مركبة','Add vehicle')}</button></div></td></tr>`;
 }
@@ -4060,7 +4219,7 @@ function renderTransactions(){
     {k:'deleted', label:tt('المحذوفة','Deleted')}
   ];
   document.getElementById('txn-filters').innerHTML = filters.map(f=>
-    `<button class="filter-pill ${txnFilter===f.k?'active':''}" data-filter="${f.k}">${f.label}</button>`
+    `<button class="filter-pill ${txnFilter===f.k?'active':''}" data-filter="${f.k}">${esc(f.label)}</button>`
   ).join('');
 
   // Populate month filter options (newest first) across ALL transactions (live + archived), preserving selection
@@ -4069,7 +4228,7 @@ function renderTransactions(){
   const isCustomRange = txnMonthFilterVal === '__custom__';
   if(!isCustomRange && txnMonthFilterVal && !allMonths.includes(txnMonthFilterVal)) txnMonthFilterVal = '';
   monthSel.innerHTML = `<option value="">${t('txn_all_months')}</option>` +
-    allMonths.map(m=>`<option value="${m}" ${m===txnMonthFilterVal?'selected':''}>${m}</option>`).join('') +
+    allMonths.map(m=>`<option value="${esc(m)}" ${m===txnMonthFilterVal?'selected':''}>${esc(m)}</option>`).join('') +
     `<option value="__custom__" ${isCustomRange?'selected':''}>${t('txn_custom_range')}</option>`;
   document.getElementById('txn-date-range').style.display = isCustomRange ? 'flex' : 'none';
   document.getElementById('txn-date-from').value = txnDateFromVal;
@@ -4079,7 +4238,7 @@ function renderTransactions(){
   const acctSel = document.getElementById('txn-account-filter');
   if(!DB.accounts.some(a=>a.id===txnAccountFilterVal)) txnAccountFilterVal = '';
   acctSel.innerHTML = `<option value="">${t('txn_all_accounts')}</option>` +
-    DB.accounts.map(a=>`<option value="${a.id}" ${a.id===txnAccountFilterVal?'selected':''}>${a.name}${a.excludeFromNetWorth?` (${t('archived_tag')})`:''}` + '</option>').join('');
+    DB.accounts.map(a=>`<option value="${esc(a.id)}" ${esc(a.id===txnAccountFilterVal?'selected':'')}>${esc(a.name)}${a.excludeFromNetWorth?` (${t('archived_tag')})`:''}` + '</option>').join('');
 
   // Source: ALL transactions — live accounts + archived/historical accounts together (History page merged in here)
   // The "Deleted" filter shows only soft-deleted rows; every other filter shows only active ones.
@@ -4167,16 +4326,16 @@ function renderTransactions(){
     const acc = accountById(tx.accountId);
     const sign = tx.type==='income'||tx.type==='transfer_in' ? '+' : '-';
     const cls = tx.type==='income'||tx.type==='transfer_in' ? 'pos':'neg';
-    const balCell = balanceMap ? `<td class="amt" data-label="${tt('الرصيد بعد','Balance After')}">${balanceMap.has(tx.id) ? fmtMoney(balanceMap.get(tx.id)) : '—'}</td>` : '';
+    const balCell = balanceMap ? `<td class="amt" data-label="${tt('الرصيد بعد','Balance After')}">${esc(balanceMap.has(tx.id) ? fmtMoney(balanceMap.get(tx.id)) : '—')}</td>` : '';
     return `<tr${tx.deletedAt?' style="opacity:.6;"':''}>
-      <td class="td-date" data-label="">${fmtDate(tx.date)}</td>
-      <td data-label="${t('th_account')}">${acc?acc.name:'—'}${acc&&acc.excludeFromNetWorth?` <span class="tag">${t('archived_tag')}</span>`:''}</td>
-      <td data-label="${t('th_category')}">${tx.type.startsWith('transfer') ? `<span class="tag">${t('transfer_tag')}</span>` : categoryLabel(tx.categoryId)}</td>
-      <td class="td-note" dir="auto" data-label="${t('th_note')}">${tx.note||''}</td>
-      <td class="amt ${cls}" data-label="${t('th_amount')}">${sign}${tx.currency} ${fmtMoney(tx.amount)}</td>
+      <td class="td-date" data-label="">${esc(fmtDate(tx.date))}</td>
+      <td data-label="${t('th_account')}">${esc(acc?acc.name:'—')}${acc&&acc.excludeFromNetWorth?` <span class="tag">${t('archived_tag')}</span>`:''}</td>
+      <td data-label="${t('th_category')}">${tx.type.startsWith('transfer') ? `<span class="tag">${t('transfer_tag')}</span>` : esc(categoryLabel(tx.categoryId))}</td>
+      <td class="td-note" dir="auto" data-label="${t('th_note')}">${esc(tx.note||'')}</td>
+      <td class="amt ${cls}" data-label="${t('th_amount')}">${sign}${esc(tx.currency)} ${fmtMoney(tx.amount)}</td>
       ${balCell}
       <td class="td-actions">
-        ${tx.deletedAt ? `<button class="btn ghost sm" data-restore-txn="${tx.id}">${tt('استرجاع','Restore')}</button>` : `${tx.type==='income'||tx.type==='expense' ? `<button class="btn ghost sm" data-repeat-txn="${tx.id}">🔁 ${tt('كرر','Repeat')}</button>` : ''}<button class="btn ghost sm" data-edit-txn="${tx.id}">${t('btn_edit')}</button><button class="btn ghost sm" data-del-txn="${tx.id}">${t('btn_delete')}</button>`}
+        ${tx.deletedAt ? `<button class="btn ghost sm" data-restore-txn="${esc(tx.id)}">${tt('استرجاع','Restore')}</button>` : `${tx.type==='income'||tx.type==='expense' ? `<button class="btn ghost sm" data-repeat-txn="${esc(tx.id)}">🔁 ${tt('كرر','Repeat')}</button>` : ''}<button class="btn ghost sm" data-edit-txn="${esc(tx.id)}">${t('btn_edit')}</button><button class="btn ghost sm" data-del-txn="${esc(tx.id)}">${t('btn_delete')}</button>`}
       </td>
     </tr>`;
   }).join('' ) + ( pageSlice.length ? totalRowHtml : '' ) || `<tr><td colspan="7" class="empty">${t('empty_no_txn_filter')}<div><button type="button" class="btn sm" onclick="document.getElementById('txn-reset').click()">${tt('مسح الفلاتر','Clear filters')}</button> <button type="button" class="btn sm" data-open-modal="transaction">+ ${tt('أضف معاملة','Add transaction')}</button></div></td></tr>`;
@@ -4301,16 +4460,16 @@ function renderCategories(){
       const children = DB.categories.filter(c=>c.parentId===p.id);
       return `<div class="card" style="margin-bottom:10px;padding:12px 14px;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div style="font-weight:600;font-size:13.5px;min-width:0;overflow-wrap:anywhere;">${p.name}${type==='expense'&&isFixedCategory(p.id)?` <span class="tag warning">${tt('ثابت','Fixed')}</span>`:''}</div>
+          <div style="font-weight:600;font-size:13.5px;min-width:0;overflow-wrap:anywhere;">${esc(p.name)}${type==='expense'&&isFixedCategory(p.id)?` <span class="tag warning">${tt('ثابت','Fixed')}</span>`:''}</div>
           <div style="display:flex;gap:6px;">
-            <button class="btn ghost sm" data-edit-cat="${p.id}">${t('btn_edit')}</button>
-            <button class="btn ghost sm" data-del-cat="${p.id}">${t('btn_delete')}</button>
+            <button class="btn ghost sm" data-edit-cat="${esc(p.id)}">${t('btn_edit')}</button>
+            <button class="btn ghost sm" data-del-cat="${esc(p.id)}">${t('btn_delete')}</button>
           </div>
         </div>
         ${children.length ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">
-          ${children.map(c=>`<span class="tag" style="display:flex;align-items:center;gap:6px;">${c.name}${type==='expense'&&isFixedCategory(c.id)?` <span class="tag warning">${tt('ثابت','Fixed')}</span>`:''}
-            <button type="button" data-edit-cat="${c.id}" aria-label="${tt('تعديل','Edit')}" title="${tt('تعديل','Edit')}" style="min-width:40px;min-height:40px;background:none;border:none;color:inherit;cursor:pointer;font-size:14px;">✎</button>
-            <button type="button" data-del-cat="${c.id}" aria-label="${tt('حذف','Delete')}" title="${tt('حذف','Delete')}" style="min-width:40px;min-height:40px;background:none;border:none;color:var(--negative);cursor:pointer;font-size:14px;">✕</button></span>`).join('')}
+          ${children.map(c=>`<span class="tag" style="display:flex;align-items:center;gap:6px;">${esc(c.name)}${type==='expense'&&isFixedCategory(c.id)?` <span class="tag warning">${tt('ثابت','Fixed')}</span>`:''}
+            <button type="button" data-edit-cat="${esc(c.id)}" aria-label="${tt('تعديل','Edit')}" title="${tt('تعديل','Edit')}" style="min-width:40px;min-height:40px;background:none;border:none;color:inherit;cursor:pointer;font-size:14px;">✎</button>
+            <button type="button" data-del-cat="${esc(c.id)}" aria-label="${tt('حذف','Delete')}" title="${tt('حذف','Delete')}" style="min-width:40px;min-height:40px;background:none;border:none;color:var(--negative);cursor:pointer;font-size:14px;">✕</button></span>`).join('')}
         </div>` : ''}
       </div>`;
     }).join('');
@@ -4355,7 +4514,7 @@ function renderCommitments(){
     if(c.type==='rotating_saving'){
       extra = `<div class="commit-card-payout" style="margin-top:8px;font-size:12px;color:var(--text-muted);">
         ${LANG==='ar'?'استلام الجمعية':'Payout'}: <span class="num" title="EGP ${fmtMoney(c.totalAmount)}" style="color:var(--text);">${fmtCompact(c.totalAmount)}</span>
-        ${c.payoutReceived ? `<span class="tag income" style="margin-left:6px;">${LANG==='ar'?'تم الاستلام':'Received'}</span>` : `${LANG==='ar'?'متوقع':'expected'} ${fmtDate(c.payoutDate)}`}
+        ${c.payoutReceived ? `<span class="tag income" style="margin-left:6px;">${LANG==='ar'?'تم الاستلام':'Received'}</span>` : `${LANG==='ar'?'متوقع':'expected'} ${esc(fmtDate(c.payoutDate))}`}
       </div>`;
     }
 
@@ -4366,14 +4525,14 @@ function renderCommitments(){
       const isDup = dupCount[p.date+'|'+Number(p.amount)]>1;
       return `<div class="commit-pay-row" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--border);font-size:12px;">
         <div style="min-width:0;">
-          <span class="num">${fmtDate(p.date)}</span> · <span class="num" title="${fmtMoney(p.amount)}">${fmtCompact(p.amount)}</span>
-          <span style="color:var(--text-faint);"> · ${acc ? acc.name : tt('كاش (بدون معاملة)','Cash (no transaction)')}</span>
+          <span class="num">${esc(fmtDate(p.date))}</span> · <span class="num" title="${fmtMoney(p.amount)}">${fmtCompact(p.amount)}</span>
+          <span style="color:var(--text-faint);"> · ${esc(acc ? acc.name : tt('كاش (بدون معاملة)','Cash (no transaction)'))}</span>
           ${isDup ? `<span class="tag" style="margin-inline-start:6px;" title="${tt('نفس التاريخ والمبلغ اتسجلوا أكتر من مرة','Same date and amount recorded more than once')}">⚠ ${tt('تكرار محتمل','Possible duplicate')}</span>` : ''}
         </div>
-        <button class="btn ghost sm" data-del-payment="${p.id}">${t('btn_delete')}</button>
+        <button class="btn ghost sm" data-del-payment="${esc(p.id)}">${t('btn_delete')}</button>
       </div>`;
     }).join('');
-    const hist = pays.length ? `<details class="commit-history" data-commit-id="${c.id}" ${_openCommitHist.has(c.id)?'open':''} style="margin-top:10px;">
+    const hist = pays.length ? `<details class="commit-history" data-commit-id="${esc(c.id)}" ${esc(_openCommitHist.has(c.id)?'open':'')} style="margin-top:10px;">
       <summary style="cursor:pointer;font-size:12px;color:var(--text-muted);">${tt('سجل الدفعات','Payment history')} (${pays.length})</summary>
       <div style="margin-top:6px;">${histRows}</div>
     </details>` : '';
@@ -4381,8 +4540,8 @@ function renderCommitments(){
     return `<div class="commit-card">
       <div class="top">
         <div>
-          <div class="name">${c.name}</div>
-          <div class="meta">${c.type==='rotating_saving' ? (LANG==='ar'?'جمعية':'جمعية (Rotating Savings)') : (LANG==='ar'?'أقساط':'Installment')} · ${tt('بدأ في','started')} ${fmtDate(c.startDate)}</div>
+          <div class="name">${esc(c.name)}</div>
+          <div class="meta">${esc(c.type==='rotating_saving' ? (LANG==='ar'?'جمعية':'جمعية (Rotating Savings)') : (LANG==='ar'?'أقساط':'Installment'))} · ${tt('بدأ في','started')} ${esc(fmtDate(c.startDate))}</div>
         </div>
         <span class="tag ${isDone?'income':''}">${isDone?(LANG==='ar'?'مكتمل':'Completed'):(LANG==='ar'?'نشط':'Active')}</span>
       </div>
@@ -4396,10 +4555,10 @@ function renderCommitments(){
       ${extra}
       ${hist}
       <div class="actions">
-        ${remaining>0 ? `<button class="btn sm" data-record-payment="${c.id}">${LANG==='ar'?'تسجيل دفعة':'Record Payment'}</button>` : ''}
-        ${c.type==='rotating_saving' && !c.payoutReceived ? `<button class="btn secondary sm" data-record-payout="${c.id}">${LANG==='ar'?'تسجيل استلام الجمعية':'Mark Payout Received'}</button>` : ''}
-        <button class="btn ghost sm" data-edit-commit="${c.id}">${t('btn_edit')}</button>
-        <button class="btn ghost sm" data-del-commit="${c.id}">${t('btn_delete')}</button>
+        ${remaining>0 ? `<button class="btn sm" data-record-payment="${esc(c.id)}">${LANG==='ar'?'تسجيل دفعة':'Record Payment'}</button>` : ''}
+        ${c.type==='rotating_saving' && !c.payoutReceived ? `<button class="btn secondary sm" data-record-payout="${esc(c.id)}">${LANG==='ar'?'تسجيل استلام الجمعية':'Mark Payout Received'}</button>` : ''}
+        <button class="btn ghost sm" data-edit-commit="${esc(c.id)}">${t('btn_edit')}</button>
+        <button class="btn ghost sm" data-del-commit="${esc(c.id)}">${t('btn_delete')}</button>
       </div>
     </div>`;
   }).join('');
@@ -4483,22 +4642,22 @@ function _treeRender(containerEl, state, searchQ, allCats, onChangeImmediate){
     const chHtml = visChildren.map(ch=>{
       const checked = state[ch.id]===true || state[p.id]===true;
       return `<label style="display:flex;align-items:center;gap:8px;padding:5px 10px 5px 30px;cursor:pointer;border-radius:5px;margin:1px 4px;user-select:none;" onmouseenter="this.style.background='var(--surface-2)'" onmouseleave="this.style.background=''">
-        <input type="checkbox" data-cc="${ch.id}" data-cp="${p.id}" ${checked?'checked':''} style="width:14px;height:14px;accent-color:var(--accent);flex:none;cursor:pointer;">
-        <span style="font-size:12.5px;">${ch.name}</span>
+        <input type="checkbox" data-cc="${esc(ch.id)}" data-cp="${esc(p.id)}" ${checked?'checked':''} style="width:14px;height:14px;accent-color:var(--accent);flex:none;cursor:pointer;">
+        <span style="font-size:12.5px;">${esc(ch.name)}</span>
       </label>`;
     }).join('');
     html += `<div>
       <div style="display:flex;align-items:center;padding:2px 6px;">
         ${visChildren.length
-          ? `<button type="button" data-tog="${p.id}" style="background:none;border:none;color:var(--text-faint);cursor:pointer;padding:5px 3px;font-size:11px;flex:none;line-height:1;min-width:22px;">${isExpanded?'▼':'▶'}</button>`
+          ? `<button type="button" data-tog="${esc(p.id)}" style="background:none;border:none;color:var(--text-faint);cursor:pointer;padding:5px 3px;font-size:11px;flex:none;line-height:1;min-width:22px;">${isExpanded?'▼':'▶'}</button>`
           : `<span style="min-width:22px;"></span>`}
         <label style="display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;padding:5px 6px;border-radius:6px;user-select:none;" onmouseenter="this.style.background='var(--surface-2)'" onmouseleave="this.style.background=''">
-          <input type="checkbox" data-cp2="${p.id}" ${pChecked?'checked':''} ${pIndet?'data-ind="1"':''} style="width:14px;height:14px;accent-color:var(--accent);flex:none;cursor:pointer;">
-          <span style="font-size:13px;font-weight:600;">${p.name}</span>
+          <input type="checkbox" data-cp2="${esc(p.id)}" ${pChecked?'checked':''} ${pIndet?'data-ind="1"':''} style="width:14px;height:14px;accent-color:var(--accent);flex:none;cursor:pointer;">
+          <span style="font-size:13px;font-weight:600;">${esc(p.name)}</span>
           ${visChildren.length?`<span style="font-size:10px;color:var(--text-faint);margin-left:auto;">${visChildren.length}</span>`:''}
         </label>
       </div>
-      <div id="tch-${p.id}" style="display:${isExpanded&&visChildren.length?'block':'none'};">${chHtml}</div>
+      <div id="tch-${esc(p.id)}" style="display:${isExpanded&&visChildren.length?'block':'none'};">${chHtml}</div>
     </div>`;
   });
   containerEl.innerHTML = html || `<div style="padding:14px 12px;font-size:12px;color:var(--text-faint);">${LANG==='ar'?'لا توجد نتائج':'No results'}</div>`;
@@ -5028,26 +5187,26 @@ function renderRepInsights(){
     const rootCat = categoryById(rootId);
     const subs = Object.entries(g.subs).sort((a,b)=>b[1]-a[1]);
     const onlySelf = subs.length===1 && subs[0][0]===rootId;
-    html += `<div ${onlySelf?'':`data-toggle-subs="${rootId}"`} style="display:flex;align-items:center;gap:10px;margin-top:12px;${onlySelf?'':'cursor:pointer;'}"><span style="flex:1.25;min-width:0;font-size:13px;font-weight:700;">${onlySelf?'':'<span data-arrow style="display:inline-block;transition:transform .15s;">▸</span> '}${rootCat?rootCat.name:rootId}</span>${bar(g.total,'var(--accent)')}${amt(g.total)}</div>`;
+    html += `<div ${onlySelf?'':`data-toggle-subs="${esc(rootId)}"`} style="display:flex;align-items:center;gap:10px;margin-top:12px;${onlySelf?'':'cursor:pointer;'}"><span style="flex:1.25;min-width:0;font-size:13px;font-weight:700;">${onlySelf?'':'<span data-arrow style="display:inline-block;transition:transform .15s;">▸</span> '}${esc(rootCat?rootCat.name:rootId)}</span>${bar(g.total,'var(--accent)')}${amt(g.total)}</div>`;
     if(!onlySelf){
-      html += `<div data-subs-of="${rootId}" style="display:none;">`;
+      html += `<div data-subs-of="${esc(rootId)}" style="display:none;">`;
       for(const [subId,v] of subs){
         const subCat = categoryById(subId);
         const label = subId===rootId ? tt('مباشر','Direct') : (subCat?subCat.name:subId);
-        html += `<div data-drill-cat="${subId}" title="${tt('اضغط لعرض المعاملات','Tap to see the transactions')}" style="display:flex;align-items:center;gap:10px;margin-top:6px;padding-inline-start:16px;cursor:pointer;"><span style="flex:1.25;min-width:0;font-size:12.5px;color:var(--text-muted);">↳ ${label}</span>${bar(v,'var(--accent)')}${amt(v)}</div>`;
+        html += `<div data-drill-cat="${esc(subId)}" title="${tt('اضغط لعرض المعاملات','Tap to see the transactions')}" style="display:flex;align-items:center;gap:10px;margin-top:6px;padding-inline-start:16px;cursor:pointer;"><span style="flex:1.25;min-width:0;font-size:12.5px;color:var(--text-muted);">↳ ${esc(label)}</span>${bar(v,'var(--accent)')}${amt(v)}</div>`;
       }
       html += `</div>`;
     }
   }
-  const fvRow = (label,v,color,key)=>`<div data-toggle-subs="${key}" style="display:flex;align-items:center;gap:10px;margin-top:8px;cursor:pointer;"><span style="flex:1.25;min-width:0;font-size:12.5px;"><span data-arrow style="display:inline-block;transition:transform .15s;">▸</span> ${label}</span>${bar(v,color)}${amt(v)}</div>`;
+  const fvRow = (label,v,color,key)=>`<div data-toggle-subs="${esc(key)}" style="display:flex;align-items:center;gap:10px;margin-top:8px;cursor:pointer;"><span style="flex:1.25;min-width:0;font-size:12.5px;"><span data-arrow style="display:inline-block;transition:transform .15s;">▸</span> ${esc(label)}</span>${bar(v,color)}${amt(v)}</div>`;
   const fvBreak = (key, filterFn)=>{
     const byCat={};
     entries.filter(filterFn).forEach(e=>{ byCat[e.categoryId]=(byCat[e.categoryId]||0)+toEGP(e.amount,e.currency); });
     const rows = Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([id,v])=>{
       const c=categoryById(id);
-      return `<div data-drill-cat="${id}" title="${tt('اضغط لعرض المعاملات','Tap to see the transactions')}" style="display:flex;align-items:center;gap:10px;margin-top:6px;padding-inline-start:16px;cursor:pointer;"><span style="flex:1.25;min-width:0;font-size:12.5px;color:var(--text-muted);">↳ ${c?categoryLabel(id):id}</span>${bar(v,'var(--accent)')}${amt(v)}</div>`;
+      return `<div data-drill-cat="${esc(id)}" title="${tt('اضغط لعرض المعاملات','Tap to see the transactions')}" style="display:flex;align-items:center;gap:10px;margin-top:6px;padding-inline-start:16px;cursor:pointer;"><span style="flex:1.25;min-width:0;font-size:12.5px;color:var(--text-muted);">↳ ${esc(c?categoryLabel(id):id)}</span>${bar(v,'var(--accent)')}${amt(v)}</div>`;
     }).join('');
-    return `<div data-subs-of="${key}" style="display:none;">${rows}</div>`;
+    return `<div data-subs-of="${esc(key)}" style="display:none;">${rows}</div>`;
   };
   el.innerHTML = `<div class="card" style="padding:14px 16px;">
     <div style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;">${tt('فلوسك راحت فين','Where your money went')}</div>
@@ -5096,12 +5255,12 @@ function _renderReportsInner(){
     const pTot=_expInRange(from,to,filtSet);
     const pMon=_expInRange(mKey,mKey,filtSet);
     if(pTot===0&&pMon===0) return '';
-    return `<tr data-drill-cat="${c.id}" style="cursor:pointer;" title="${tt('اضغط لعرض المعاملات','Tap to see the transactions')}"><td class="td-date" data-label="" style="font-weight:600;">${c.name}</td><td class="amt" title="${fmtMoney(pMon)}" data-label="${t('rep_this_month_th')}">${fmtCompact(pMon)}</td><td class="amt" title="${fmtMoney(pTot)}" data-label="${t('rep_total_col')}">${fmtCompact(pTot)}</td></tr>`
+    return `<tr data-drill-cat="${esc(c.id)}" style="cursor:pointer;" title="${tt('اضغط لعرض المعاملات','Tap to see the transactions')}"><td class="td-date" data-label="" style="font-weight:600;">${esc(c.name)}</td><td class="amt" title="${fmtMoney(pMon)}" data-label="${t('rep_this_month_th')}">${fmtCompact(pMon)}</td><td class="amt" title="${fmtMoney(pTot)}" data-label="${t('rep_total_col')}">${fmtCompact(pTot)}</td></tr>`
       +ch.filter(x=>!useCat||selIds.has(x.id)).map(x=>{
         const ct=_expInRange(from,to,new Set([x.id]));
         const cm=_expInRange(mKey,mKey,new Set([x.id]));
         if(ct===0&&cm===0) return '';
-        return `<tr data-drill-cat="${x.id}" style="cursor:pointer;" title="${tt('اضغط لعرض المعاملات','Tap to see the transactions')}"><td class="td-date" data-label="" style="padding-inline-start:22px;color:var(--text-muted);font-size:12.5px;">└ ${x.name}</td><td class="amt" data-label="${t('rep_this_month_th')}" style="color:var(--text-muted);">${fmtMoney(cm)}</td><td class="amt" data-label="${t('rep_total_col')}" style="color:var(--text-muted);">${fmtMoney(ct)}</td></tr>`;
+        return `<tr data-drill-cat="${esc(x.id)}" style="cursor:pointer;" title="${tt('اضغط لعرض المعاملات','Tap to see the transactions')}"><td class="td-date" data-label="" style="padding-inline-start:22px;color:var(--text-muted);font-size:12.5px;">└ ${esc(x.name)}</td><td class="amt" data-label="${t('rep_this_month_th')}" style="color:var(--text-muted);">${fmtMoney(cm)}</td><td class="amt" data-label="${t('rep_total_col')}" style="color:var(--text-muted);">${fmtMoney(ct)}</td></tr>`;
       }).join('');
   }).join('')||`<tr><td colspan="3" class="empty">${t('rep_no_data')}<div><button type="button" class="btn sm" data-open-modal="transaction">+ ${tt('أضف معاملة','Add transaction')}</button></div></td></tr>`;
 
@@ -5124,11 +5283,11 @@ function _renderReportsInner(){
     const amt=amounts[months.indexOf(mk)];
     if(useCat){
       if(!amt)return '';
-      return `<tr data-drill-month="${mk}" style="cursor:pointer;"><td class="td-date" data-label="">${mk}</td><td class="amt" title="${fmtMoney(amt)}" data-label="${t('rep_amount_th')}">${fmtCompact(amt)}</td></tr>`;
+      return `<tr data-drill-month="${esc(mk)}" style="cursor:pointer;"><td class="td-date" data-label="">${esc(mk)}</td><td class="amt" title="${fmtMoney(amt)}" data-label="${t('rep_amount_th')}">${fmtCompact(amt)}</td></tr>`;
     }
     const inc=_incInRange(mk,mk,null), netM=inc-amt;
     if(!amt && !inc) return '';
-    return `<tr data-drill-month="${mk}" style="cursor:pointer;"><td class="td-date" data-label="">${mk}</td><td class="amt pos" title="${fmtMoney(inc)}" data-label="${tt('الدخل','Income')}">${fmtCompact(inc)}</td><td class="amt neg" title="${fmtMoney(amt)}" data-label="${tt('المصاريف','Expenses')}">${fmtCompact(amt)}</td><td class="amt ${netM>=0?'pos':'neg'}" title="${fmtMoney(Math.abs(netM))}" data-label="${tt('الصافي','Net')}">${netM>=0?'+':'-'}${fmtCompact(Math.abs(netM))}</td></tr>`;
+    return `<tr data-drill-month="${esc(mk)}" style="cursor:pointer;"><td class="td-date" data-label="">${esc(mk)}</td><td class="amt pos" title="${fmtMoney(inc)}" data-label="${tt('الدخل','Income')}">${fmtCompact(inc)}</td><td class="amt neg" title="${fmtMoney(amt)}" data-label="${tt('المصاريف','Expenses')}">${fmtCompact(amt)}</td><td class="amt ${netM>=0?'pos':'neg'}" title="${fmtMoney(Math.abs(netM))}" data-label="${tt('الصافي','Net')}">${netM>=0?'+':'-'}${fmtCompact(Math.abs(netM))}</td></tr>`;
   }).filter(Boolean).join('')||`<tr><td colspan="${useCat?2:4}" class="empty">${t('rep_no_data')}<div><button type="button" class="btn sm" data-open-modal="transaction">+ ${tt('أضف معاملة','Add transaction')}</button></div></td></tr>`;
   renderRepInsights();
 }
@@ -5203,8 +5362,8 @@ function renderVehicles(){
     return `<div class="commit-card">
       <div class="top">
         <div>
-          <div class="name" dir="auto">${v.name}</div>
-          <div class="meta">${v.type==='car'?(LANG==='ar'?'🚗 سيارة':'🚗 Car'):(LANG==='ar'?'🛵 سكوتر':'🛵 Scooter')}${v.plateNote?' · '+v.plateNote:''}</div>
+          <div class="name" dir="auto">${esc(v.name)}</div>
+          <div class="meta">${esc(v.type==='car'?(LANG==='ar'?'🚗 سيارة':'🚗 Car'):(LANG==='ar'?'🛵 سكوتر':'🛵 Scooter'))}${v.plateNote?' · '+v.plateNote:''}</div>
         </div>
         <span class="tag">${tt(`${logsCount} سجل`, `${logsCount} log${logsCount===1?'':'s'}`)}</span>
       </div>
@@ -5212,8 +5371,8 @@ function renderVehicles(){
         <span>${LANG==='ar'?'العداد':'Odometer'}</span><span class="num">${odo!=null? fmtMoney(odo)+' km' : '—'}${v.manualOdometerKm!=null?` <span class="tag" title="${tt('قراءة يدوية — مش من آخر معاملة','Manual reading — not from the last transaction')}" style="font-size:11.5px;">${tt('يدوي','manual')}</span>`:''}</span>
       </div>
       <div style="display:flex;gap:6px;align-items:center;margin-top:6px;">
-        <input type="number" step="1" data-manual-odo="${v.id}" value="${v.manualOdometerKm!=null?v.manualOdometerKm:''}" placeholder="${tt('قراءة عداد يدوية (كم) — فاضية = من آخر معاملة','Manual odometer (km) — blank = last transaction')}" style="flex:1;min-width:0;background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:7px 8px;">
-        <button class="btn secondary sm" data-save-odo="${v.id}">${tt('حفظ','Save')}</button>
+        <input type="number" step="1" data-manual-odo="${esc(v.id)}" value="${v.manualOdometerKm!=null?v.manualOdometerKm:''}" placeholder="${tt('قراءة عداد يدوية (كم) — فاضية = من آخر معاملة','Manual odometer (km) — blank = last transaction')}" style="flex:1;min-width:0;background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:7px 8px;">
+        <button class="btn secondary sm" data-save-odo="${esc(v.id)}">${tt('حفظ','Save')}</button>
       </div>
       ${fuelStatus ? `<div class="stats" style="margin-top:4px;">
         <span>${LANG==='ar'?'⛽ مدى الوقود':'⛽ Fuel range'}</span><span class="num" style="color:${fuelStatus.overdue?'var(--negative)':(fuelStatus.remaining<=100?'var(--warning)':'var(--positive)')}">${fuelStatus.overdue?(LANG==='ar'?'الوقود قد نفد':'Likely empty'):(fmtMoney(fuelStatus.remaining)+(LANG==='ar'?' كم متبقية':' km left'))}</span>
@@ -5232,10 +5391,10 @@ function renderVehicles(){
       </div>` : ''}
       ${docsCount? `<div class="meta" style="margin-top:8px;">${tt(`${docsCount} مستند متابَع`, `${docsCount} document${docsCount===1?'':'s'} tracked`)}</div>` : ''}
       <div class="actions">
-        <button class="btn sm" data-add-vlog="${v.id}">⛽ ${tt('تسجيل تفويلة / صيانة','Log fuel / service')}</button>
-        <button class="btn secondary sm" data-view-vehicle="${v.id}">${t('veh_view_log')}</button>
-        <button class="btn ghost sm" data-edit-vehicle="${v.id}">${t('veh_btn_edit')}</button>
-        <button class="btn ghost sm" data-del-vehicle="${v.id}">${t('veh_btn_delete')}</button>
+        <button class="btn sm" data-add-vlog="${esc(v.id)}">⛽ ${tt('تسجيل تفويلة / صيانة','Log fuel / service')}</button>
+        <button class="btn secondary sm" data-view-vehicle="${esc(v.id)}">${t('veh_view_log')}</button>
+        <button class="btn ghost sm" data-edit-vehicle="${esc(v.id)}">${t('veh_btn_edit')}</button>
+        <button class="btn ghost sm" data-del-vehicle="${esc(v.id)}">${t('veh_btn_delete')}</button>
       </div>
     </div>`;
   }).join('');
@@ -5355,8 +5514,8 @@ function _vlogTypeDropdownRender(){
   listEl.innerHTML = keys.map(key=>{
     const checked = _vlTypes.size===0 || _vlTypes.has(key);
     return `<label style="display:flex;align-items:center;gap:8px;padding:6px 12px;cursor:pointer;border-radius:5px;margin:1px 4px;user-select:none;" onmouseenter="this.style.background='var(--surface-2)'" onmouseleave="this.style.background=''">
-      <input type="checkbox" data-vlog-key="${key}" ${checked?'checked':''} style="width:14px;height:14px;accent-color:var(--accent);flex:none;cursor:pointer;">
-      <span style="font-size:12.5px;">${vlogFilterLabel(key)}</span>
+      <input type="checkbox" data-vlog-key="${esc(key)}" ${checked?'checked':''} style="width:14px;height:14px;accent-color:var(--accent);flex:none;cursor:pointer;">
+      <span style="font-size:12.5px;">${esc(vlogFilterLabel(key))}</span>
     </label>`;
   }).join('');
   listEl.querySelectorAll('[data-vlog-key]').forEach(cb=>{
@@ -5407,7 +5566,7 @@ function renderVehicleLogsPanel(){
 
   // Keep the vehicle <select> in sync with the vehicle list without clobbering the user's choice.
   const vehOptionsHtml = `<option value="all">${LANG==='ar'?'كل المركبات':'All vehicles'}</option>` + DB.vehicles.map(v=>
-    `<option value="${v.id}">${v.type==='scooter'?'🛵':'🚗'} ${v.name}</option>`).join('');
+    `<option value="${esc(v.id)}">${esc(v.type==='scooter'?'🛵':'🚗')} ${esc(v.name)}</option>`).join('');
   if(vehSel.innerHTML !== vehOptionsHtml) vehSel.innerHTML = vehOptionsHtml;
   if(_vlVehicle!=='all' && !DB.vehicles.some(v=>v.id===_vlVehicle)) _vlVehicle = 'all';
   vehSel.value = _vlVehicle;
@@ -5426,20 +5585,20 @@ function renderVehicleLogsPanel(){
 
   // Table
   document.getElementById('vlogs-table-body').innerHTML = logs.map(l=>`<tr>
-      <td class="td-date" data-label="">${fmtDate(l.date)} · ${l.vehicleIcon} ${l.vehicleName}</td>
-      <td data-label="${t('th_type')}"><span class="tag">${vlogFilterLabel(vlogFilterKey(l))}</span></td>
+      <td class="td-date" data-label="">${esc(fmtDate(l.date))} · ${esc(l.vehicleIcon)} ${esc(l.vehicleName)}</td>
+      <td data-label="${t('th_type')}"><span class="tag">${esc(vlogFilterLabel(vlogFilterKey(l)))}</span></td>
       <td class="amt neg" data-label="${t('th_amount')}">${fmtMoney(l.amount)}</td>
       <td class="amt" data-label="${t('th_km')}">${l.odometerKm!=null?fmtMoney(l.odometerKm):'—'}</td>
       <td class="amt" data-label="${t('th_dist')}">${l.distance!=null?fmtMoney(l.distance):'—'}</td>
       <td class="amt" data-label="${t('th_kmpl')}">${l.consumptionOutlier
-        ? l.kmPerLiterRaw+' <span class="tag warning">⚠ '+tt('قراءة شاذة','outlier')+'</span> <button type="button" class="btn ghost sm" data-confirm-consumption="'+l.id+'">'+tt('تأكيدها','Confirm')+'</button>'
+        ? esc(l.kmPerLiterRaw)+' <span class="tag warning">⚠ '+tt('قراءة شاذة','outlier')+'</span> <button type="button" class="btn ghost sm" data-confirm-consumption="'+esc(l.id)+'">'+tt('تأكيدها','Confirm')+'</button>'
         : l.kmPerLiter!=null ? l.kmPerLiter+(l.costPerKm!=null?' <small style="color:var(--muted)">('+l.costPerKm+' '+tt('ج/كم','EGP/km')+')</small>':'')
-        : l.type==='fuel' ? '<small style="color:var(--muted)">'+(l.fillType==='partial'?tt('جزئية — بتتجمع','partial — accumulating'):tt('لسه بنجمع بيانات','still collecting data'))+'</small>'
+        : esc(l.type)==='fuel' ? '<small style="color:var(--muted)">'+(l.fillType==='partial'?tt('جزئية — بتتجمع','partial — accumulating'):tt('لسه بنجمع بيانات','still collecting data'))+'</small>'
         : '—'}</td>
-      <td class="td-note" dir="auto" data-label="${t('th_note')}">${l.note||''}</td>
+      <td class="td-note" dir="auto" data-label="${t('th_note')}">${esc(l.note||'')}</td>
       <td class="td-actions">
-        <button class="btn ghost sm" data-edit-vlog="${l.id}">${t('btn_edit')}</button>
-        <button class="btn ghost sm" data-del-vlog="${l.id}">${t('btn_delete')}</button>
+        <button class="btn ghost sm" data-edit-vlog="${esc(l.id)}">${t('btn_edit')}</button>
+        <button class="btn ghost sm" data-del-vlog="${esc(l.id)}">${t('btn_delete')}</button>
       </td>
     </tr>`).join('') + (logs.length ? (()=>{
       // Total row: Amount and Distance are the only two summable columns here — odometer and
@@ -5507,7 +5666,7 @@ function renderVehicleLogsPanel(){
       .filter(l => !_vlFrom || l.date>=_vlFrom)
       .filter(l => !_vlTo || l.date<=_vlTo)
       .sort((a,b)=>a.date.localeCompare(b.date));
-    chartHeader.innerHTML = `<div style="font-weight:700;font-size:14px;">${LANG==='ar'?'كفاءة الوقود':'Fuel Efficiency'} — ${v?v.name:''}</div>
+    chartHeader.innerHTML = `<div style="font-weight:700;font-size:14px;">${LANG==='ar'?'كفاءة الوقود':'Fuel Efficiency'} — ${esc(v?v.name:'')}</div>
       <div class="help-text" style="margin:2px 0 0 0;">${LANG==='ar'?'كم/لتر من تانك كامل لتانك كامل، والقراءات الشاذة بره المتوسط لحد ما تأكدها':'km/L full-tank to full-tank; outlier readings stay out until you confirm them'}</div>`;
     _drawVehicleLogsChart('line', series.map(l=>l.date.slice(8,10)+'/'+l.date.slice(5,7)), series.map(l=>l.kmPerLiter), {
       showAverage: true, emptyText: LANG==='ar'?'سجّل تعبئتين وقود على الأقل مع قراءة العداد لرؤية الترند':'Log at least 2 fuel fill-ups with odometer readings for this vehicle to see a trend'
@@ -5599,11 +5758,11 @@ function budgetCardHTML(c, mKey, nested){
   const expanded = expandedBudgetCats.has(c.id);
   return `<div class="${nested?'card':'commit-card'}" style="${nested?'padding:12px 14px;':''}">
     <div class="top">
-      <div><div class="name" style="${nested?'font-size:13px;':''}">${c.name}</div><div class="meta">${LANG==='ar'?'هذا الشهر حتى الآن':'this month so far'}: EGP ${fmtCompact(spent)}${limit>0 ? ` ${LANG==='ar'?'من':'of'} EGP ${fmtCompact(limit)}` : ''}</div></div>
+      <div><div class="name" style="${nested?'font-size:13px;':''}">${esc(c.name)}</div><div class="meta">${LANG==='ar'?'هذا الشهر حتى الآن':'this month so far'}: EGP ${fmtCompact(spent)}${limit>0 ? ` ${LANG==='ar'?'من':'of'} EGP ${fmtCompact(limit)}` : ''}</div></div>
       <div style="display:flex;align-items:center;gap:8px;">
         ${limit>0 ? `<span style="font-weight:800;font-size:${nested?'13px':'16px'};color:${pctRaw>90?'var(--negative)':pctRaw>=70?'var(--warning)':'var(--positive)'};">${pctRaw}%</span>` : ''}
         ${over ? (LANG==='ar'?'<span class="tag expense">تجاوز</span>':'<span class="tag expense">Over</span>') : (limit>0?(LANG==='ar'?'<span class="tag income">ضمن الحد</span>':'<span class="tag income">On track</span>'):'')}
-        ${!nested && children.length ? `<button class="btn ghost sm" data-toggle-budget-cat="${c.id}">${expanded ? tt('▲ إخفاء الفئات الفرعية','▲ Hide sub-categories') : tt(`▼ فئات فرعية (${children.length})`, `▼ Sub-categories (${children.length})`)}</button>` : ''}
+        ${!nested && children.length ? `<button class="btn ghost sm" data-toggle-budget-cat="${esc(c.id)}">${expanded ? tt('▲ إخفاء الفئات الفرعية','▲ Hide sub-categories') : tt(`▼ فئات فرعية (${children.length})`, `▼ Sub-categories (${children.length})`)}</button>` : ''}
       </div>
     </div>
     ${limit>0 ? `<div class="progress-bar"><div class="fill ${over?'over':''}" style="width:${pct}%;"></div></div>
@@ -5611,10 +5770,10 @@ function budgetCardHTML(c, mKey, nested){
     ${budgetForecastLine(c, mKey, nested, limit, spent)}
     <div class="field" style="margin-top:12px;margin-bottom:6px;">
       <label>${LANG==='ar'?'الحد الشهري (جنيه)':'Monthly Limit (EGP)'}</label>
-      <input type="number" step="10" min="0" inputmode="decimal" data-budget-input="${c.id}" value="${limit||''}" placeholder="${LANG==='ar'?'بدون حد محدد':'no limit set'}">
+      <input type="number" step="10" min="0" inputmode="decimal" data-budget-input="${esc(c.id)}" value="${limit||''}" placeholder="${LANG==='ar'?'بدون حد محدد':'no limit set'}">
     </div>
     <div class="meta" style="margin-bottom:8px;">${LANG==='ar'?'متوسط آخر 3 شهور':'Avg. last 3 months'}: EGP ${fmtCompact(avg3)}</div>
-    <button class="btn ghost sm" data-suggest-budget="${c.id}" data-suggest-value="${Math.round(avg3)}">${LANG==='ar'?'استخدم المتوسط كحد':'Use average as limit'}</button>
+    <button class="btn ghost sm" data-suggest-budget="${esc(c.id)}" data-suggest-value="${Math.round(avg3)}">${LANG==='ar'?'استخدم المتوسط كحد':'Use average as limit'}</button>
     ${!nested && children.length && expanded ? `<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);">
       ${children.map(child=>budgetCardHTML(child, mKey, true)).join('')}
     </div>` : ''}
@@ -5766,7 +5925,7 @@ document.getElementById('view-budgets').addEventListener('click', e=>{
 // transfer, commitment payment, or vehicle log. Only "Hidden from Accounts list" does that,
 // since that flag specifically means "I'm done actively using this account."
 function accountOptions(selected){
-  return DB.accounts.filter(a=>!a.hiddenFromAccountsList).map(a=>`<option value="${a.id}" ${a.id===selected?'selected':''}>${a.name} (${a.currency})</option>`).join('');
+  return DB.accounts.filter(a=>!a.hiddenFromAccountsList).map(a=>`<option value="${esc(a.id)}" ${esc(a.id===selected?'selected':'')}>${esc(a.name)} (${esc(a.currency)})</option>`).join('');
 }
 function categoryOptions(type, selected){
   // Build tree with <optgroup> for parents and indented children
@@ -5778,14 +5937,14 @@ function categoryOptions(type, selected){
     const children = DB.categories.filter(c=>c.type===type && c.parentId===p.id);
     if(children.length){
       // Parent is selectable + has children shown in group
-      rows.push(`<optgroup label="${p.name}">`);
-      rows.push(`<option value="${p.id}" ${p.id===selected?'selected':''}>${p.name} (${tt('كل البند','general')})</option>`);
+      rows.push(`<optgroup label="${esc(p.name)}">`);
+      rows.push(`<option value="${esc(p.id)}" ${esc(p.id===selected?'selected':'')}>${esc(p.name)} (${tt('كل البند','general')})</option>`);
       children.forEach(c=>{
-        rows.push(`<option value="${c.id}" ${c.id===selected?'selected':''}>　└ ${c.name}</option>`);
+        rows.push(`<option value="${esc(c.id)}" ${esc(c.id===selected?'selected':'')}>　└ ${esc(c.name)}</option>`);
       });
       rows.push(`</optgroup>`);
     } else {
-      rows.push(`<option value="${p.id}" ${p.id===selected?'selected':''} style="font-weight:600;">${p.name}</option>`);
+      rows.push(`<option value="${esc(p.id)}" ${esc(p.id===selected?'selected':'')} style="font-weight:600;">${esc(p.name)}</option>`);
     }
   });
   return rows.join('');
@@ -5926,7 +6085,7 @@ function openCategoryPicker(backdrop, sel, typeVal, returnFocusEl){
 
 function categoryParentOptions(type, selected){
   return DB.categories.filter(c=>c.type===type && !c.parentId && !isAdjustmentCategory(c.id))
-    .map(c=>`<option value="${c.id}" ${c.id===selected?'selected':''}>${c.name}</option>`).join('');
+    .map(c=>`<option value="${esc(c.id)}" ${esc(c.id===selected?'selected':'')}>${esc(c.name)}</option>`).join('');
 }
 function vehicleLogTypeOptions(selected){
   const opts = [
@@ -5950,24 +6109,24 @@ function openModal(kind, ctx={}){
     html = `<div class="modal">
       <h2>${editing ? tt('تعديل الحساب','Edit Account') : tt('حساب جديد','New Account')}</h2>
       <form id="form-account">
-        ${editing ? `<input type="hidden" name="accountId" value="${editing.id}">` : ''}
-        <div class="field"><label>${tt('الاسم','Name')}</label><input name="name" required placeholder="${tt('مثال: حساب بنكي','e.g. Bank account')}" value="${editing?editing.name:''}"></div>
+        ${editing ? `<input type="hidden" name="accountId" value="${esc(editing.id)}">` : ''}
+        <div class="field"><label>${tt('الاسم','Name')}</label><input name="name" required placeholder="${tt('مثال: حساب بنكي','e.g. Bank account')}" value="${esc(editing?editing.name:'')}"></div>
         <div class="field-row">
           <div class="field"><label>${tt('النوع','Type')}</label>
             <select name="type">
-              <option value="cash" ${editing&&editing.type==='cash'?'selected':''}>${tt('كاش','Cash')}</option>
-              <option value="bank" ${editing&&editing.type==='bank'?'selected':''}>${tt('بنك','Bank')}</option>
-              <option value="wallet" ${editing&&editing.type==='wallet'?'selected':''}>${tt('محفظة إلكترونية','Mobile Wallet')}</option>
+              <option value="cash" ${esc(editing&&editing.type==='cash'?'selected':'')}>${tt('كاش','Cash')}</option>
+              <option value="bank" ${esc(editing&&editing.type==='bank'?'selected':'')}>${tt('بنك','Bank')}</option>
+              <option value="wallet" ${esc(editing&&editing.type==='wallet'?'selected':'')}>${tt('محفظة إلكترونية','Mobile Wallet')}</option>
             </select>
           </div>
           <div class="field"><label>${tt('العملة','Currency')}</label>
-            ${currencyLocked ? `<select name="currency" disabled><option value="${editing.currency}" selected>${editing.currency}</option></select><input type="hidden" name="currency" value="${editing.currency}">` : `<select name="currency">${DB.fxRates.map(r=>`<option value="${r.currency}" ${editing&&editing.currency===r.currency?'selected':''}>${r.currency}</option>`).join('')}</select>`}
+            ${currencyLocked ? `<select name="currency" disabled><option value="${esc(editing.currency)}" selected>${esc(editing.currency)}</option></select><input type="hidden" name="currency" value="${esc(editing.currency)}">` : `<select name="currency">${DB.fxRates.map(r=>`<option value="${esc(r.currency)}" ${esc(editing&&editing.currency===r.currency?'selected':'')}>${esc(r.currency)}</option>`).join('')}</select>`}
           </div>
         </div>
         ${currencyLocked ? `<div class="help-text" style="margin-top:-6px;">${tt('الحساب ده عليه معاملات، فمينفعش تغيّر عملته — لو محتاج عملة تانية، اعمل حساب جديد بالعملة دي.','This account already has transactions, so its currency cannot be changed — create a new account with the desired currency instead.')}</div>` : ''}
         <div class="field-row">
           <div class="field"><label>${tt('الرصيد الافتتاحي','Opening Balance')}</label><input type="number" step="0.01" name="openingBalance" value="${editing?editing.openingBalance:0}"></div>
-          <div class="field"><label>${tt('تاريخ الافتتاح','Opening Date')}</label><input type="date" name="openingDate" value="${editing?editing.openingDate:todayLocalISO()}"></div>
+          <div class="field"><label>${tt('تاريخ الافتتاح','Opening Date')}</label><input type="date" name="openingDate" value="${esc(editing?editing.openingDate:todayLocalISO())}"></div>
         </div>
         <div class="field">
           <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
@@ -5995,14 +6154,14 @@ function openModal(kind, ctx={}){
     const idField = isAsset ? 'assetId' : 'liabilityId';
     html = `<div class="modal">
       <h2>${editing ? (isAsset?tt('تعديل الأصل','Edit Asset'):tt('تعديل الالتزام','Edit Liability')) : (isAsset?tt('أصل جديد','New Asset'):tt('التزام جديد','New Liability'))}</h2>
-      <form id="form-${kind}">
-        ${editing ? `<input type="hidden" name="${idField}" value="${editing.id}">` : ''}
-        <div class="field"><label>${tt('الاسم','Name')}</label><input name="name" required value="${editing?editing.name:''}" placeholder="${isAsset?tt('مثال: شقة، ذهب، محفظة استثمار','e.g. apartment, gold, investment portfolio'):tt('مثال: قرض شخصي','e.g. personal loan')}"></div>
+      <form id="form-${esc(kind)}">
+        ${editing ? `<input type="hidden" name="${idField}" value="${esc(editing.id)}">` : ''}
+        <div class="field"><label>${tt('الاسم','Name')}</label><input name="name" required value="${esc(editing?editing.name:'')}" placeholder="${isAsset?tt('مثال: شقة، ذهب، محفظة استثمار','e.g. apartment, gold, investment portfolio'):tt('مثال: قرض شخصي','e.g. personal loan')}"></div>
         <div class="field-row">
           <div class="field"><label>${isAsset?tt('القيمة الحالية','Current Value'):tt('المبلغ المتبقي','Remaining Amount')}</label><input type="number" step="0.01" name="value" required value="${editing?editing.value:''}"></div>
-          <div class="field"><label>${tt('العملة','Currency')}</label><select name="currency">${DB.fxRates.map(r=>`<option value="${r.currency}" ${editing&&editing.currency===r.currency?'selected':''}>${r.currency}</option>`).join('')}</select></div>
+          <div class="field"><label>${tt('العملة','Currency')}</label><select name="currency">${DB.fxRates.map(r=>`<option value="${esc(r.currency)}" ${esc(editing&&editing.currency===r.currency?'selected':'')}>${esc(r.currency)}</option>`).join('')}</select></div>
         </div>
-        <div class="field"><label>${tt('ملاحظة (اختياري)','Note (optional)')}</label><input name="note" dir="auto" value="${editing?(editing.note||''):''}"></div>
+        <div class="field"><label>${tt('ملاحظة (اختياري)','Note (optional)')}</label><input name="note" dir="auto" value="${esc(editing?(editing.note||''):'')}"></div>
         <div class="modal-actions">
           <button type="button" class="btn secondary" data-close>${tt('إلغاء','Cancel')}</button>
           <button type="submit" class="btn">${editing ? tt('حفظ التعديلات','Save Changes') : tt('حفظ','Save')}</button>
@@ -6022,12 +6181,12 @@ function openModal(kind, ctx={}){
         ${tt('اختار الفئة الحقيقية اللي الفرق ده يخصها — بعد الحفظ هيتحسب كمعاملة عادية في التقارير بدل ما يفضل معلّق.','Pick the real category this difference belongs to — after saving it will count as a normal transaction in reports instead of staying pending.')}
       </div>
       <div class="field-row" style="margin-bottom:14px;">
-        <div class="field"><label>${tt('التاريخ','Date')}</label><div style="padding:9px 0;font-family:var(--font-mono);">${fmtDate(t.date)}</div></div>
-        <div class="field"><label>${tt('الحساب','Account')}</label><div style="padding:9px 0;">${acc?acc.name:'—'}</div></div>
-        <div class="field"><label>${tt('المبلغ','Amount')}</label><div style="padding:9px 0;font-family:var(--font-mono);" class="${t.type==='income'?'pos':'neg'}">${sign}${t.currency} ${fmtMoney(t.amount)}</div></div>
+        <div class="field"><label>${tt('التاريخ','Date')}</label><div style="padding:9px 0;font-family:var(--font-mono);">${esc(fmtDate(t.date))}</div></div>
+        <div class="field"><label>${tt('الحساب','Account')}</label><div style="padding:9px 0;">${esc(acc?acc.name:'—')}</div></div>
+        <div class="field"><label>${tt('المبلغ','Amount')}</label><div style="padding:9px 0;font-family:var(--font-mono);" class="${esc(t.type==='income'?'pos':'neg')}">${sign}${esc(t.currency)} ${fmtMoney(t.amount)}</div></div>
       </div>
       <form id="form-close-adjustment">
-        <input type="hidden" name="txnId" value="${t.id}">
+        <input type="hidden" name="txnId" value="${esc(t.id)}">
         <div class="field">
           <label>${tt('الفئة الحقيقية','Real category')}</label>
           <select name="categoryId" required>${categoryOptions(t.type, undefined)}</select>
@@ -6044,14 +6203,14 @@ function openModal(kind, ctx={}){
     const a = accountById(ctx.accountId);
     const computed = accountBalance(a);
     html = `<div class="modal">
-      <h2>${tt('مطابقة','Reconcile')} — ${a.name}</h2>
+      <h2>${tt('مطابقة','Reconcile')} — ${esc(a.name)}</h2>
       <div class="help-text">
-        ${tt(`النظام بيوضح <strong>${a.currency} ${fmtMoney(computed)}</strong>. اعدّ فلوسك الفعلية أو راجع رصيدك الحقيقي في البنك واكتبه تحت — لو فيه فرق، ده غالباً معناه إن فيه معاملة ناقصة في مكان ما.`, `System shows <strong>${a.currency} ${fmtMoney(computed)}</strong>. Count your actual cash / check your actual bank balance and enter it below — if there's a difference, it usually means a transaction is missing somewhere.`)}
+        ${tt(`النظام بيوضح <strong>${esc(a.currency)} ${fmtMoney(computed)}</strong>. اعدّ فلوسك الفعلية أو راجع رصيدك الحقيقي في البنك واكتبه تحت — لو فيه فرق، ده غالباً معناه إن فيه معاملة ناقصة في مكان ما.`, `System shows <strong>${esc(a.currency)} ${fmtMoney(computed)}</strong>. Count your actual cash / check your actual bank balance and enter it below — if there's a difference, it usually means a transaction is missing somewhere.`)}
       </div>
       <form id="form-reconcile">
-        <input type="hidden" name="accountId" value="${a.id}">
+        <input type="hidden" name="accountId" value="${esc(a.id)}">
         <input type="hidden" name="computed" value="${computed}">
-        <div class="field"><label>${tt('الرصيد الفعلي','Actual Balance')} (${a.currency})</label><input type="number" step="0.01" name="actualBalance" id="reconcile-actual" required></div>
+        <div class="field"><label>${tt('الرصيد الفعلي','Actual Balance')} (${esc(a.currency)})</label><input type="number" step="0.01" name="actualBalance" id="reconcile-actual" required></div>
         <div class="card" id="reconcile-diff-card" style="margin-bottom:14px;display:none;">
           <h3>${tt('الفرق','Difference')}</h3>
           <div class="big" id="reconcile-diff-value"></div>
@@ -6079,11 +6238,11 @@ function openModal(kind, ctx={}){
           const computed = accountBalance(a);
           return `<div class="field-row" style="align-items:flex-end;">
             <div class="field" style="flex:1.4;margin-bottom:14px;">
-              <label>${a.name} <span style="color:var(--text-faint);">(${tt('النظام','system')}: ${a.currency} ${fmtMoney(computed)})</span></label>
-              <input type="number" step="0.01" name="actual_${a.id}" data-recall-actual="${a.id}" data-recall-computed="${computed}" data-recall-currency="${a.currency}" placeholder="${tt('الفعلي','actual')} ${a.currency}">
+              <label>${esc(a.name)} <span style="color:var(--text-faint);">(${tt('النظام','system')}: ${esc(a.currency)} ${fmtMoney(computed)})</span></label>
+              <input type="number" step="0.01" name="actual_${esc(a.id)}" data-recall-actual="${esc(a.id)}" data-recall-computed="${computed}" data-recall-currency="${esc(a.currency)}" placeholder="${tt('الفعلي','actual')} ${esc(a.currency)}">
             </div>
             <div class="field" style="margin-bottom:14px;">
-              <div class="num" data-recall-diff="${a.id}" style="text-align:right;color:var(--text-faint);padding-bottom:9px;">—</div>
+              <div class="num" data-recall-diff="${esc(a.id)}" style="text-align:right;color:var(--text-faint);padding-bottom:9px;">—</div>
             </div>
           </div>`;
         }).join('')}
@@ -6117,16 +6276,16 @@ function openModal(kind, ctx={}){
       html = `<div class="modal">
         <h2>${tt('تعديل التحويل','Edit Transfer')}</h2>
         <form id="form-transaction">
-          <input type="hidden" name="transferPairId" value="${editing.transferPairId}">
+          <input type="hidden" name="transferPairId" value="${esc(editing.transferPairId)}">
           <div class="field">
             <label>${tt('الحسابات','Accounts')}</label>
-            <div class="help-text" style="margin-bottom:0;">${fromAcc?fromAcc.name:'—'} → ${toAcc?toAcc.name:'—'} (${tt('مش قابل للتعديل — احذف وأنشئ من جديد عشان تغيّر الحسابات','not editable — delete and re-create to change accounts')})</div>
+            <div class="help-text" style="margin-bottom:0;">${esc(fromAcc?fromAcc.name:'—')} → ${esc(toAcc?toAcc.name:'—')} (${tt('مش قابل للتعديل — احذف وأنشئ من جديد عشان تغيّر الحسابات','not editable — delete and re-create to change accounts')})</div>
           </div>
           <div class="field-row">
-            <div class="field"><label>${tt('التاريخ','Date')}</label><input type="date" name="date" value="${fromTxn?fromTxn.date:editing.date}" required></div>
-            <div class="field"><label>${tt('المبلغ','Amount')} (${fromAcc?fromAcc.currency:''})</label><input type="number" step="0.01" name="amount" value="${fromTxn?fromTxn.amount:editing.amount}" required></div>
+            <div class="field"><label>${tt('التاريخ','Date')}</label><input type="date" name="date" value="${esc(fromTxn?fromTxn.date:editing.date)}" required></div>
+            <div class="field"><label>${tt('المبلغ','Amount')} (${esc(fromAcc?fromAcc.currency:'')})</label><input type="number" step="0.01" name="amount" value="${fromTxn?fromTxn.amount:editing.amount}" required></div>
           </div>
-          <div class="field"><label>${tt('ملاحظة (اختياري)','Note (optional)')}</label><input name="note" dir="auto" value="${(fromTxn?fromTxn.note:editing.note)||''}" placeholder="${tt('مثال: صيانة العربية','e.g. car maintenance')}"></div>
+          <div class="field"><label>${tt('ملاحظة (اختياري)','Note (optional)')}</label><input name="note" dir="auto" value="${esc((fromTxn?fromTxn.note:editing.note)||'')}" placeholder="${tt('مثال: صيانة العربية','e.g. car maintenance')}"></div>
           <div class="modal-actions">
             <button type="button" class="btn secondary" data-close>${tt('إلغاء','Cancel')}</button>
             <button type="submit" class="btn">${tt('حفظ التعديلات','Save Changes')}</button>
@@ -6142,7 +6301,7 @@ function openModal(kind, ctx={}){
       html = `<div class="modal">
         <h2>${editing ? tt('تعديل المعاملة','Edit Transaction') : tt('معاملة جديدة','New Transaction')}</h2>
         <form id="form-transaction">
-          ${editing ? `<input type="hidden" name="txnId" value="${editing.id}">` : ''}
+          ${editing ? `<input type="hidden" name="txnId" value="${esc(editing.id)}">` : ''}
           <div class="field">
             <label>${tt('النوع','Type')}</label>
             <div class="radio-group" id="txn-type-group">
@@ -6150,10 +6309,10 @@ function openModal(kind, ctx={}){
               <div class="radio-opt ${typeVal==='income'?'selected':''}" data-val="income">${tt('دخل','Income')}</div>
               ${editing ? '' : `<div class="radio-opt" data-val="transfer">${tt('تحويل','Transfer')}</div>`}
             </div>
-            <input type="hidden" name="type" value="${typeVal}">
+            <input type="hidden" name="type" value="${esc(typeVal)}">
           </div>
           <div class="field-row">
-            <div class="field"><label>${tt('التاريخ','Date')}</label><input type="date" name="date" value="${editing?editing.date:todayLocalISO()}" required></div>
+            <div class="field"><label>${tt('التاريخ','Date')}</label><input type="date" name="date" value="${esc(editing?editing.date:todayLocalISO())}" required></div>
             <div class="field"><label>${tt('المبلغ','Amount')}</label><input type="number" step="0.01" inputmode="decimal" name="amount" value="${editing?editing.amount:(preCommit?preCommit.installmentAmount:(repeatFrom?repeatFrom.amount:''))}" required placeholder="0.00"></div>
           </div>
           <div class="field" id="txn-account-field">
@@ -6172,7 +6331,7 @@ function openModal(kind, ctx={}){
             <label>${tt('الالتزام المرتبط','Linked Commitment')} <span id="txn-commit-opt" style="color:var(--text-faint);">(${tt('اختياري','optional')})</span></label>
             <select name="commitmentId" id="txn-commitment-select">
               <option value="">${editing ? tt('بدون ربط','No link') : tt('اختر الالتزام...','Choose a commitment...')}</option>
-              ${DB.commitments.filter(c=>c.status!=='completed' || c.id===selCommitId).map(c=>`<option value="${c.id}" ${c.id===selCommitId?'selected':''}>${c.name}</option>`).join('')}
+              ${DB.commitments.filter(c=>c.status!=='completed' || c.id===selCommitId).map(c=>`<option value="${esc(c.id)}" ${esc(c.id===selCommitId?'selected':'')}>${esc(c.name)}</option>`).join('')}
             </select>
             <div class="help-text" style="margin-top:4px;">${tt('اختار الالتزام عشان المعاملة دي تتسجل كقسط تلقائياً في صفحة الالتزامات — مهما كانت الفئة.','Pick a commitment and this transaction is recorded as an installment on the Commitments page automatically — whatever the category.')}</div>
           </div>
@@ -6198,7 +6357,7 @@ function openModal(kind, ctx={}){
           <div class="help-text" id="txn-vehicle-hint" style="display:none;margin-top:-6px;">
             ${tt('دخول العداد هنا بيخلي MoneyMap يتابع كفاءة الوقود وفترات تغيير الزيت وعمر القطع تلقائياً لهذه المركبة.', 'Entering the odometer here lets MoneyMap track fuel efficiency, oil-change intervals and part wear for this vehicle automatically.')}
           </div>`}
-          <div class="field"><label>${tt('ملاحظة (اختياري)','Note (optional)')}</label><input name="note" dir="auto" value="${editing?(editing.note||''):(preCommit?preCommit.name:(repeatFrom?(repeatFrom.note||''):''))}" placeholder="${tt('مثال: صيانة العربية','e.g. car maintenance')}"></div>
+          <div class="field"><label>${tt('ملاحظة (اختياري)','Note (optional)')}</label><input name="note" dir="auto" value="${esc(editing?(editing.note||''):(preCommit?preCommit.name:(repeatFrom?(repeatFrom.note||''):'')))}" placeholder="${tt('مثال: صيانة العربية','e.g. car maintenance')}"></div>
           <div class="modal-actions">
             <button type="button" class="btn secondary" data-close>${tt('إلغاء','Cancel')}</button>
             <button type="submit" class="btn">${editing ? tt('حفظ التعديلات','Save Changes') : tt('حفظ المعاملة','Save Transaction')}</button>
@@ -6250,26 +6409,26 @@ function openModal(kind, ctx={}){
     // Build parent options for the same type, excluding the category itself, its own children,
     // and the internal Balance Adjustments category (system-only, not a valid parent)
     const parentOpts = DB.categories.filter(c=>c.type===cat.type && !c.parentId && c.id!==cat.id && !isAdjustmentCategory(c.id))
-      .map(c=>`<option value="${c.id}" ${c.id===cat.parentId?'selected':''}>${c.name}</option>`).join('');
+      .map(c=>`<option value="${esc(c.id)}" ${esc(c.id===cat.parentId?'selected':'')}>${esc(c.name)}</option>`).join('');
     const isVehicleParent = cat.parentId==='cat_car' || cat.parentId==='cat_scooter';
     html = `<div class="modal">
       <h2>${tt('تعديل الفئة','Edit Category')}</h2>
       <form id="form-category-edit">
-        <input type="hidden" name="catId" value="${cat.id}">
+        <input type="hidden" name="catId" value="${esc(cat.id)}">
         <div class="field">
           <label>${tt('النوع','Type')}</label>
-          <div style="font-size:13px;color:var(--text-muted);padding:6px 0;">${cat.type==='expense'?tt('مصروف','Expense'):tt('دخل','Income')} <span style="font-size:11px;">(${tt('النوع مش قابل للتغيير','type cannot be changed')})</span></div>
+          <div style="font-size:13px;color:var(--text-muted);padding:6px 0;">${esc(cat.type==='expense'?tt('مصروف','Expense'):tt('دخل','Income'))} <span style="font-size:11px;">(${tt('النوع مش قابل للتغيير','type cannot be changed')})</span></div>
         </div>
-        <div class="field"><label>${tt('الاسم','Name')}</label><input name="name" required value="${cat.name}" placeholder="${tt('مثال: كهرباء','e.g. Electricity')}"></div>
+        <div class="field"><label>${tt('الاسم','Name')}</label><input name="name" required value="${esc(cat.name)}" placeholder="${tt('مثال: كهرباء','e.g. Electricity')}"></div>
         <div class="field">
           <label>${tt('الفئة الرئيسية (اختياري)','Parent category (optional)')}</label>
           <select name="parentId" id="cat-edit-parent-select">
-            <option value="" ${!cat.parentId?'selected':''}>${tt('— بدون (رئيسية) —','— None (top-level) —')}</option>
+            <option value="" ${esc(!cat.parentId?'selected':'')}>${tt('— بدون (رئيسية) —','— None (top-level) —')}</option>
             ${parentOpts}
           </select>
         </div>
         ${cat.type==='expense' ? `<div class="field">
-          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" name="isFixed" value="1" ${isFixedCategory(cat.id)?'checked':''} style="width:auto;"> ${tt('مصروف ثابت (Fixed)','Fixed expense')}</label>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" name="isFixed" value="1" ${esc(isFixedCategory(cat.id)?'checked':'')} style="width:auto;"> ${tt('مصروف ثابت (Fixed)','Fixed expense')}</label>
           <div class="help-text">${tt('بيحدد الفرع ده يتحسب ثابت ولا متغير في التقارير.','Sets whether this branch counts as fixed or variable in Reports.')}</div>
         </div>` : ''}
         <div class="field" id="cat-edit-vlt-field" style="display:${isVehicleParent?'block':'none'};">
@@ -6290,9 +6449,9 @@ function openModal(kind, ctx={}){
     html = `<div class="modal">
       <h2>${editing ? tt('تعديل الالتزام','Edit Commitment') : tt('التزام جديد','New Commitment')}</h2>
       <form id="form-commitment">
-        ${editing ? `<input type="hidden" name="commitId" value="${editing.id}">
-        <input type="hidden" name="type" value="${editing.type}">
-        <input type="hidden" name="payoutDate" value="${editing.payoutDate||''}">` : `
+        ${editing ? `<input type="hidden" name="commitId" value="${esc(editing.id)}">
+        <input type="hidden" name="type" value="${esc(editing.type)}">
+        <input type="hidden" name="payoutDate" value="${esc(editing.payoutDate||'')}">` : `
         <div class="field">
           <label>${tt('النوع','Type')}</label>
           <div class="radio-group" id="commit-type-group">
@@ -6301,13 +6460,13 @@ function openModal(kind, ctx={}){
           </div>
           <input type="hidden" name="type" value="installment">
         </div>`}
-        <div class="field"><label>${tt('الاسم','Name')}</label><input name="name" value="${editing?editing.name:''}" required placeholder="${tt('مثال: تابلت أو الجمعية 1','e.g. tablet or savings group 1')}"></div>
+        <div class="field"><label>${tt('الاسم','Name')}</label><input name="name" value="${esc(editing?editing.name:'')}" required placeholder="${tt('مثال: تابلت أو الجمعية 1','e.g. tablet or savings group 1')}"></div>
         <div class="field-row">
           <div class="field"><label>${tt('المبلغ الكلي','Total Amount')}</label><input type="number" step="0.01" name="totalAmount" value="${editing?editing.totalAmount:''}" required></div>
           <div class="field"><label>${tt('القسط الشهري','Monthly Installment')}</label><input type="number" step="0.01" name="installmentAmount" value="${editing?editing.installmentAmount:''}" required></div>
         </div>
         <div class="field-row">
-          <div class="field"><label>${tt('تاريخ البداية','Start Date')}</label><input type="date" name="startDate" value="${editing?editing.startDate:todayLocalISO()}" required></div>
+          <div class="field"><label>${tt('تاريخ البداية','Start Date')}</label><input type="date" name="startDate" value="${esc(editing?editing.startDate:todayLocalISO())}" required></div>
           <div class="field"><label>${tt('إجمالي الأقساط','Total Installments')}</label><input type="number" name="totalInstallments" value="${editing?editing.totalInstallments:''}" required placeholder="${tt('مثال: 12','e.g. 12')}"></div>
         </div>
         ${editing ? '' : `<div class="field" id="commit-payout-field" style="display:none;">
@@ -6325,9 +6484,9 @@ function openModal(kind, ctx={}){
   if(kind==='payout'){
     const c = DB.commitments.find(x=>x.id===ctx.commitmentId);
     html = `<div class="modal">
-      <h2>${tt('تسجيل استلام الدور','Mark Payout Received')} — ${c.name}</h2>
+      <h2>${tt('تسجيل استلام الدور','Mark Payout Received')} — ${esc(c.name)}</h2>
       <form id="form-payout">
-        <input type="hidden" name="commitmentId" value="${c.id}">
+        <input type="hidden" name="commitmentId" value="${esc(c.id)}">
         <div class="field-row">
           <div class="field"><label>${tt('تاريخ الاستلام','Date Received')}</label><input type="date" name="date" value="${todayLocalISO()}" required></div>
           <div class="field"><label>${tt('المبلغ','Amount')}</label><input type="number" step="0.01" name="amount" value="${c.totalAmount}" required></div>
@@ -6365,10 +6524,10 @@ function openModal(kind, ctx={}){
           <thead><tr><th>${t('th_date')}</th><th>${t('th_category')}</th><th>${t('th_note')}</th><th class="amt">${t('th_amount')}</th></tr></thead>
           <tbody>
             ${rows.map(r=>`<tr>
-              <td class="td-date" data-label="">${fmtDate(r.date)}</td>
-              <td data-label="${t('th_category')}">${r.label}</td>
-              <td class="td-note" dir="auto" data-label="${t('th_note')}">${r.note||''}</td>
-              <td class="amt td-actions ${isIncome?'pos':'neg'}" data-label="${t('th_amount')}">${r.currency} ${fmtMoney(r.amount)}</td>
+              <td class="td-date" data-label="">${esc(fmtDate(r.date))}</td>
+              <td data-label="${t('th_category')}">${esc(r.label)}</td>
+              <td class="td-note" dir="auto" data-label="${t('th_note')}">${esc(r.note||'')}</td>
+              <td class="amt td-actions ${isIncome?'pos':'neg'}" data-label="${t('th_amount')}">${esc(r.currency)} ${fmtMoney(r.amount)}</td>
             </tr>`).join('') || `<tr><td colspan="4" class="empty">${LANG==='ar'?'لا توجد عمليات هذا الشهر بعد':'No entries yet this month'}</td></tr>`}
           </tbody>
         </table>
@@ -6422,16 +6581,16 @@ function openModal(kind, ctx={}){
     html = `<div class="modal">
       <h2>${tt('تعديل المركبة','Edit Vehicle')}</h2>
       <form id="form-vehicle-edit">
-        <input type="hidden" name="vehicleId" value="${v.id}">
-        <div class="field"><label>${tt('الاسم','Name')}</label><input name="name" required value="${v.name}" placeholder="${tt('مثال: العربية أو السكوتر','e.g. the car or the scooter')}"></div>
+        <input type="hidden" name="vehicleId" value="${esc(v.id)}">
+        <div class="field"><label>${tt('الاسم','Name')}</label><input name="name" required value="${esc(v.name)}" placeholder="${tt('مثال: العربية أو السكوتر','e.g. the car or the scooter')}"></div>
         <div class="field">
           <label>${tt('النوع','Type')}</label>
           <div class="radio-group" id="vehicle-edit-type-group">
-            <div class="radio-opt ${v.type==='car'?'selected':''}" data-val="car">🚗 ${tt('عربية','Car')}</div>
-            <div class="radio-opt ${v.type==='scooter'?'selected':''}" data-val="scooter">🛵 ${tt('سكوتر','Scooter')}</div>
-            <div class="radio-opt ${v.type==='motorcycle'?'selected':''}" data-val="motorcycle">🏍️ ${tt('موتوسيكل','Motorcycle')}</div>
+            <div class="radio-opt ${esc(v.type==='car'?'selected':'')}" data-val="car">🚗 ${tt('عربية','Car')}</div>
+            <div class="radio-opt ${esc(v.type==='scooter'?'selected':'')}" data-val="scooter">🛵 ${tt('سكوتر','Scooter')}</div>
+            <div class="radio-opt ${esc(v.type==='motorcycle'?'selected':'')}" data-val="motorcycle">🏍️ ${tt('موتوسيكل','Motorcycle')}</div>
           </div>
-          <input type="hidden" name="type" value="${v.type}">
+          <input type="hidden" name="type" value="${esc(v.type)}">
         </div>
         <div class="field"><label>${tt('رقم اللوحة / ملاحظة (اختياري)','Plate / Note (optional)')}</label><input name="plateNote" value="${v.plateNote||''}" placeholder="${tt('مثال: رقم اللوحة','e.g. plate number')}"></div>
         <div class="field-row">
@@ -6468,12 +6627,12 @@ function openModal(kind, ctx={}){
     const docs = vehicleDocsFor(v.id);
     const parts = vehiclePartsFor(v.id);
     html = `<div class="modal" style="width:660px;">
-      <h2>${v.name}</h2>
-      <div class="help-text">${v.type==='car'?tt('عربية','Car'):tt('سكوتر','Scooter')} · ${tt('العداد','Odometer')}: ${odo!=null?fmtMoney(odo)+' '+tt('كم','km'):'—'}${v.manualOdometerKm!=null?' ('+tt('يدوي','manual')+')':''}${lastOil!=null?' · '+tt('آخر تغيير زيت','Last oil change')+': '+fmtMoney(lastOil)+' '+tt('كم','km'):''}</div>
+      <h2>${esc(v.name)}</h2>
+      <div class="help-text">${esc(v.type==='car'?tt('عربية','Car'):tt('سكوتر','Scooter'))} · ${tt('العداد','Odometer')}: ${odo!=null?fmtMoney(odo)+' '+tt('كم','km'):'—'}${v.manualOdometerKm!=null?' ('+tt('يدوي','manual')+')':''}${lastOil!=null?' · '+tt('آخر تغيير زيت','Last oil change')+': '+fmtMoney(lastOil)+' '+tt('كم','km'):''}</div>
       <div class="field-row" style="align-items:flex-end;margin-bottom:8px;">
         <div class="field" style="margin-bottom:0;">
           <label>${tt('فترة تغيير الزيت (كم)','Oil change interval (km)')}</label>
-          <input type="number" step="100" data-oil-interval="${v.id}" value="${v.oilIntervalKm||''}" placeholder="${tt('مثال: 5000','e.g. 5000')}">
+          <input type="number" step="100" data-oil-interval="${esc(v.id)}" value="${v.oilIntervalKm||''}" placeholder="${tt('مثال: 5000','e.g. 5000')}">
         </div>
         <div class="field" style="margin-bottom:0;flex:1.4;">
           ${oilStatus ? `<label>${tt('الحالة','Status')}</label><div class="tag ${oilStatus.overdue?'expense':(oilStatus.remaining<=500?'warning':'income')}" style="display:block;text-align:center;padding:8px;">${oilStatus.overdue ? tt('متأخر بـ ','Overdue by ')+fmtMoney(Math.abs(oilStatus.remaining))+' '+tt('كم','km') : fmtMoney(oilStatus.remaining)+' '+tt('كم متبقية','km left')}</div>` : ''}
@@ -6482,7 +6641,7 @@ function openModal(kind, ctx={}){
       <div class="field-row" style="align-items:flex-end;margin-bottom:12px;">
         <div class="field" style="margin-bottom:0;">
           <label>${tt('مدى الخزان (كم لكل تانك كامل)','Tank range (km per full tank)')}</label>
-          <input type="number" step="10" data-tank-range="${v.id}" value="${v.tankRangeKm||''}" placeholder="${tt('مثال: 550','e.g. 550')}">
+          <input type="number" step="10" data-tank-range="${esc(v.id)}" value="${v.tankRangeKm||''}" placeholder="${tt('مثال: 550','e.g. 550')}">
         </div>
         <div class="field" style="margin-bottom:0;flex:1.4;">
           ${fuelStatus ? `<label>${tt('حالة الوقود','Fuel Status')}</label><div class="tag ${fuelStatus.overdue?'expense':(fuelStatus.remaining<=100?'warning':'income')}" style="display:block;text-align:center;padding:8px;">${fuelStatus.overdue ? tt('غالباً فاضي — تجاوزت بـ ','Likely empty — over by ')+fmtMoney(Math.abs(fuelStatus.remaining))+' '+tt('كم','km') : fmtMoney(fuelStatus.remaining)+' '+tt('كم مدى متبقي','km range left')}</div>` : ''}
@@ -6495,12 +6654,12 @@ function openModal(kind, ctx={}){
           const st = vehiclePartDueStatus(p);
           const isTime = p.intervalType==='time';
           const meta = isTime
-            ? `${tt('كل','every')} ${fmtMoney(p.intervalDays)} ${tt('يوم','days')}${st?' · '+tt('آخر تغيير','last changed')+' '+fmtDate(vehiclePartLastChangeDate(p.id)||p.createdDate):''}`
-            : `${tt('كل','every')} ${fmtMoney(p.intervalKm)} ${tt('كم','km')}${st?' · '+tt('اتغيّرت عند','changed at')+' '+(vehiclePartLastChangeKm(p.id)!=null?fmtMoney(vehiclePartLastChangeKm(p.id))+' '+tt('كم','km'):'—'):''}`;
+            ? `${tt('كل','every')} ${fmtMoney(p.intervalDays)} ${tt('يوم','days')}${esc(st?' · '+tt('آخر تغيير','last changed')+' '+fmtDate(vehiclePartLastChangeDate(p.id)||p.createdDate):'')}`
+            : `${tt('كل','every')} ${fmtMoney(p.intervalKm)} ${tt('كم','km')}${esc(st?' · '+tt('اتغيّرت عند','changed at')+' '+(vehiclePartLastChangeKm(p.id)!=null?fmtMoney(vehiclePartLastChangeKm(p.id))+' '+tt('كم','km'):'—'):'')}`;
           const threshold = isTime ? 30 : 500;
           const unitLabel = isTime ? tt(' يوم',' days') : tt(' كم',' km');
           return `<div class="card" style="padding:10px 14px;display:flex;justify-content:space-between;align-items:center;">
-            <div><div style="font-weight:600;font-size:13px;">${p.name}</div><div class="meta">${meta}</div></div>
+            <div><div style="font-weight:600;font-size:13px;">${esc(p.name)}</div><div class="meta">${meta}</div></div>
             ${st ? `<span class="tag ${st.overdue?'expense':(st.remaining<=threshold?'warning':'income')}">${st.overdue?tt('متأخر ','Overdue ')+fmtMoney(Math.abs(st.remaining))+unitLabel:fmtMoney(st.remaining)+unitLabel+tt(' متبقية',' left')}</span>` : '<span class="tag">—</span>'}
           </div>`;
         }).join('') || `<div class="empty" style="border:1px solid var(--border);border-radius:10px;">${tt('لسه مفيش قطع متابَعة','No parts tracked yet')}</div>`}
@@ -6520,12 +6679,12 @@ function openModal(kind, ctx={}){
           <thead><tr><th>${t('th_type')}</th><th>${LANG==='ar'?'تاريخ التجديد':'Renewal Date'}</th><th>${t('th_note')}</th><th></th></tr></thead>
           <tbody>
             ${docs.map(d=>`<tr>
-              <td class="td-date" data-label="">${d.docType}</td>
-              <td data-label="${LANG==='ar'?'التجديد':'Renewal'}">${fmtDate(d.renewalDate)}</td>
-              <td class="td-note" dir="auto" data-label="${t('th_note')}">${d.note||''}</td>
+              <td class="td-date" data-label="">${esc(d.docType)}</td>
+              <td data-label="${LANG==='ar'?'التجديد':'Renewal'}">${esc(fmtDate(d.renewalDate))}</td>
+              <td class="td-note" dir="auto" data-label="${t('th_note')}">${esc(d.note||'')}</td>
               <td class="td-actions">
-                <button class="btn ghost sm" data-edit-vdoc="${d.id}">${t('btn_edit')}</button>
-                <button class="btn ghost sm" data-del-vdoc="${d.id}">${t('btn_delete')}</button>
+                <button class="btn ghost sm" data-edit-vdoc="${esc(d.id)}">${t('btn_edit')}</button>
+                <button class="btn ghost sm" data-del-vdoc="${esc(d.id)}">${t('btn_delete')}</button>
               </td>
             </tr>`).join('') || `<tr><td colspan="4" class="empty">${LANG==='ar'?'لا توجد مستندات':'No documents tracked'}</td></tr>`}
           </tbody>
@@ -6542,10 +6701,10 @@ function openModal(kind, ctx={}){
     const methodVal = editing ? editing.method : 'cash';
     const typeLabelsShort = {fuel:tt('⛽ وقود','⛽ Fuel'), maintenance:tt('🔧 صيانة','🔧 Maint.'), oil:tt('🛢 زيت','🛢 Oil'), asset:tt('💰 مقتنيات','💰 Asset')};
     html = `<div class="modal">
-      <h2>${editing ? tt('تعديل السجل','Edit Log Entry') : tt('سجل جديد','Log Entry')} — ${v.name}</h2>
+      <h2>${editing ? tt('تعديل السجل','Edit Log Entry') : tt('سجل جديد','Log Entry')} — ${esc(v.name)}</h2>
       <form id="form-vehicle-log">
-        <input type="hidden" name="vehicleId" value="${v.id}">
-        ${editing ? `<input type="hidden" name="logId" value="${editing.id}">` : ''}
+        <input type="hidden" name="vehicleId" value="${esc(v.id)}">
+        ${editing ? `<input type="hidden" name="logId" value="${esc(editing.id)}">` : ''}
         <div class="field">
           <label>${tt('النوع','Type')}</label>
           <div class="radio-group" id="vlog-type-group">
@@ -6554,22 +6713,22 @@ function openModal(kind, ctx={}){
             <div class="radio-opt ${typeVal==='oil'?'selected':''}" data-val="oil">🛢 ${tt('زيت','Oil')}</div>
             <div class="radio-opt ${typeVal==='asset'?'selected':''}" data-val="asset">💰 ${tt('مقتنيات','Asset')}</div>
           </div>
-          <input type="hidden" name="type" value="${typeVal}">
+          <input type="hidden" name="type" value="${esc(typeVal)}">
         </div>
         <div class="field-row">
-          <div class="field"><label>${tt('التاريخ','Date')}</label><input type="date" name="date" value="${editing?editing.date:todayLocalISO()}" required></div>
+          <div class="field"><label>${tt('التاريخ','Date')}</label><input type="date" name="date" value="${esc(editing?editing.date:todayLocalISO())}" required></div>
           <div class="field"><label>${tt('المبلغ (EGP)','Amount (EGP)')}</label><input type="number" step="0.01" name="amount" value="${editing?editing.amount:''}" required></div>
         </div>
         <div class="field-row">
           <div class="field"><label>${tt('العداد (كم)','Odometer (km)')}</label><input type="number" step="0.01" name="odometerKm" id="vlog-odometer" value="${editing&&editing.odometerKm!=null?editing.odometerKm:''}"></div>
           <div class="field" id="vlog-liters-field" style="${typeVal==='fuel'?'':'display:none;'}"><div class="field-row"><div class="field"><label>${tt('نوع الوقود','Fuel type')}</label><select name="fuelType" id="vlog-fuel-type">${fuelTypeOptions((editing&&editing.fuelType)||v.fuelType||'92')}</select></div><div class="field"><label>${tt('التفويلة','Fill-up')}</label><select name="fillType" id="vlog-fill-type"><option value="full" ${!editing||editing.fillType!=='partial'?'selected':''}>${tt('تانك كامل','Full tank')}</option><option value="partial" ${editing&&editing.fillType==='partial'?'selected':''}>${tt('جزئية','Partial')}</option></select><div class="help-text" id="vlog-fill-hint" style="display:none;"></div></div><div class="field"><label>${tt('سعر اللتر (ج.م)','Price / liter (EGP)')}</label><input type="number" step="0.01" min="0" name="fuelPrice" id="vlog-fuel-price" value="${editing&&editing.fuelPrice!=null?editing.fuelPrice:''}"></div><div class="field"><label>${tt('اللترات (تلقائي)','Liters (auto)')}</label><input type="number" step="0.01" name="litersFilled" id="vlog-liters" value="${editing&&editing.litersFilled!=null?editing.litersFilled:''}" readonly></div></div></div>
         </div>
-        <div class="field"><label>${tt('الوصف (اختياري)','Description (optional)')}</label><input name="note" dir="auto" value="${editing?(editing.note||''):''}" placeholder="${tt('مثال: صيانة دورية','e.g. routine maintenance')}"></div>
+        <div class="field"><label>${tt('الوصف (اختياري)','Description (optional)')}</label><input name="note" dir="auto" value="${esc(editing?(editing.note||''):'')}" placeholder="${tt('مثال: صيانة دورية','e.g. routine maintenance')}"></div>
         <div class="field" id="vlog-part-field" style="${typeVal==='maintenance'?'':'display:none;'}">
           <label>${tt('القطعة (اختياري)','Part (optional)')}</label>
           <select name="partId">
             <option value="">${tt('صيانة عامة (بدون قطعة محددة)','General maintenance (no specific part)')}</option>
-            ${vehiclePartsFor(v.id).map(p=>`<option value="${p.id}" ${editing&&editing.partId===p.id?'selected':''}>${p.name}</option>`).join('')}
+            ${vehiclePartsFor(v.id).map(p=>`<option value="${esc(p.id)}" ${esc(editing&&editing.partId===p.id?'selected':'')}>${esc(p.name)}</option>`).join('')}
           </select>
         </div>
         <div class="field">
@@ -6578,7 +6737,7 @@ function openModal(kind, ctx={}){
             <div class="radio-opt ${methodVal==='cash'?'selected':''}" data-val="cash">${tt('كاش','Cash')}</div>
             <div class="radio-opt ${methodVal==='bank_transfer'?'selected':''}" data-val="bank_transfer">${tt('تحويل بنكي','Bank Transfer')}</div>
           </div>
-          <input type="hidden" name="method" value="${methodVal}">
+          <input type="hidden" name="method" value="${esc(methodVal)}">
         </div>
         <div class="field" id="vlog-account-field" style="${methodVal==='bank_transfer'?'':'display:none;'}">
           <label>${tt('من حساب','From Account')}</label>
@@ -6595,9 +6754,9 @@ function openModal(kind, ctx={}){
   if(kind==='vehicle-part'){
     const v = vehicleById(ctx.vehicleId);
     html = `<div class="modal">
-      <h2>${tt('متابعة قطعة','Track a Part')} — ${v.name}</h2>
+      <h2>${tt('متابعة قطعة','Track a Part')} — ${esc(v.name)}</h2>
       <form id="form-vehicle-part">
-        <input type="hidden" name="vehicleId" value="${v.id}">
+        <input type="hidden" name="vehicleId" value="${esc(v.id)}">
         <div class="field"><label>${tt('اسم القطعة','Part Name')}</label><input name="name" required placeholder="${tt('مثال: إطارات، فرامل، فلتر هواء، بطارية','e.g. tires, brakes, air filter, battery')}"></div>
         <div class="field">
           <label>${tt('التغيير على أساس','Replace based on')}</label>
@@ -6628,13 +6787,13 @@ function openModal(kind, ctx={}){
     const v = vehicleById(ctx.vehicleId);
     const editing = ctx.docId ? DB.vehicleDocs.find(d=>d.id===ctx.docId) : null;
     html = `<div class="modal">
-      <h2>${editing ? tt('تعديل','Edit') : tt('مستند / تجديد','Document / Renewal')} — ${v.name}</h2>
+      <h2>${editing ? tt('تعديل','Edit') : tt('مستند / تجديد','Document / Renewal')} — ${esc(v.name)}</h2>
       <form id="form-vehicle-doc">
-        <input type="hidden" name="vehicleId" value="${v.id}">
-        ${editing ? `<input type="hidden" name="docId" value="${editing.id}">` : ''}
-        <div class="field"><label>${tt('النوع','Type')}</label><input name="docType" value="${editing?editing.docType:''}" required placeholder="${tt('مثال: رخصة، تأمين، بطاقة','e.g. license, insurance, card')}"></div>
-        <div class="field"><label>${tt('تاريخ التجديد','Renewal Date')}</label><input type="date" name="renewalDate" value="${editing?editing.renewalDate:''}" required></div>
-        <div class="field"><label>${tt('ملاحظة (اختياري)','Note (optional)')}</label><input name="note" dir="auto" value="${editing?(editing.note||''):''}"></div>
+        <input type="hidden" name="vehicleId" value="${esc(v.id)}">
+        ${editing ? `<input type="hidden" name="docId" value="${esc(editing.id)}">` : ''}
+        <div class="field"><label>${tt('النوع','Type')}</label><input name="docType" value="${esc(editing?editing.docType:'')}" required placeholder="${tt('مثال: رخصة، تأمين، بطاقة','e.g. license, insurance, card')}"></div>
+        <div class="field"><label>${tt('تاريخ التجديد','Renewal Date')}</label><input type="date" name="renewalDate" value="${esc(editing?editing.renewalDate:'')}" required></div>
+        <div class="field"><label>${tt('ملاحظة (اختياري)','Note (optional)')}</label><input name="note" dir="auto" value="${esc(editing?(editing.note||''):'')}"></div>
         <div class="modal-actions">
           <button type="button" class="btn secondary" data-close>${tt('إلغاء','Cancel')}</button>
           <button type="submit" class="btn">${editing ? tt('حفظ التعديلات','Save Changes') : tt('حفظ المستند','Save Document')}</button>
@@ -6951,7 +7110,7 @@ function wireModal(kind){
       if(!partSelect) return;
       const vid = vehicleSelect.value;
       partSelect.innerHTML = '<option value="">General maintenance (no specific part)</option>' +
-        (vid ? vehiclePartsFor(vid).map(p=>`<option value="${p.id}">${p.name}</option>`).join('') : '');
+        (vid ? vehiclePartsFor(vid).map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('') : '');
     };
     // Liters is never something the user types by hand: it's always derived from the amount and
     // the global fuel price (set on the Vehicles page) — this is only a live preview, the actual
@@ -7508,6 +7667,11 @@ document.getElementById('btn-reset-system').addEventListener('click', ()=>{
 });
 document.getElementById('file-import').addEventListener('change', e=>{
   const file = e.target.files[0]; if(!file) return;
+  if(file.size > 10 * 1024 * 1024){
+    toast(tt('الملف كبير جدًا (الحد ١٠ ميجا) وما اتستوردش','File is too large (10MB limit) and was not imported'));
+    e.target.value = '';
+    return;
+  }
   if(!confirm(tt(
     'استرجاع النسخة دي هيستبدل كل بياناتك الحالية بالكامل. الإجراء ده مش قابل للتراجع إلا لو عندك نسخة احتياطية تانية. متأكد إنك عايز تكمل؟',
     'Restoring this backup will completely replace all your current data. This cannot be undone unless you have another backup. Are you sure you want to continue?'
@@ -7519,7 +7683,8 @@ document.getElementById('file-import').addEventListener('change', e=>{
   reader.onload = ()=>{
     try{
       const parsed = JSON.parse(reader.result);
-      if(!parsed.accounts || !parsed.transactions) throw new Error('Not a valid MoneyMap backup');
+      // v58: full structural validation BEFORE any snapshot/save.
+      validateDB(parsed, {byteLength: file.size});
       if(window.MM16 && MM16.takeSnapshot) MM16.takeSnapshot('before-import');
       DB = migrateDB(parsed); saveDB(); renderAll();
       toast(tt('اترجعت النسخة الاحتياطية','Backup restored'));
@@ -7812,15 +7977,15 @@ function renderDebts(){
   const toMe = debtsOwedToMeEGP(), byMe = debtsIOweEGP();
   const rows = debts.map(d=>`
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--border);${d.settled?'opacity:.55;':''}">
-      <strong style="min-width:110px;">${d.person}</strong>
-      <span class="tag ${d.direction==='by_me'?'':'income'}">${d.direction==='by_me'?tt('عليا ليه','I owe'):tt('ليا عنده','Owed to me')}</span>
-      <span class="num" title="EGP ${fmtMoney(toEGP(d.amount, d.currency||'EGP'))}">EGP ${fmtMoney(toEGP(d.amount, d.currency||'EGP'))}${(d.currency&&d.currency!=='EGP') ? ' ('+d.currency+' '+fmtMoney(d.amount)+')' : ''}${!fxKnown(d.currency||'EGP') ? ' ⚠' : ''}</span>
-      ${d.dueDate?`<span class="help-text">${tt('الاستحقاق','Due')}: ${fmtDate(d.dueDate)}</span>`:''}
-      ${d.note?`<span class="help-text">${d.note}</span>`:''}
+      <strong style="min-width:110px;">${esc(d.person)}</strong>
+      <span class="tag ${esc(d.direction==='by_me'?'':'income')}">${esc(d.direction==='by_me'?tt('عليا ليه','I owe'):tt('ليا عنده','Owed to me'))}</span>
+      <span class="num" title="EGP ${esc(fmtMoney(toEGP(d.amount, d.currency||'EGP')))}">EGP ${esc(fmtMoney(toEGP(d.amount, d.currency||'EGP')))}${esc((d.currency&&d.currency!=='EGP') ? ' ('+d.currency+' '+fmtMoney(d.amount)+')' : '')}${esc(!fxKnown(d.currency||'EGP') ? ' ⚠' : '')}</span>
+      ${d.dueDate?`<span class="help-text">${tt('الاستحقاق','Due')}: ${esc(fmtDate(d.dueDate))}</span>`:''}
+      ${d.note?`<span class="help-text">${esc(d.note)}</span>`:''}
       ${d.settled?`<span class="tag income">${tt('اتسدد ✓','Settled ✓')}</span>`:''}
       <span style="margin-inline-start:auto;display:flex;gap:6px;">
-        <button type="button" class="btn secondary sm" data-debt-settle="${d.id}">${d.settled?tt('إلغاء التسديد','Unsettle'):tt('تم التسديد','Mark settled')}</button>
-        <button type="button" class="btn ghost sm" data-debt-del="${d.id}">${tt('حذف','Delete')}</button>
+        <button type="button" class="btn secondary sm" data-debt-settle="${esc(d.id)}">${d.settled?tt('إلغاء التسديد','Unsettle'):tt('تم التسديد','Mark settled')}</button>
+        <button type="button" class="btn ghost sm" data-debt-del="${esc(d.id)}">${tt('حذف','Delete')}</button>
       </span>
     </div>`).join('');
   host.innerHTML = `
@@ -7885,16 +8050,25 @@ async function fetchGoldPriceAuto(){
   _goldFetching = true;
   try{
     let price24 = 0;
+    // v58 sanity bounds (wide): 24k gram EGP 100..100000, USD/oz 100..100000.
+    // Absurd API values are rejected and the previous price is kept.
+    const sane24 = v => isFinite(v) && v >= 100 && v <= 100000;
     try{
       const r = await fetch('https://xaus.com/api/v1/spot?currency=EGP&unit=gram');
+      if(r.ok === false) throw new Error('gold api');
       const j = await r.json();
-      price24 = Number(j && j.xau && j.xau.price) || 0;
+      const v = Number(j && j.xau && j.xau.price) || 0;
+      if(sane24(v)) price24 = v;
     }catch(e){}
     if(!price24){
       const r = await fetch('https://api.gold-api.com/price/XAU');
+      if(r.ok === false) return false;
       const j = await r.json();
       const usdOz = Number(j && j.price) || 0;
-      if(usdOz) price24 = usdOz / 31.1035 * fxRate('USD');
+      if(isFinite(usdOz) && usdOz >= 100 && usdOz <= 100000){
+        const v = usdOz / 31.1035 * fxRate('USD');
+        if(sane24(v)) price24 = v;
+      }
     }
     if(!price24) return false;
     const st = goldSettings();
@@ -7934,15 +8108,15 @@ function renderGold(){
     const cost = Number(g.purchasePriceEGP)||0;
     return `<tr>
       <td data-label="">${goldEsc(g.name) || typeName(g.type)}</td>
-      <td data-label="${tt('النوع','Type')}">${typeName(g.type)}</td>
-      <td data-label="${tt('العيار','Karat')}">${g.karat}</td>
+      <td data-label="${tt('النوع','Type')}">${esc(typeName(g.type))}</td>
+      <td data-label="${tt('العيار','Karat')}">${goldEsc(g.karat)}</td>
       <td class="amt" data-label="${tt('الوزن','Weight')}">${fmtMoney(g.weightGrams)} ${tt('جم','g')}${(Number(g.count)||1)>1 ? ' × ' + g.count : ''}</td>
       <td class="amt" data-label="${tt('القيمة الحالية','Current value')}">${price24 ? fmtMoney(v) : '—'}</td>
       <td class="amt" data-label="${tt('المكسب/الخسارة','Gain/Loss')}" style="color:${cost&&price24?(v-cost>=0?'var(--positive)':'var(--negative)'):'inherit'}">${cost&&price24 ? (v-cost>=0?'+':'') + fmtMoney(v-cost) : '—'}</td>
       <td class="td-note" dir="auto" data-label="${tt('ملحوظة','Note')}">${goldEsc(g.note||'')}</td>
       <td class="td-actions">
-        <button class="btn ghost sm" data-gold-edit="${g.id}">${t('btn_edit')}</button>
-        <button class="btn ghost sm" data-gold-del="${g.id}">${t('btn_delete')}</button>
+        <button class="btn ghost sm" data-gold-edit="${goldEsc(g.id)}">${t('btn_edit')}</button>
+        <button class="btn ghost sm" data-gold-del="${goldEsc(g.id)}">${t('btn_delete')}</button>
       </td>
     </tr>`;
   }).join('');
@@ -8007,7 +8181,7 @@ function renderGold(){
   });
   host.querySelector('#gold-manual-set').addEventListener('click', ()=>{
     const p21 = Number(host.querySelector('#gold-manual-21').value);
-    if(!(p21 > 0)){ toast(tt('اكتب سعر جرام ٢١ الأول','Enter the 21k gram price first')); return; }
+    if(!(p21 >= 100 && p21 <= 100000)){ toast(tt('اكتب سعر جرام ٢١ معقول الأول','Enter a reasonable 21k gram price first')); return; }
     const s2 = goldSettings();
     s2.goldPriceEGP24 = Math.round(p21 * 24/21 * 100) / 100;
     s2.goldPriceUpdatedAt = Date.now();
@@ -8114,18 +8288,30 @@ async function fetchSilverPriceAuto(){
   _silverFetching = true;
   try{
     let price = 0;
+    // v58 sanity bounds (wide): 999 gram EGP 1..10000, USD/oz 1..10000,
+    // implied EGP/USD rate 1..10000. Absurd values keep the old price.
+    const sane999 = v => isFinite(v) && v >= 1 && v <= 10000;
     try{
       const r = await fetch('https://xaus.com/api/v1/spot?currency=EGP&unit=gram');
+      if(r.ok === false) throw new Error('silver api');
       const j = await r.json();
       const silverOz = Number(j && j.silver_usd_oz) || 0;
       const egpRate = (j && j.xau && j.per_gram_usd) ? Number(j.xau.price) / Number(j.per_gram_usd) : 0;
-      if(silverOz && egpRate) price = silverOz / 31.1035 * egpRate;
+      if(isFinite(silverOz) && silverOz >= 1 && silverOz <= 10000 &&
+         isFinite(egpRate) && egpRate >= 1 && egpRate <= 10000){
+        const v = silverOz / 31.1035 * egpRate;
+        if(sane999(v)) price = v;
+      }
     }catch(e){}
     if(!price){
       const r = await fetch('https://api.gold-api.com/price/XAG');
+      if(r.ok === false) return false;
       const j = await r.json();
       const usdOz = Number(j && j.price) || 0;
-      if(usdOz) price = usdOz / 31.1035 * fxRate('USD');
+      if(isFinite(usdOz) && usdOz >= 1 && usdOz <= 10000){
+        const v = usdOz / 31.1035 * fxRate('USD');
+        if(sane999(v)) price = v;
+      }
     }
     if(!price) return false;
     const st = goldSettings();
@@ -8161,15 +8347,15 @@ function renderSilver(){
     const cost = Number(s.purchasePriceEGP)||0;
     return `<tr>
       <td data-label="">${goldEsc(s.name) || typeName(s.type)}</td>
-      <td data-label="${tt('النوع','Type')}">${typeName(s.type)}</td>
-      <td data-label="${tt('العيار','Purity')}">${s.purity}</td>
+      <td data-label="${tt('النوع','Type')}">${esc(typeName(s.type))}</td>
+      <td data-label="${tt('العيار','Purity')}">${goldEsc(s.purity)}</td>
       <td class="amt" data-label="${tt('الوزن','Weight')}">${fmtMoney(s.weightGrams)} ${tt('جم','g')}${(Number(s.count)||1)>1 ? ' × ' + s.count : ''}</td>
       <td class="amt" data-label="${tt('القيمة الحالية','Current value')}">${price ? fmtMoney(v) : '—'}</td>
       <td class="amt" data-label="${tt('المكسب/الخسارة','Gain/Loss')}" style="color:${cost&&price?(v-cost>=0?'var(--positive)':'var(--negative)'):'inherit'}">${cost&&price ? (v-cost>=0?'+':'') + fmtMoney(v-cost) : '—'}</td>
       <td class="td-note" dir="auto" data-label="${tt('ملحوظة','Note')}">${goldEsc(s.note||'')}</td>
       <td class="td-actions">
-        <button class="btn ghost sm" data-silver-edit="${s.id}">${t('btn_edit')}</button>
-        <button class="btn ghost sm" data-silver-del="${s.id}">${t('btn_delete')}</button>
+        <button class="btn ghost sm" data-silver-edit="${goldEsc(s.id)}">${t('btn_edit')}</button>
+        <button class="btn ghost sm" data-silver-del="${goldEsc(s.id)}">${t('btn_delete')}</button>
       </td>
     </tr>`;
   }).join('');
@@ -8228,7 +8414,7 @@ function renderSilver(){
   });
   host.querySelector('#silver-manual-set').addEventListener('click', ()=>{
     const p = Number(host.querySelector('#silver-manual-999').value);
-    if(!(p > 0)){ toast(tt('اكتب سعر جرام ٩٩٩ الأول','Enter the 999 gram price first')); return; }
+    if(!(p >= 1 && p <= 10000)){ toast(tt('اكتب سعر جرام ٩٩٩ معقول الأول','Enter a reasonable 999 gram price first')); return; }
     const s2 = goldSettings();
     s2.silverPriceEGP999 = Math.round(p * 100) / 100;
     s2.silverPriceUpdatedAt = Date.now();
@@ -8309,8 +8495,8 @@ function renderDiamonds(){
       <td class="amt" data-label="${tt('المكسب/الخسارة','Gain/Loss')}" style="color:${cost?(v-cost>=0?'var(--positive)':'var(--negative)'):'inherit'}">${cost ? (v-cost>=0?'+':'') + fmtMoney(v-cost) : '—'}</td>
       <td class="td-note" dir="auto" data-label="${tt('ملحوظة','Note')}">${goldEsc(d.note||'')}</td>
       <td class="td-actions">
-        <button class="btn ghost sm" data-diamond-edit="${d.id}">${t('btn_edit')}</button>
-        <button class="btn ghost sm" data-diamond-del="${d.id}">${t('btn_delete')}</button>
+        <button class="btn ghost sm" data-diamond-edit="${goldEsc(d.id)}">${t('btn_edit')}</button>
+        <button class="btn ghost sm" data-diamond-del="${goldEsc(d.id)}">${t('btn_delete')}</button>
       </td>
     </tr>`;
   }).join('');
@@ -8546,8 +8732,8 @@ function renderNotifications(){
   panel.innerHTML =
     '<div class="notify-head">🔔 ' + tt('التنبيهات', 'Notifications') + '</div>' +
     (alerts.length ? alerts.map(a =>
-      '<button type="button" class="notify-item' + (a.days < 0 ? ' overdue' : '') + '" data-notify-view="' + a.view + '">' +
-        '<span class="notify-ic">' + a.icon + '</span>' +
+      '<button type="button" class="notify-item' + (a.days < 0 ? ' overdue' : '') + '" data-notify-view="' + notifyEsc(a.view) + '">' +
+        '<span class="notify-ic">' + notifyEsc(a.icon) + '</span>' +
         '<span class="notify-txt"><span class="notify-title">' + notifyEsc(a.title) + '</span>' +
         '<span class="notify-sub">' + notifyEsc(a.sub) + '</span></span>' +
       '</button>').join('')
@@ -9604,7 +9790,7 @@ document.getElementById('guide-tabs')?.addEventListener('click', e => {
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js?v=57').then(function (reg) {
+    navigator.serviceWorker.register('sw.js?v=58').then(function (reg) {
       if (reg && reg.update) reg.update().catch(function () {});
     }).catch(function () {});
   });
@@ -9612,8 +9798,8 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('controllerchange', function () {
     if (__mmSwReloaded) return; __mmSwReloaded = true;
     try {
-      if (sessionStorage.getItem('moneymap_sw_reloaded') === '57') return;
-      sessionStorage.setItem('moneymap_sw_reloaded', '57');
+      if (sessionStorage.getItem('moneymap_sw_reloaded') === '58') return;
+      sessionStorage.setItem('moneymap_sw_reloaded', '58');
     } catch (e) {}
     location.reload();
   });
@@ -9850,6 +10036,8 @@ function snapshots(){ try{return JSON.parse(localStorage.getItem(SNAP_KEY)||'[]'
 var DEMO_PIN_KEY='moneymap_before_demo_v1';
 function takeSnapshot(reason){
   try{
+    // v58: never persist a snapshot that would fail import validation.
+    if(typeof validateDB==='function')validateDB(JSON.parse(JSON.stringify(DB)));
     var entry={at:new Date().toISOString(),reason:reason||'auto',data:JSON.stringify(DB)};
     // The pre-demo copy is pinned under its own key: the max-5 snapshot
     // rotation can never evict the user's real data while demo is active.
@@ -9870,8 +10058,14 @@ function dailySnapshot(){
 function restoreSnapshot(i){
   var s=snapshots()[i]; if(!s)return;
   if(!confirm(T('استرجاع اللقطة دي هيستبدل بياناتك الحالية. أكمل؟','Restoring this snapshot replaces your current data. Continue?')))return;
+  var parsed;
+  try{
+    parsed=JSON.parse(s.data);
+    // v58: validate BEFORE replacing/saving anything.
+    if(typeof validateDB==='function')validateDB(parsed,{byteLength:String(s.data).length});
+  }catch(e){ toast(T('اللقطة دي غير صالحة وما اترجعتش','This snapshot is invalid and was not restored')); return; }
   takeSnapshot('before-restore');
-  DB=(typeof migrateDB==='function'?migrateDB(JSON.parse(s.data)):JSON.parse(s.data));
+  DB=(typeof migrateDB==='function'?migrateDB(parsed):parsed);
   ensure(); persist(); rerender(); toast(T('تم استرجاع اللقطة','Snapshot restored'));
 }
 
@@ -9935,9 +10129,9 @@ function wrapAlerts(){
 
 /* ---------- 3. CSV export ---------- */
 function csvCell(v){ v=String(v==null?'':v);
-  // Formula-injection guard: a cell starting = + - @ that is not a plain
-  // number gets an apostrophe prefix so spreadsheets treat it as text.
-  if(/^[=+\-@]/.test(v)&&isNaN(Number(v)))v="'"+v;
+  // Formula-injection guard (v58): leading whitespace/tab before = + - @ |
+  // must not bypass it. A plain negative number stays a number.
+  if(/^\s*[=+\-@|]/.test(v)&&!/^\s*-?\d+(\.\d+)?\s*$/.test(v))v="'"+v;
   return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
 function toCSV(rows){ return '\uFEFF'+rows.map(function(r){return r.map(csvCell).join(',');}).join('\r\n'); }
 function download(name,text,type){
@@ -9976,12 +10170,20 @@ async function fetchFX(force){
   if(!force&&Date.now()-last<12*3600e3)return false;
   try{
     var res=await fetch('https://open.er-api.com/v6/latest/EGP');
-    var j=await res.json(); if(!j||!j.rates)throw new Error('bad fx');
+    if(res.ok===false)throw new Error('bad fx');
+    var j=await res.json(); if(!j||!j.rates||typeof j.rates!=='object')throw new Error('bad fx');
+    var applied=0;
     (DB.fxRates||[]).forEach(function(r){
       if(r.manual)return; // manual override wins
       if(r.currency==='EGP'){r.rateToEGP=1;return;}
-      var per=j.rates[r.currency]; if(per)r.rateToEGP=1/per;
+      var per=Number(j.rates[r.currency]);
+      // v58 sanity bounds: reject zero/negative/absurd API rates, keep old.
+      if(!isFinite(per)||per<=0)return;
+      var rate=1/per;
+      if(!isFinite(rate)||rate<1e-7||rate>1e7)return;
+      r.rateToEGP=rate; applied++;
     });
+    if(!applied&&(DB.fxRates||[]).some(function(r){return !r.manual&&r.currency!=='EGP';}))throw new Error('bad fx');
     DB.settings.fxUpdatedAt=new Date().toISOString(); DB.settings.fxSource='open.er-api.com';
     persist(); return true;
   }catch(e){ return false; }
@@ -10150,15 +10352,100 @@ function splitSave(parts,shared){
 }
 
 /* ---------- 13. PIN / biometric lock ---------- */
-async function hashPIN(pin){
+/* v58 PIN storage: PBKDF2-HMAC-SHA256, 310k iterations, random 16-byte
+   salt, stored as JSON {v:2,salt,iter,hash} (base64). Legacy unsalted
+   SHA-256 hex records (incl. 4-digit PINs) still verify once and are
+   upgraded in place on the first successful unlock — nobody is locked out.
+   New/changed PINs must be digits only, 6-12. Changing/disabling the PIN
+   or registering biometric requires the current PIN when one exists.
+   Failed attempts + temporary lockout persist in localStorage (reload
+   does not reset them). This is still a UI privacy lock, not encryption. */
+var PIN_HASH_KEY='moneymap_pin_hash';
+var PIN_ATTEMPTS_KEY='moneymap_pin_attempts_v1';
+var PIN_ITERATIONS=310000;
+function pinToB64(bytes){ var bin=''; bytes.forEach(function(b){bin+=String.fromCharCode(b);}); return btoa(bin); }
+function pinFromB64(text){ return Uint8Array.from(atob(text),function(c){return c.charCodeAt(0);}); }
+async function legacyHashPIN(pin){
   var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('moneymap:'+pin));
   return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
 }
-function lockEnabled(){ try{return !!localStorage.getItem('moneymap_pin_hash');}catch(e){return false;} }
-async function setPIN(pin){
-  if(!pin){localStorage.removeItem('moneymap_pin_hash');return true;}
-  if(String(pin).length<4)return false;
-  localStorage.setItem('moneymap_pin_hash',await hashPIN(pin));
+async function derivePIN(pin,salt,iterations){
+  var key=await crypto.subtle.importKey('raw',new TextEncoder().encode(String(pin)),'PBKDF2',false,['deriveBits']);
+  var bits=await crypto.subtle.deriveBits(
+    {name:'PBKDF2',hash:'SHA-256',salt:salt,iterations:iterations},key,256);
+  return new Uint8Array(bits);
+}
+async function hashPIN(pin){
+  var salt=crypto.getRandomValues(new Uint8Array(16));
+  var hash=await derivePIN(pin,salt,PIN_ITERATIONS);
+  return JSON.stringify({v:2,salt:pinToB64(salt),iter:PIN_ITERATIONS,hash:pinToB64(hash)});
+}
+function parsePINRecord(raw){
+  try{
+    var rec=JSON.parse(raw||'');
+    if(rec&&rec.v===2&&typeof rec.salt==='string'&&typeof rec.hash==='string'&&
+       isFinite(rec.iter)&&rec.iter>=1000&&rec.iter<=2000000)return rec;
+  }catch(e){}
+  return null;
+}
+function pinBytesEqual(a,b){
+  if(!a||!b||a.length!==b.length)return false;
+  var diff=0; for(var i=0;i<a.length;i++)diff|=a[i]^b[i];
+  return diff===0;
+}
+async function verifyPIN(pin){
+  var raw=null;
+  try{raw=localStorage.getItem(PIN_HASH_KEY);}catch(e){}
+  if(!raw||pin==null||String(pin)==='')return false;
+  var rec=parsePINRecord(raw);
+  if(rec){
+    var salt,expected;
+    try{salt=pinFromB64(rec.salt);expected=pinFromB64(rec.hash);}catch(e){return false;}
+    if(salt.length<8||expected.length!==32)return false;
+    var actual=await derivePIN(pin,salt,rec.iter);
+    var ok=pinBytesEqual(actual,expected);
+    // Transparently raise weak iteration counts on successful unlock.
+    if(ok&&rec.iter<PIN_ITERATIONS){
+      try{localStorage.setItem(PIN_HASH_KEY,await hashPIN(pin));}catch(e){}
+    }
+    return ok;
+  }
+  // Legacy record: unsalted SHA-256 hex. Verify, then upgrade immediately.
+  if(!/^[0-9a-f]{64}$/.test(raw))return false;
+  var legacyOk=(await legacyHashPIN(pin))===raw;
+  if(legacyOk){
+    try{localStorage.setItem(PIN_HASH_KEY,await hashPIN(pin));}catch(e){}
+  }
+  return legacyOk;
+}
+function pinAttemptState(){
+  try{
+    var st=JSON.parse(localStorage.getItem(PIN_ATTEMPTS_KEY)||'null');
+    if(st&&isFinite(st.count)&&isFinite(st.lockoutUntil))
+      return {count:Math.max(0,Math.floor(st.count)),lockoutUntil:Math.max(0,st.lockoutUntil)};
+  }catch(e){}
+  return {count:0,lockoutUntil:0};
+}
+function recordPinFailure(){
+  var st=pinAttemptState(); st.count++;
+  var delay=st.count>=3?Math.min(300000,5000*Math.pow(2,st.count-3)):0;
+  st.lockoutUntil=delay?Date.now()+delay:0;
+  try{localStorage.setItem(PIN_ATTEMPTS_KEY,JSON.stringify(st));}catch(e){}
+  return {count:st.count,lockoutUntil:st.lockoutUntil,delay:delay};
+}
+function clearPinAttempts(){
+  try{localStorage.removeItem(PIN_ATTEMPTS_KEY);}catch(e){}
+}
+function lockEnabled(){ try{return !!localStorage.getItem(PIN_HASH_KEY);}catch(e){return false;} }
+async function setPIN(pin,currentPin){
+  if(!pin){
+    if(lockEnabled()&&!(await verifyPIN(currentPin)))return false;
+    localStorage.removeItem(PIN_HASH_KEY); clearPinAttempts(); return true;
+  }
+  if(!/^[0-9]{6,12}$/.test(String(pin)))return false;
+  if(lockEnabled()&&!(await verifyPIN(currentPin)))return false;
+  localStorage.setItem(PIN_HASH_KEY,await hashPIN(pin));
+  clearPinAttempts();
   return true;
 }
 function biometricCredentialId(){
@@ -10206,9 +10493,9 @@ function showLock(){
    (bioEnabled?'<div class="f16-row" style="justify-content:center;margin-top:6px"><button type="button" class="btn" id="f16-bio2" onclick="window.__mmLockBio&&window.__mmLockBio()">👆 '+T('الفتح بالبصمة','Unlock with fingerprint')+'</button></div>':'')+
    '</div>'+
    '<p id="f16-lock-msg" aria-live="polite"></p>'+
-   '<p style="font-size:11px;opacity:.55">v57</p></div>';
+   '<p style="font-size:11px;opacity:.55">v58</p></div>';
   document.body.appendChild(el);
-  var pin='',attemptCount=0,lockoutUntil=0,bioInFlight=false,bioAbort=null,bioWatchdog=null;
+  var pin='',bioInFlight=false,bioAbort=null,bioWatchdog=null;
   function msgEl(){return document.getElementById('f16-lock-msg');}
   function drawDots(){var d=document.getElementById('f16-dots');if(d)d.textContent=pin?'●'.repeat(pin.length):'○ ○ ○ ○';}
   drawDots();
@@ -10227,19 +10514,17 @@ function showLock(){
   }
   async function tryUnlock(){
     var msg=msgEl();
-    var waitMs=lockoutUntil-Date.now();
+    var waitMs=pinAttemptState().lockoutUntil-Date.now();
     if(waitMs>0){msg.textContent=T('محاولات كتير غلط، استنى ','Too many wrong attempts, wait ')+Math.ceil(waitMs/1000)+T(' ثانية','s');return;}
     if(!pin){msg.textContent=T('اكتب الرقم السري الأول','Enter your PIN first');return;}
     var ok=false;
-    try{ok=(await hashPIN(pin)===localStorage.getItem('moneymap_pin_hash'));}
+    try{ok=await verifyPIN(pin);}
     catch(e){msg.textContent=T('حصل خطأ، حاول تاني','Something went wrong, try again');return;}
     if(ok){
-      attemptCount=0; stopBiometric(); sessionStorage.setItem('moneymap_unlocked','1'); el.remove();
+      clearPinAttempts(); stopBiometric(); sessionStorage.setItem('moneymap_unlocked','1'); el.remove();
     }else{
-      attemptCount++; pin=''; drawDots();
-      var delay=attemptCount>=3?Math.min(300000,5000*Math.pow(2,attemptCount-3)):0;
-      if(delay)lockoutUntil=Date.now()+delay;
-      msg.textContent=T('الرقم غلط','Wrong PIN')+(delay?T(' — القفل مؤقتًا ',' — locked for ')+(delay/1000)+T(' ثانية','s'):'');
+      var failed=recordPinFailure(); pin=''; drawDots();
+      msg.textContent=T('الرقم غلط','Wrong PIN')+(failed.delay?T(' — القفل مؤقتًا ',' — locked for ')+(failed.delay/1000)+T(' ثانية','s'):'');
     }
   }
   // Inline onclick handlers (v53): bound in the generated HTML itself,
@@ -10279,7 +10564,7 @@ function showLock(){
     }catch(e){req=Promise.reject(e);}
     req.then(function(){
       if(el.isConnected===false)return;
-      stopBiometric(); sessionStorage.setItem('moneymap_unlocked','1'); el.remove();
+      clearPinAttempts(); stopBiometric(); sessionStorage.setItem('moneymap_unlocked','1'); el.remove();
     },function(){
       if(el.isConnected===false||!bioInFlight)return;
       stopBiometric(T('ما تمتش البصمة، استخدم الرقم السري أو حاول تاني','Biometric did not complete — use your PIN or try again'));
@@ -10291,7 +10576,8 @@ function showLock(){
   // Biometric-first (v55): request once automatically on open when enabled.
   if(bioEnabled)setTimeout(function(){tryBiometric();},50);
 }
-async function registerBiometric(){
+async function registerBiometric(currentPin){
+  if(lockEnabled()&&!(await verifyPIN(currentPin)))throw new Error('current-pin-required');
   if(!window.PublicKeyCredential)throw new Error('unsupported');
   var cred=await navigator.credentials.create({publicKey:{
     challenge:crypto.getRandomValues(new Uint8Array(32)),
@@ -10334,7 +10620,12 @@ function clearDemo(){
   var entry=pinned&&pinned.data?pinned:null;
   if(!entry){var list=snapshots(),idx=list.findIndex(function(x){return x.reason==='before-demo';});if(idx>=0)entry=list[idx];}
   if(entry){
-    DB=(typeof migrateDB==='function'?migrateDB(JSON.parse(entry.data)):JSON.parse(entry.data));
+    var parsedDemo;
+    try{
+      parsedDemo=JSON.parse(entry.data);
+      if(typeof validateDB==='function')validateDB(parsedDemo,{byteLength:String(entry.data).length});
+    }catch(e){ toast(T('نسخة ما قبل التجريبي غير صالحة وما اترجعتش','The pre-demo copy is invalid and was not restored')); return; }
+    DB=(typeof migrateDB==='function'?migrateDB(parsedDemo):parsedDemo);
     ensure(); if(DB.settings)DB.settings.demoMode=false;
     try{localStorage.removeItem('moneymap_before_demo_v1');}catch(e){}
     persist(); rerender(); toast(T('رجعت بياناتك الحقيقية','Your real data is back'));
@@ -10466,8 +10757,8 @@ function panel(view,id,html,prepend){
   if(prepend&&host.children[1])host.insertBefore(el,host.children[1]); else host.appendChild(el);
   return el;
 }
-function accOptions(sel){ return (DB.accounts||[]).map(function(a){return '<option value="'+a.id+'"'+(a.id===sel?' selected':'')+'>'+esc(a.name)+' ('+esc(a.currency||'EGP')+')</option>';}).join(''); }
-function catOptions(type){ return (DB.categories||[]).filter(function(c){return c.type===type;}).map(function(c){return '<option value="'+c.id+'">'+esc(typeof categoryLabel==='function'?categoryLabel(c.id):c.name)+'</option>';}).join(''); }
+function accOptions(sel){ return (DB.accounts||[]).map(function(a){return '<option value="'+esc(a.id)+'"'+(a.id===sel?' selected':'')+'>'+esc(a.name)+' ('+esc(a.currency||'EGP')+')</option>';}).join(''); }
+function catOptions(type){ return (DB.categories||[]).filter(function(c){return c.type===type;}).map(function(c){return '<option value="'+esc(c.id)+'">'+esc(typeof categoryLabel==='function'?categoryLabel(c.id):c.name)+'</option>';}).join(''); }
 
 function renderForecast(){
   var f=forecast();
@@ -10489,11 +10780,11 @@ function renderRecurring(){
   ensure(); var pending=runRecurring();
   var rows=(DB.recurring||[]).map(function(r){
     return '<div class="f16-row"><span>'+(r.type==='income'?'💰':'💸')+' <b>'+esc(r.note||'')+'</b> '+money(r.amount)+' · '+esc(r.frequency)+' · '+T('الجاي','next')+' '+esc(r.nextDate)+(r.paused?' · ⏸':'')+'</span>'+
-    '<button class="btn ghost sm" data-f16-rec-toggle="'+r.id+'">'+(r.paused?T('تشغيل','Resume'):T('إيقاف','Pause'))+'</button>'+
-    '<button class="btn ghost sm" data-f16-rec-edit="'+r.id+'">'+T('تعديل','Edit')+'</button>'+
-    '<button class="btn ghost sm" data-f16-rec-del="'+r.id+'">'+T('حذف','Delete')+'</button></div>';
+    '<button class="btn ghost sm" data-f16-rec-toggle="'+esc(r.id)+'">'+(r.paused?T('تشغيل','Resume'):T('إيقاف','Pause'))+'</button>'+
+    '<button class="btn ghost sm" data-f16-rec-edit="'+esc(r.id)+'">'+T('تعديل','Edit')+'</button>'+
+    '<button class="btn ghost sm" data-f16-rec-del="'+esc(r.id)+'">'+T('حذف','Delete')+'</button></div>';
   }).join('')||'<p>'+T('لسه مفيش معاملات متكررة.','No recurring transactions yet.')+'</p>';
-  var pend=pending.map(function(r){return '<div class="f16-row"><span>⏳ '+esc(r.note||'')+' '+money(r.amount)+' ('+esc(r.nextDate)+')</span><button class="btn sm" data-f16-rec-confirm="'+r.id+'">'+T('تأكيد التسجيل','Confirm posting')+'</button></div>';}).join('');
+  var pend=pending.map(function(r){return '<div class="f16-row"><span>⏳ '+esc(r.note||'')+' '+money(r.amount)+' ('+esc(r.nextDate)+')</span><button class="btn sm" data-f16-rec-confirm="'+esc(r.id)+'">'+T('تأكيد التسجيل','Confirm posting')+'</button></div>';}).join('');
   var el=panel('commitments','f16-recurring','<h3>🔁 '+T('المعاملات المتكررة','Recurring transactions')+'</h3>'+pend+rows+
    '<div class="f16-grid"><label>'+T('الاسم','Name')+'<input id="f16-rec-note" placeholder="'+T('مرتب / إيجار / اشتراك','Salary / rent / subscription')+'"></label>'+
    '<label>'+T('المبلغ','Amount')+'<input id="f16-rec-amount" type="number" inputmode="decimal" min="0"></label>'+
@@ -10543,7 +10834,7 @@ function renderGoals(){
     }
     return '<div style="margin:10px 0"><div class="f16-row"><b>🎯 '+esc(g.name)+'</b><span>'+money(saved)+' / '+money(g.target)+' ('+pct.toFixed(0)+'%)</span>'+
      (g.targetDate?'<span>'+T('الهدف','by')+' '+esc(g.targetDate)+'</span>':'')+hint+
-     '<button class="btn ghost sm" data-f16-goal-del="'+g.id+'">'+T('حذف','Delete')+'</button></div>'+
+     '<button class="btn ghost sm" data-f16-goal-del="'+esc(g.id)+'">'+T('حذف','Delete')+'</button></div>'+
      '<div class="f16-bar"><i style="width:'+pct+'%"></i></div></div>';
   }).join('')||'<p>'+T('لسه مفيش أهداف ادخار.','No savings goals yet.')+'</p>';
   var el=panel('budgets','f16-goals','<h3>🎯 '+T('أهداف الادخار','Savings goals')+'</h3>'+rows+
@@ -10614,7 +10905,7 @@ function renderTxnTools(){
       var btn=tr.querySelector('[data-edit-txn],[data-del-txn]'); if(!btn)return;
       var id=btn.getAttribute('data-edit-txn')||btn.getAttribute('data-del-txn');
       if(tr.querySelector('.f16-bulk-check'))return;
-      var td=document.createElement('td'); td.innerHTML='<input type="checkbox" class="f16-check f16-bulk-check" value="'+id+'" aria-label="'+T('تحديد معاملة','Select transaction')+'">';
+      var td=document.createElement('td'); td.innerHTML='<input type="checkbox" class="f16-check f16-bulk-check" value="'+esc(id)+'" aria-label="'+T('تحديد معاملة','Select transaction')+'">';
       tr.insertBefore(td,tr.firstChild);
       td.querySelector('input').addEventListener('change',function(){
         el.querySelector('#f16-bulk-count').textContent=selectedIds().length+' '+T('محددة','selected');
@@ -10719,11 +11010,12 @@ function renderSettingsExtras(){
    '<div class="f16-row"><label><input type="checkbox" id="f16-fx-auto" '+(fxAutoEnabled()?'checked':'')+'> '+T('أسعار صرف تلقائية','Auto FX rates')+'</label>'+
    '<button class="btn ghost sm" id="f16-fx-now">'+T('تحديث الأسعار','Refresh rates')+'</button>'+
    '<span>'+(DB.settings.fxUpdatedAt?T('آخر تحديث','Updated')+' '+esc(DB.settings.fxUpdatedAt.slice(0,16).replace('T',' ')):'')+'</span></div>'+
-   '<div class="f16-row"><input id="f16-set-pin" type="password" inputmode="numeric" placeholder="'+T('رقم سري للقفل','Lock PIN')+'" style="max-width:150px">'+
+   '<div class="f16-row"><input id="f16-current-pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="'+T('الرقم الحالي (لو فيه قفل)','Current PIN (if lock is on)')+'" style="max-width:170px">'+
+   '<input id="f16-set-pin" type="password" inputmode="numeric" autocomplete="new-password" placeholder="'+T('رقم جديد ٦–١٢ رقم','New PIN: 6-12 digits')+'" style="max-width:150px">'+
    '<button class="btn ghost sm" id="f16-pin-save">'+T('تفعيل القفل','Enable lock')+'</button>'+
    '<button class="btn ghost sm" id="f16-pin-off">'+T('إلغاء القفل','Disable lock')+'</button>'+
    (window.PublicKeyCredential?'<button class="btn ghost sm" id="f16-bio-reg">'+T('ربط بصمة الجهاز','Register biometric')+'</button>':'')+'</div>'+
-   '<p style="font-size:12px">'+T('القفل قفل واجهة بس، مش تشفير للبيانات.','The lock is a UI lock only, not data encryption.')+'</p>';
+   '<p style="font-size:12px">'+T('القفل شاشة خصوصية بس، مش تشفير للبيانات. الرقم الجديد ٦–١٢ رقم، وتغييره أو إلغاؤه أو ربط البصمة بيحتاج الرقم الحالي.','The lock is a privacy screen only, not data encryption. A new PIN is 6-12 digits; changing/disabling it or registering biometric requires the current PIN.')+'</p>';
   panelEl.appendChild(box);
   box.querySelector('#f16-set-csv').addEventListener('click',exportTxnsCSV);
   box.querySelector('#f16-set-snap').addEventListener('click',function(){takeSnapshot('manual');toast(T('اتحفظت لقطة','Snapshot saved'));box.remove();renderSettingsExtras();});
@@ -10731,16 +11023,29 @@ function renderSettingsExtras(){
   box.querySelectorAll('[data-f16-snap]').forEach(function(b){b.addEventListener('click',function(){restoreSnapshot(Number(b.dataset.f16Snap));});});
   box.querySelector('#f16-fx-auto').addEventListener('change',function(e){DB.settings.fxAuto=e.target.checked;persist();if(e.target.checked)fetchFX(true).then(rerender);});
   box.querySelector('#f16-fx-now').addEventListener('click',function(){fetchFX(true).then(function(ok){toast(ok?T('اتحدثت الأسعار','Rates updated'):T('معرفناش نجيب الأسعار، القديمة ثابتة','Could not fetch rates; keeping old ones'));rerender();});});
+  function currentPinValue(){ var el=box.querySelector('#f16-current-pin'); return el?el.value.trim():''; }
   box.querySelector('#f16-pin-save').addEventListener('click',async function(){
     var pin=box.querySelector('#f16-set-pin').value.trim();
-    if(pin.length<4){toast(T('الرقم السري ٤ أرقام على الأقل','PIN must be at least 4 digits'));return;}
-    await setPIN(pin); sessionStorage.setItem('moneymap_unlocked','1'); toast(T('اتفعّل القفل','Lock enabled'));
+    if(!/^[0-9]{6,12}$/.test(pin)){toast(T('الرقم الجديد لازم ٦–١٢ رقم بس','New PIN must be 6-12 digits only'));return;}
+    if(!(await setPIN(pin,currentPinValue()))){
+      toast(T('اكتب الرقم الحالي الصح الأول عشان تغيّر القفل','Enter the correct current PIN first to change the lock'));return;
+    }
+    sessionStorage.setItem('moneymap_unlocked','1'); toast(T('اتفعّل القفل','Lock enabled'));
   });
-  box.querySelector('#f16-pin-off').addEventListener('click',async function(){await setPIN('');toast(T('اتلغى القفل','Lock disabled'));});
+  box.querySelector('#f16-pin-off').addEventListener('click',async function(){
+    if(!(await setPIN('',currentPinValue()))){
+      toast(T('اكتب الرقم الحالي الصح الأول عشان تلغي القفل','Enter the correct current PIN first to disable the lock'));return;
+    }
+    toast(T('اتلغى القفل','Lock disabled'));
+  });
   var bio=box.querySelector('#f16-bio-reg');
   if(bio)bio.addEventListener('click',async function(){
-    try{await registerBiometric();toast(T('اتربطت بصمة الجهاز','Biometric registered'));}
-    catch(e){toast(T('البصمة مش متاحة على الجهاز ده','Biometric unavailable on this device'));}
+    try{await registerBiometric(currentPinValue());toast(T('اتربطت بصمة الجهاز','Biometric registered'));}
+    catch(e){
+      toast(e&&e.message==='current-pin-required'
+        ?T('اكتب الرقم الحالي الصح الأول عشان تربط البصمة','Enter the correct current PIN first to register biometric')
+        :T('البصمة مش متاحة على الجهاز ده','Biometric unavailable on this device'));
+    }
   });
 }
 
