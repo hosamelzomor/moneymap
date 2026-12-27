@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="manifest" href="manifest.json?v=8">
+<link rel="manifest" href="manifest.json?v=9">
 <meta name="theme-color" content="#0B0E14">
 <link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="icon-192.png?v=1" type="image/png" sizes="192x192">
@@ -18,11 +18,11 @@
 <meta property="og:site_name" content="MoneyMap">
 <meta property="og:title" content="MoneyMap — Your money, mapped">
 <meta property="og:description" content="خريطة فلوسك — نظام إدارة مالية شخصي بواسطة Hossam Al-Zomor">
-<meta property="og:url" content="https://hosamelzomor.github.io/moneymap/">
-<meta property="og:image" content="https://hosamelzomor.github.io/moneymap/og-image.svg?v=2">
+<meta property="og:url" content="https://moneymap-eg.github.io/moneymap/">
+<meta property="og:image" content="https://moneymap-eg.github.io/moneymap/og-image.svg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MoneyMap — Your money, mapped">
-<meta name="twitter:image" content="https://hosamelzomor.github.io/moneymap/og-image.svg?v=2">
+<meta name="twitter:image" content="https://moneymap-eg.github.io/moneymap/og-image.svg?v=2">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Cairo:wght@400;500;600;700;800&display=swap');
@@ -2998,7 +2998,7 @@ const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
 // A Client ID is a public identifier, not a secret. The data file is always
 // created in the CONNECTING USER's own Drive; the owner never sees it.
 // This is the public app's own OAuth client (project fintrack-503608,
-// consent screen published to Production, origin hosamelzomor.github.io
+// consent screen published to Production, origin moneymap-eg.github.io
 // authorised). If ever emptied, the app falls back to manual setup.
 const DEFAULT_CLIENT_ID = '387068672098-dhcdca2mnvnaqe9ibjfg4hc94ouavfn1.apps.googleusercontent.com';
 let driveAccessToken = null;
@@ -9604,7 +9604,7 @@ document.getElementById('guide-tabs')?.addEventListener('click', e => {
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js?v=56').then(function (reg) {
+    navigator.serviceWorker.register('sw.js?v=57').then(function (reg) {
       if (reg && reg.update) reg.update().catch(function () {});
     }).catch(function () {});
   });
@@ -9612,8 +9612,8 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('controllerchange', function () {
     if (__mmSwReloaded) return; __mmSwReloaded = true;
     try {
-      if (sessionStorage.getItem('moneymap_sw_reloaded') === '56') return;
-      sessionStorage.setItem('moneymap_sw_reloaded', '56');
+      if (sessionStorage.getItem('moneymap_sw_reloaded') === '57') return;
+      sessionStorage.setItem('moneymap_sw_reloaded', '57');
     } catch (e) {}
     location.reload();
   });
@@ -10206,7 +10206,7 @@ function showLock(){
    (bioEnabled?'<div class="f16-row" style="justify-content:center;margin-top:6px"><button type="button" class="btn" id="f16-bio2" onclick="window.__mmLockBio&&window.__mmLockBio()">👆 '+T('الفتح بالبصمة','Unlock with fingerprint')+'</button></div>':'')+
    '</div>'+
    '<p id="f16-lock-msg" aria-live="polite"></p>'+
-   '<p style="font-size:11px;opacity:.55">v56</p></div>';
+   '<p style="font-size:11px;opacity:.55">v57</p></div>';
   document.body.appendChild(el);
   var pin='',attemptCount=0,lockoutUntil=0,bioInFlight=false,bioAbort=null,bioWatchdog=null;
   function msgEl(){return document.getElementById('f16-lock-msg');}

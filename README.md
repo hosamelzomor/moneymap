@@ -3,7 +3,7 @@
 خريطة فلوسك — نظام إدارة مالية شخصي بواسطة **Hossam Al-Zomor**
 Your money, mapped — personal finance by **Hossam Al-Zomor**
 
-**Live:** https://hosamelzomor.github.io/moneymap/
+**Live:** https://moneymap-eg.github.io/moneymap/
 
 MoneyMap يساعدك تتابع حساباتك ومصاريفك وميزانياتك الشهرية، بالعربي والإنجليزي،
 ويشتغل على الموبايل والكمبيوتر ويتثبت كتطبيق (PWA) ويشتغل من غير نت.
