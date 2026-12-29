@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://xaus.com https://api.gold-api.com https://open.er-api.com https://script.google.com https://script.googleusercontent.com; frame-src https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="manifest" href="manifest.json?v=17">
+<link rel="manifest" href="manifest.json?v=18">
 <meta name="theme-color" content="#0B0E14">
 <link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="icon-192.png?v=1" type="image/png" sizes="192x192">
@@ -1338,8 +1338,8 @@
       en: {'guide-content-categories': '<div class="g-section-title">🏷️ Categories</div><p class="g-p">Categories are how you classify your expenses and income. The system ships with many ready-made categories, and you can add, edit, or delete freely.</p><div class="g-section-title">Category Structure — Two Levels</div><div class="g-card"><div class="g-card-body">🗂️ <strong>Parent Category:</strong> like "Home Expenses" or "Vehicle Expenses"<br><br>📂 <strong>Sub-Category:</strong> like "Fuel" or "Maintenance" nested under a parent category<br><br><em>Reports and budgets work on both levels — totals automatically roll up to the parent.</em></div></div><div class="g-section-title">Adding a New Category</div><div class="g-table-wrap"><table><thead><tr><th>Field</th><th>Explanation</th></tr></thead><tbody><tr><td><strong>Type</strong></td><td>Expense or Income</td></tr><tr><td><strong>Name</strong></td><td>The category name — you can write it in Arabic and English together</td></tr><tr><td><strong>Parent</strong></td><td>Pick a parent if it should be a sub-category. Leave as None to make it a parent.</td></tr></tbody></table></div><div class="g-section-title">Editing &amp; Deleting</div><p class="g-p">Click <strong>Edit</strong> next to any parent category, or the <strong>✎</strong> icon next to any sub-category, to change its name or parent.</p><div class="g-callout warning">⚠️ You can\'t delete a parent category while it still has sub-categories — delete those first. You also can\'t delete a category that has transactions logged against it.</div><div class="g-callout tip">🚗 <strong>Vehicle categories:</strong> any sub-category added under "Car Expenses" or "Scooter Expenses" automatically becomes vehicle-tracked &mdash; however many you create, however they are named. When you pick Car or Scooter Expenses as the parent, an extra <strong>"Vehicle log type"</strong> field appears where you set the behavior for that category yourself: Fuel, Maintenance, Full oil change (resets the next oil-change reminder), Partial oil top-up (does not reset it), Asset, or Other. Picking this category on the transaction form then reveals the vehicle/odometer fields automatically based on that choice, and creates a vehicle log.</div><div class="g-callout tip">🎯 <strong>Why this is better:</strong> instead of the system guessing a category type from its name (e.g. seeing the word "oil"), you set the right choice explicitly &mdash; so you can name a category anything you like (e.g. "Quick Service") and still tell the system exactly what it should do, with no risk of it being misread.</div><div class="g-section-title">Fixed vs variable and default categories</div><p class="g-p">The system ships with income and expense categories and subcategories; add, edit, delete and re-parent them from the setup wizard or the Categories page. Each expense branch can be marked Fixed expense in its edit form, which decides whether it counts as fixed or variable in Reports. A category with transactions or subcategories cannot be deleted until those are moved or removed. Vehicle and commitment categories have special behavior explained in their sections.</p>'}
     },
     commitments: {
-      ar: {'guide-content-commitments': '<div class="g-section-title">🤝 الالتزامات والأقساط (Commitments)</div><p class="g-p">الـ Commitments قسم مخصص لتتبع الأقساط والجمعيات — اللي ليها جدول دفعات منتظم.</p><div class="g-cards"><div class="g-card"><div class="g-card-title">📦 Installment — قسط</div><div class="g-card-body">لو اشتريت حاجة بالأقساط (تابلت، موبايل، ديب فريزر..) النظام بيتابع كام قسط اتدفع وكام باقي.</div></div><div class="g-card"><div class="g-card-title">🤝 جمعية</div><div class="g-card-body">النظام بيتابع الدفعات الشهرية وتاريخ استلام الدور (Payout) تلقائياً.</div></div></div><div class="g-section-title">تسجيل التزام جديد</div><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">اضغط التزام جديد</div><div class="g-step-desc">من صفحة الالتزامات اضغط الزر واختار النوع (Installment أو جمعية).</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">ادخل التفاصيل</div><div class="g-step-desc">المبلغ الكلي، قيمة القسط الشهري، تاريخ البداية، عدد الأقساط.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">سجّل الدفعات شهرياً</div><div class="g-step-desc">كل شهر اضغط <strong>تسجيل دفعة</strong> (بيفتحلك فورم المعاملة جاهز) أو سجّلها مباشرة من صفحة المعاملات بفئة التزامات واختار الالتزام. في الحالتين بتتسجل مرة واحدة بس: معاملة في حسابك + قسط في الالتزام.</div></div></div></div><div class="g-callout tip">📍 <strong>تنبيه تلقائي:</strong> الداشبورد بيوضح أي التزامات قسطها جاي خلال أقل من 10 أيام — عشان متنساش.</div><div class="g-callout tip">💎 <strong>صافي الثروة:</strong> المبلغ المتبقي من أي التزام نشط بيتخصم تلقائياً من صافي ثروتك في صفحة الثروة — مش محتاج تسجله تاني كـ Liability يدوي.</div><div class="g-callout tip">💸 <strong>تسجيل من فورم المعاملة العادي:</strong> المعاملة هي المصدر الوحيد للدفعة: اختار فئة التزامات/أقساط في فورم المعاملة وحدد الالتزام، والدفعة بتظهر تلقائياً في صفحة الالتزامات. لو حذفت المعاملة القسط بيتشال لوحده، ولو حذفت الدفعة من "سجل الدفعات" في كارت الالتزام المعاملة بتتحذف معاها — فالأرصدة عمرها ما تتلخبط.</div><div class="g-section-title">🔔 جرس التنبيهات وتثبيت التطبيق</div><p class="g-p">الجرس اللي فوق بيجمع تنبيهاتك: فلوس ليك أو عليك قرب ميعادها، أقساط وجمعيات جاية، تجديد رخصة أو تأمين، وميزانية قربت تخلص. الرقم الأحمر هو عدد التنبيهات الجديدة، ودوسة على أي تنبيه بتوديك لصفحته. ولو فاتح من الموبايل هيظهر لك إشعار تثبيت MoneyMap كتطبيق على الشاشة الرئيسية لحد ما تثبته، وبعدها مش هيظهر تاني.</p><div class="g-section-title">تفاصيل الأقساط والجمعيات وليك/عليك</div><p class="g-p">كارت كل التزام بيعرض المدفوع والمتبقي والتقدم وسجل الدفعات، وتقدر تعدّل الالتزام أو تحذفه. الجمعية فيها تاريخ استلام الدور المتوقع، وزر «تسجيل استلام الدور» بيطلب تاريخ الاستلام والحساب اللي هيتودع فيه المبلغ. لو دفعة اتسجلت بنفس التاريخ والمبلغ قبل كده هيظهر تنبيه تكرار محتمل، وفيه اختيار تسجيل دفعة كاش بدون معاملة في حالات خاصة. قسم «ليا إيه وعليا إيه» في نفس الصفحة: بنود ليك عند الناس وعليك ليهم بالاسم والمبلغ وتاريخ الاستحقاق، مع تم التسديد وإلغاء التسديد والحذف، وغير المسدد منها بيدخل في صافي الثروة وبيظهر في جرس التنبيهات قبل ميعاده. مواعيد الأقساط والجمعيات بتظهر كمان في «مواعيد قريبة» على الداشبورد.</p><div class="g-section-title">🔁 المعاملات المتكررة</div><p class="g-p">قسم «المعاملات المتكررة» في صفحة الالتزامات: مرتب أو إيجار أو اشتراك بيتسجل لوحده. اكتب الاسم والمبلغ والنوع والحساب والفئة والتكرار (يومي/أسبوعي/شهري/سنوي) وأول تاريخ، واختر التسجيل التلقائي أو التأكيد الأول. التلقائي بيتسجل في ميعاده أول ما تفتح النظام، والتأكيد بيظهر لك زر تأكيد وبييجي في جرس التنبيهات قبلها بـ ٣ أيام. تقدر توقف أي متكررة مؤقتًا أو تعدّلها أو تحذفها.</p><div class="g-section-title">متكررة وتوقع بدقة</div><p class="g-p">قسم «اشتراكاتي» في صفحة الالتزامات: ضيف أي اشتراك (نتفليكس، باقة موبايل، إنترنت) باسمه ومبلغه وحسابه وفئته وتاريخ التجديد والدورة (شهري/سنوي/كل كذا شهر) وفكرني قبلها بكام يوم. الجرس هينبهك قبل التجديد ولو اتأخرت، وزر «سجل التجديد» بيسجل المصروف ويقدم التاريخ الجاي، أو اختار التسجيل التلقائي فيتسجل لوحده عند فتح النظام. تقدر توقف أو تعدل أو تحذف أي اشتراك، وفوق القسم هتشوف تكلفة اشتراكاتك في الشهر وفي السنة. الاشتراكات مجانية للكل. المعاملات المتكررة بتحافظ على يوم الاستحقاق (٣١ يناير، ٢٨ فبراير، ٣١ مارس) وبتتسجل كل المستحق مرة واحدة مهما اتأخرت، وتواريخها مظبوطة في أي منطقة زمنية. توقع نهاية الشهر بيحسب أقساط الشهر من التزاماتك الحقيقية (تاريخ البداية والدفعات المسجلة) وبيحول المتكررة بعملة حسابها، والدخل المطلوب مش بيحسب دفعة الالتزام مرتين والالتزام المكتمل بيطلع منه.</p>'},
-      en: {'guide-content-commitments': '<div class="g-section-title">🤝 Commitments</div><p class="g-p">Commitments is a dedicated section for tracking installments and rotating savings groups (جمعية) — anything with a regular payment schedule.</p><div class="g-cards"><div class="g-card"><div class="g-card-title">📦 Installment</div><div class="g-card-body">If you bought something on installments (tablet, phone, freezer...) the system tracks how many payments are done and how many remain.</div></div><div class="g-card"><div class="g-card-title">🤝 Rotating Savings (جمعية)</div><div class="g-card-body">The system tracks the monthly payments and the payout date automatically.</div></div></div><div class="g-section-title">Logging a New Commitment</div><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">Click Add Commitment</div><div class="g-step-desc">From the Commitments page, click the button and choose the type (Installment or جمعية).</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">Enter the details</div><div class="g-step-desc">Total amount, monthly installment value, start date, number of installments.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">Log payments each month</div><div class="g-step-desc">Every month click <strong>Record Payment</strong> (it opens the transaction form pre-filled) or log it directly from the Transactions page with the Commitments category and pick the commitment. Either way it is recorded once: a transaction in your account + an installment on the commitment.</div></div></div></div><div class="g-callout tip">📍 <strong>Automatic reminder:</strong> The dashboard shows any commitments due within less than 10 days — so you don\'t forget.</div><div class="g-callout tip">💎 <strong>Net Worth:</strong> the remaining balance of any active Commitment is automatically subtracted from your net worth on the Wealth page &mdash; no need to also log it as a manual Liability.</div><div class="g-callout tip">💸 <strong>Recording from the regular transaction form:</strong> the transaction is the single source of the payment: pick the Commitments category on the transaction form and choose the commitment &mdash; the payment shows up on the Commitments page automatically. Deleting the transaction removes the installment by itself, and deleting a payment from the card&rsquo;s &quot;Payment history&quot; also deletes its transaction &mdash; so balances can never drift apart.</div><div class="g-section-title">🔔 Notifications bell &amp; installing the app</div><p class="g-p">The bell at the top collects your alerts: money owed to you or by you coming due, upcoming installments and payouts, licence/insurance renewals, and budgets near their limit. The red number is new alerts; tapping one opens its page. On mobile, an install banner invites you to add MoneyMap to your home screen until you install it, then it never shows again.</p><div class="g-section-title">Installments, rotating savings and owed/owing in detail</div><p class="g-p">Each commitment card shows paid, remaining, progress and payment history, and can be edited or deleted. A rotating saving has an expected payout date, and Mark Payout Received asks for the date received and the account to deposit into. A payment with the same date and amount as an earlier one raises a possible-duplicate warning, and there is a cash (no transaction) option for special cases. The Owed to me / I owe section on the same page holds entries by person, amount and due date, with settle, unsettle and delete; unsettled entries count in net worth and appear in the notifications bell before they are due. Upcoming installments and payouts also appear in Due Soon on the dashboard.</p><div class="g-section-title">🔁 Recurring transactions</div><p class="g-p">The Recurring transactions section on the Commitments page: salary, rent or subscriptions that record themselves. Enter name, amount, type, account, category, frequency (daily/weekly/monthly/yearly) and first date, and choose automatic posting or confirm first. Automatic ones post on their date when you open the app; confirm-first ones show a confirm button and appear in the bell 3 days ahead. Pause, edit or delete any recurring rule.</p><div class="g-section-title">Recurring and forecast accuracy</div><p class="g-p">The My subscriptions section on the Commitments page: add any subscription (Netflix, mobile plan, internet) with name, amount, account, category, renewal date, cycle (monthly/yearly/every N months) and how many days before to remind you. The bell alerts you before renewal and if overdue; Record renewal logs the expense and advances the next date, or choose automatic recording and it posts by itself when you open the app. Pause, edit or delete any subscription, and the section header shows what your subscriptions cost per month and per year. Subscriptions are free for everyone. Recurring transactions keep their anchor day (Jan 31, Feb 28, Mar 31), catch up fully in one run however overdue, and keep correct dates in any timezone. The month-end forecast counts this month installments from your real commitments (start date and recorded payments), converts recurring amounts by their account currency, and required income never double-counts a commitment payment and drops completed commitments.</p>'}
+      ar: {'guide-content-commitments': '<div class="g-section-title">🤝 الالتزامات والأقساط (Commitments)</div><p class="g-p">الـ Commitments قسم مخصص لتتبع الأقساط والجمعيات — اللي ليها جدول دفعات منتظم.</p><div class="g-cards"><div class="g-card"><div class="g-card-title">📦 Installment — قسط</div><div class="g-card-body">لو اشتريت حاجة بالأقساط (تابلت، موبايل، ديب فريزر..) النظام بيتابع كام قسط اتدفع وكام باقي.</div></div><div class="g-card"><div class="g-card-title">🤝 جمعية</div><div class="g-card-body">النظام بيتابع الدفعات الشهرية وتاريخ استلام الدور (Payout) تلقائياً.</div></div></div><div class="g-section-title">تسجيل التزام جديد</div><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">اضغط التزام جديد</div><div class="g-step-desc">من صفحة الالتزامات اضغط الزر واختار النوع (Installment أو جمعية).</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">ادخل التفاصيل</div><div class="g-step-desc">المبلغ الكلي، قيمة القسط الشهري، تاريخ البداية، عدد الأقساط.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">سجّل الدفعات شهرياً</div><div class="g-step-desc">كل شهر اضغط <strong>تسجيل دفعة</strong> (بيفتحلك فورم المعاملة جاهز) أو سجّلها مباشرة من صفحة المعاملات بفئة التزامات واختار الالتزام. في الحالتين بتتسجل مرة واحدة بس: معاملة في حسابك + قسط في الالتزام.</div></div></div></div><div class="g-callout tip">📍 <strong>تنبيه تلقائي:</strong> الداشبورد بيوضح أي التزامات قسطها جاي خلال أقل من 10 أيام — عشان متنساش.</div><div class="g-callout tip">💎 <strong>صافي الثروة:</strong> المبلغ المتبقي من أي التزام نشط بيتخصم تلقائياً من صافي ثروتك في صفحة الثروة — مش محتاج تسجله تاني كـ Liability يدوي.</div><div class="g-callout tip">💸 <strong>تسجيل من فورم المعاملة العادي:</strong> المعاملة هي المصدر الوحيد للدفعة: اختار فئة التزامات/أقساط في فورم المعاملة وحدد الالتزام، والدفعة بتظهر تلقائياً في صفحة الالتزامات. لو حذفت المعاملة القسط بيتشال لوحده، ولو حذفت الدفعة من "سجل الدفعات" في كارت الالتزام المعاملة بتتحذف معاها — فالأرصدة عمرها ما تتلخبط.</div><div class="g-section-title">🔔 جرس التنبيهات وتثبيت التطبيق</div><p class="g-p">الجرس اللي فوق بيجمع تنبيهاتك: فلوس ليك أو عليك قرب ميعادها، أقساط وجمعيات جاية، تجديد رخصة أو تأمين، وميزانية قربت تخلص. الرقم الأحمر هو عدد التنبيهات الجديدة، ودوسة على أي تنبيه بتوديك لصفحته. ولو فاتح من الموبايل هيظهر لك إشعار تثبيت MoneyMap كتطبيق على الشاشة الرئيسية لحد ما تثبته، وبعدها مش هيظهر تاني.</p><div class="g-section-title">تفاصيل الأقساط والجمعيات وليك/عليك</div><p class="g-p">كارت كل التزام بيعرض المدفوع والمتبقي والتقدم وسجل الدفعات، وتقدر تعدّل الالتزام أو تحذفه. الجمعية فيها تاريخ استلام الدور المتوقع، وزر «تسجيل استلام الدور» بيطلب تاريخ الاستلام والحساب اللي هيتودع فيه المبلغ. لو دفعة اتسجلت بنفس التاريخ والمبلغ قبل كده هيظهر تنبيه تكرار محتمل، وفيه اختيار تسجيل دفعة كاش بدون معاملة في حالات خاصة. قسم «ليا إيه وعليا إيه» في نفس الصفحة: بنود ليك عند الناس وعليك ليهم بالاسم والمبلغ وتاريخ الاستحقاق، مع تم التسديد وإلغاء التسديد والحذف، وغير المسدد منها بيدخل في صافي الثروة وبيظهر في جرس التنبيهات قبل ميعاده. مواعيد الأقساط والجمعيات بتظهر كمان في «مواعيد قريبة» على الداشبورد.</p><div class="g-section-title">🔁 المعاملات المتكررة</div><p class="g-p">قسم «المعاملات المتكررة» في صفحة الالتزامات: مرتب أو إيجار أو اشتراك بيتسجل لوحده. اكتب الاسم والمبلغ والنوع والحساب والفئة والتكرار (يومي/أسبوعي/شهري/سنوي) وأول تاريخ، واختر التسجيل التلقائي أو التأكيد الأول. التلقائي بيتسجل في ميعاده أول ما تفتح النظام، والتأكيد بيظهر لك زر تأكيد وبييجي في جرس التنبيهات قبلها بـ ٣ أيام. تقدر توقف أي متكررة مؤقتًا أو تعدّلها أو تحذفها.</p><div class="g-section-title">متكررة وتوقع بدقة</div><p class="g-p">قسم «اشتراكاتي» في صفحة الالتزامات: ضيف أي اشتراك (نتفليكس، باقة موبايل، إنترنت) باسمه ومبلغه وحسابه وفئته وتاريخ التجديد والدورة (شهري/سنوي/كل كذا شهر) وفكرني قبلها بكام يوم. الجرس هينبهك قبل التجديد ولو اتأخرت، وزر «سجل التجديد» بيسجل المصروف ويقدم التاريخ الجاي، أو اختار التسجيل التلقائي فيتسجل لوحده عند فتح النظام. تقدر توقف أو تعدل أو تحذف أي اشتراك، وفوق القسم هتشوف تكلفة اشتراكاتك في الشهر وفي السنة. الاشتراكات مجانية للكل. مميزات جديدة: «تصرف كام النهاردة؟» في الداشبورد بيحسب الآمن تصرفه النهاردة بعد التزامات الدورة ومتبقي الميزانيات على الأيام اللي فاضلة، وتقدر تخلي الشهر يبدأ يوم القبض (١-٢٨) فالدورة تتحسب من يوم قبضك. في صفحة المعاملات: الصق رسالة البنك أو إنستاباي (Pro) وهنقترح المعاملة بالمبلغ والنوع والرسوم والحساب والفئة وانت تأكد قبل التسجيل، والرصيد اللي في الرسالة بيتم تجاهله. القوالب السريعة بتسجل مصروفك المتكرر بدوسة، والوسوم بتتكتب في أي معاملة وبتشوف مجموع كل وسم. وانت بتعمل تحويل علم على «تحويل إنستاباي» فالرسوم (٠٫١٪ بحد أقصى ٢٠ جنيه) تتسجل مصروف لوحدها. في التقارير (Pro): تصدير Excel، تقرير PDF للطباعة، تقرير نهاية سنة، وتنبيهات أسعار دهب ٢١ والدولار بتظهر في الجرس لما السعر يعدي حدك. المعاملات المتكررة بتحافظ على يوم الاستحقاق (٣١ يناير، ٢٨ فبراير، ٣١ مارس) وبتتسجل كل المستحق مرة واحدة مهما اتأخرت، وتواريخها مظبوطة في أي منطقة زمنية. توقع نهاية الشهر بيحسب أقساط الشهر من التزاماتك الحقيقية (تاريخ البداية والدفعات المسجلة) وبيحول المتكررة بعملة حسابها، والدخل المطلوب مش بيحسب دفعة الالتزام مرتين والالتزام المكتمل بيطلع منه.</p>'},
+      en: {'guide-content-commitments': '<div class="g-section-title">🤝 Commitments</div><p class="g-p">Commitments is a dedicated section for tracking installments and rotating savings groups (جمعية) — anything with a regular payment schedule.</p><div class="g-cards"><div class="g-card"><div class="g-card-title">📦 Installment</div><div class="g-card-body">If you bought something on installments (tablet, phone, freezer...) the system tracks how many payments are done and how many remain.</div></div><div class="g-card"><div class="g-card-title">🤝 Rotating Savings (جمعية)</div><div class="g-card-body">The system tracks the monthly payments and the payout date automatically.</div></div></div><div class="g-section-title">Logging a New Commitment</div><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">Click Add Commitment</div><div class="g-step-desc">From the Commitments page, click the button and choose the type (Installment or جمعية).</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">Enter the details</div><div class="g-step-desc">Total amount, monthly installment value, start date, number of installments.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">Log payments each month</div><div class="g-step-desc">Every month click <strong>Record Payment</strong> (it opens the transaction form pre-filled) or log it directly from the Transactions page with the Commitments category and pick the commitment. Either way it is recorded once: a transaction in your account + an installment on the commitment.</div></div></div></div><div class="g-callout tip">📍 <strong>Automatic reminder:</strong> The dashboard shows any commitments due within less than 10 days — so you don\'t forget.</div><div class="g-callout tip">💎 <strong>Net Worth:</strong> the remaining balance of any active Commitment is automatically subtracted from your net worth on the Wealth page &mdash; no need to also log it as a manual Liability.</div><div class="g-callout tip">💸 <strong>Recording from the regular transaction form:</strong> the transaction is the single source of the payment: pick the Commitments category on the transaction form and choose the commitment &mdash; the payment shows up on the Commitments page automatically. Deleting the transaction removes the installment by itself, and deleting a payment from the card&rsquo;s &quot;Payment history&quot; also deletes its transaction &mdash; so balances can never drift apart.</div><div class="g-section-title">🔔 Notifications bell &amp; installing the app</div><p class="g-p">The bell at the top collects your alerts: money owed to you or by you coming due, upcoming installments and payouts, licence/insurance renewals, and budgets near their limit. The red number is new alerts; tapping one opens its page. On mobile, an install banner invites you to add MoneyMap to your home screen until you install it, then it never shows again.</p><div class="g-section-title">Installments, rotating savings and owed/owing in detail</div><p class="g-p">Each commitment card shows paid, remaining, progress and payment history, and can be edited or deleted. A rotating saving has an expected payout date, and Mark Payout Received asks for the date received and the account to deposit into. A payment with the same date and amount as an earlier one raises a possible-duplicate warning, and there is a cash (no transaction) option for special cases. The Owed to me / I owe section on the same page holds entries by person, amount and due date, with settle, unsettle and delete; unsettled entries count in net worth and appear in the notifications bell before they are due. Upcoming installments and payouts also appear in Due Soon on the dashboard.</p><div class="g-section-title">🔁 Recurring transactions</div><p class="g-p">The Recurring transactions section on the Commitments page: salary, rent or subscriptions that record themselves. Enter name, amount, type, account, category, frequency (daily/weekly/monthly/yearly) and first date, and choose automatic posting or confirm first. Automatic ones post on their date when you open the app; confirm-first ones show a confirm button and appear in the bell 3 days ahead. Pause, edit or delete any recurring rule.</p><div class="g-section-title">Recurring and forecast accuracy</div><p class="g-p">The My subscriptions section on the Commitments page: add any subscription (Netflix, mobile plan, internet) with name, amount, account, category, renewal date, cycle (monthly/yearly/every N months) and how many days before to remind you. The bell alerts you before renewal and if overdue; Record renewal logs the expense and advances the next date, or choose automatic recording and it posts by itself when you open the app. Pause, edit or delete any subscription, and the section header shows what your subscriptions cost per month and per year. Subscriptions are free for everyone. New features: Safe to spend today on the dashboard works out what you can safely spend today after cycle bills and remaining budgets over the days left, and you can start your month on payday (1-28) so the cycle runs from your salary day. On Transactions: paste a bank or InstaPay message (Pro) and we propose the transaction with amount, type, fee, account and category for you to confirm before recording; the balance in the message is ignored. Quick templates record a repeated expense in one tap, and tags can be added to any transaction with per-tag totals. When making a transfer, tick InstaPay transfer and the fee (0.1%, capped at 20 EGP) is recorded as its own expense. In Reports (Pro): Excel export, printable PDF report, year-end report, and gold 21k / USD price alerts that appear in the bell when a price crosses your limit. Recurring transactions keep their anchor day (Jan 31, Feb 28, Mar 31), catch up fully in one run however overdue, and keep correct dates in any timezone. The month-end forecast counts this month installments from your real commitments (start date and recorded payments), converts recurring amounts by their account currency, and required income never double-counts a commitment payment and drops completed commitments.</p>'}
     },
     vehicles: {
       ar: {'guide-content-vehicles': '<div class="g-section-title">🚗 المركبات (Vehicles)</div><p class="g-p">قسم المركبات بيتتبع كل تفاصيل مصاريف عربيتك أو سكوترك: الوقود، الصيانة، تغيير الزيت، المستندات، والقطع القابلة للاستهلاك.</p><div class="g-section-title">إضافة مركبة</div><div class="g-table-wrap"><table><thead><tr><th>الحقل</th><th>الشرح</th></tr></thead><tbody><tr><td><strong>الاسم</strong></td><td>اسم تعرفه (العربية، السكوتر..)</td></tr><tr><td><strong>النوع</strong></td><td>🚗 Car أو 🛵 Scooter</td></tr><tr><td><strong>رقم اللوحة</strong></td><td>اختياري — للمرجع فقط</td></tr><tr><td><strong>فترة تغيير الزيت</strong></td><td>مثلاً 5000 كم — النظام يحذّرك لما تقرب</td></tr><tr><td><strong>مدى الخزان</strong></td><td>كم كيلو بالتانك الكامل</td></tr></tbody></table></div><div class="g-section-title">أنواع اللوجات</div><div class="g-cards"><div class="g-card"><div class="g-card-title">⛽ Fuel — وقود</div><div class="g-card-body">أدخل المبلغ والعداد — النظام يحسب كفاءة الوقود (km/L) تلقائياً.</div></div><div class="g-card"><div class="g-card-title">🔧 Maintenance — صيانة</div><div class="g-card-body">أي صيانة عامة مرتبطة بقطعة محددة لتتبع عمرها.</div></div><div class="g-card"><div class="g-card-title">🛢️ Oil Change — زيت</div><div class="g-card-body">تغيير الزيت — بيصفّر عداد الـ Oil Interval تلقائياً.</div></div><div class="g-card"><div class="g-card-title">💰 Asset — مقتنيات</div><div class="g-card-body">أي شراء مرتبط بالمركبة (إكسسوار، إطارات، بطارية..).</div></div></div><div class="g-section-title">تعديل مركبة</div><p class="g-p">اضغط زر <strong>تعديل</strong> بجانب المركبة عشان تغيّر اسمها، نوعها، فترة الزيت، أو مدى الخزان في أي وقت.</p><div class="g-callout tip">📍 <strong>آخر قراءة عداد يدوية:</strong> لو حطيت رقم في خانة "آخر قراءة عداد يدوية" في كارت المركبة ودست حفظ، كل حسابات المركبة (باقي كام على تغيير الزيت، مدى الوقود المتبقي، عمر القطع) هتتبني على الرقم ده بدل آخر قراءة عداد من المعاملات — مفيد لو فاتك تسجل معاملات بعداد، أو عايز تظبط الرقم يدوياً. الرقم بيظهر عليه علامة "يدوي" في كارت المركبة. امسح الخانة عشان ترجع تاخد القيمة تلقائياً من آخر معاملة.</div><div class="g-callout tip">🔗 <strong>تكامل مع المعاملات:</strong> لو سجّلت مصروف وقود من صفحة المعاملات واخترت فئة "وقود" مع تحديد العربية والعداد — النظام بيضيف لوج للمركبة تلقائياً.</div><div class="g-section-title">كل السجلات — الفلترة والمسافة</div><p class="g-p">من قسم السجلات اللي تحت كروت المركبات على نفس الصفحة تقدر تشوف كل سجلات المركبة في جدول واحد، مع كروت ملخّص للعدد وإجمالي الإنفاق ومتوسط كم/لتر — ولو حددت مركبة معينة، هيظهر كمان آخر قراءة عداد معروفة والمسافة المقطوعة حسب الفلتر الحالي.</p><div class="g-callout tip">🔍 <strong>فلتر النوع متعدد الاختيار:</strong> القائمة بتعرض الفئات الفعلية المستخدمة في سجلات المركبة دي مش قايمة ثابتة — يعني فئة مخصصة زي تزويد زيت هتظهر كخيار مستقل، منفصل عن تغيير زيت.</div><div class="g-callout tip">📏 <strong>المسافة لكل فئة:</strong> عمود المسافة بيتحسب من آخر سجل من نفس الفئة، بنفس فكرة حساب كفاءة الوقود من آخر تعبئة — يعني تغيير زيت الفتيس بيتقاس من آخر مرة غيّرت فيها زيت الفتيس، مش من أي سجل تاني حصل قبله.</div><div class="g-callout tip">🛢️ <strong>تغيير الزيت مقابل التزويد:</strong> تنبيه باقي كام كيلو على تغيير الزيت بيتصفّر بس مع فئة اسمها فيه كلمة تغيير — فئة تزويد جزئي زي تزويد زيت بتتسجل وتظهر في السجل، لكن مبتصفرش العداد.</div><div class="g-callout tip">🧮 <strong>صف الإجمالي:</strong> تحت جدول "كل السجلات" بيظهر صف بيجمع عمود المبلغ وعمود المسافة (بس هما الاتنين، لإن العداد وكم/لتر أرقام لحظية أو متوسطات مش منطقي نجمعها) لكل السجلات المطابقة للفلتر الحالي.</div><div class="g-section-title">المستندات والقطع والرسوم البيانية</div><p class="g-p">لكل مركبة: زر «+ سجل جديد» (وقود، صيانة، زيت، مقتنيات — بالمبلغ والعداد والوصف وطريقة الدفع والحساب)، و«+ متابعة قطعة» لقطع زي الإطارات والفرامل والفلاتر والبطارية، بتتغير على أساس مسافة بالكيلو أو وقت بالأيام وبيجيلك تنبيه زي الزيت بالظبط، و«+ مستند / تجديد» لرخصة أو تأمين أو بطاقة بتاريخ تجديد بيظهر في التنبيهات قبلها بـ ٣٠ يوم. حالة الوقود بتتحسب من مدى الخزان وآخر تعبئة، وسعر الوقود بالجنيه للتر بيظهر من سجلاتك. قسم السجلات تحت الكروت فيه فلاتر ورسم بياني لترند كفاءة الوقود لما تختار مركبة واحدة، وكل سجل تقدر تعدّله أو تحذفه. القيمة السوقية الحالية للمركبة بتتكتب في بياناتها وبتدخل في صافي الثروة، وتقدر تحذف مركبة من زر الحذف جنبها.</p><div class="g-section-title">كم/لتر وتكلفة الكيلو</div><p class="g-p">الاستهلاك بيتحسب من تانك كامل لتانك كامل بس: كل تعبئة بتختار هي تانك كامل ولا جزئية، والجزئية لتراتها بتتجمع لحد ما تعبئة كاملة تقفل الفترة، فالقراءة تبقى المسافة على مجموع اللترات. قبل أول فترة كاملة بيظهر «لسه بنجمع بيانات» بدل رقم وهمي. لكل مركبة نطاق استهلاك متوقع قابل للتعديل في بياناتها (افتراضي حسب النوع: عربية ٧–١٨، سكوتر ٢٠–٥٠، موتوسيكل ١٥–٤٥ كم/لتر)، والقراءة بره النطاق بتتعلّم «قراءة شاذة» وبتفضل بره المتوسط والرسم لحد ما تدوس تأكيدها، من غير ما تتثبت على رقم بديل. المتوسط مرجّح: مجموع المسافات على مجموع اللترات للفترات السليمة. السجلات القديمة بتتعتبر تفويلات كاملة. ولو كتبت سعة التانك باللتر في بيانات المركبة، ولترات التعبئة وصلت ٨٥٪ منها أو أكتر، النظام يقترح «شكلها تفويلة كاملة؟» ويختار تانك كامل لك، وانت تأكد أو تغيرها لجزئية. وجنب كم/لتر بيظهر تكلفة الكيلو بالجنيه.</p><div class="g-section-title">أنواع وأسعار الوقود</div><p class="g-p">النظام بيبدأ من غير عربية ولا اسكوتر، وفئات مصاريفهم بتتعمل لما تضيف مركبة. أسعار اللتر لكل نوع (بنزين ٨٠ و٩٢ و٩٥ وديزل) في قسم «⛽ أسعار الوقود» المطوي تحت كروت المركبات، ودوسة على زرار «الأسعار الحالية في مصر» بتكتب الأسعار الرسمية الحالية (٨٠: ٢٢.٧٥، ٩٢: ٢٤.٥٠، ٩٥: ٢٦.٥٠، ديزل: ٢٢.٥٠ جنيه، ديسمبر ٢٠٢٦) وبعدها تقدر تعدل أي سعر يدوي. كل مركبة ليها نوع وقودها وسعر خاص اختياري، وكل تعبئة تقدر تختار نوعها وتعدل سعر لترها، واللترات بتتحسب تلقائيًا المبلغ على السعر.</p>'},
@@ -9818,7 +9818,7 @@ document.getElementById('guide-tabs')?.addEventListener('click', e => {
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js?v=65').then(function (reg) {
+    navigator.serviceWorker.register('sw.js?v=66').then(function (reg) {
       if (reg && reg.update) reg.update().catch(function () {});
     }).catch(function () {});
   });
@@ -9826,8 +9826,8 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('controllerchange', function () {
     if (__mmSwReloaded) return; __mmSwReloaded = true;
     try {
-      if (sessionStorage.getItem('moneymap_sw_reloaded') === '65') return;
-      sessionStorage.setItem('moneymap_sw_reloaded', '65');
+      if (sessionStorage.getItem('moneymap_sw_reloaded') === '66') return;
+      sessionStorage.setItem('moneymap_sw_reloaded', '66');
     } catch (e) {}
     location.reload();
   });
@@ -10521,7 +10521,7 @@ function showLock(){
    (bioEnabled?'<div class="f16-row" style="justify-content:center;margin-top:6px"><button type="button" class="btn" id="f16-bio2" onclick="window.__mmLockBio&&window.__mmLockBio()">👆 '+T('الفتح بالبصمة','Unlock with fingerprint')+'</button></div>':'')+
    '</div>'+
    '<p id="f16-lock-msg" aria-live="polite"></p>'+
-   '<p style="font-size:11px;opacity:.55">v65</p></div>';
+   '<p style="font-size:11px;opacity:.55">v66</p></div>';
   document.body.appendChild(el);
   var pin='',bioInFlight=false,bioAbort=null,bioWatchdog=null;
   function msgEl(){return document.getElementById('f16-lock-msg');}
@@ -11490,6 +11490,398 @@ setTimeout(renderTrialBanner,600);
     };
   }
   window.MMSubs={addMonths:subAddMonths,daysUntil:subDaysUntil,totals:subTotals,record:subRecord,advance:subAdvance,runAuto:runAutoSubs};
+})();
+
+
+/* ---------- Competitor features v66 ---------- */
+(function(){
+  function S(){ DB.settings=DB.settings||{}; return DB.settings; }
+  function isPro66(){ return !!(window.MMPro&&MMPro.isPro&&MMPro.isPro()); }
+  function gate66(){ if(isPro66())return true;
+    if(window.MMPro&&MMPro.openUpgrade)MMPro.openUpgrade();
+    else if(typeof toast==='function')toast(tt('دي ميزة Pro','This is a Pro feature'));
+    return false; }
+  function today66(){ return typeof todayLocalISO==='function'?todayLocalISO():new Date().toISOString().slice(0,10); }
+  function egp66(n,cur){ return typeof toEGP==='function'?toEGP(n,cur||'EGP'):n; }
+
+  /* --- 4) payday cycle --- */
+  function cycleStartDay(){ var d=parseInt(S().cycleStartDay,10); return (d>=1&&d<=28)?d:1; }
+  function cycleRange(dateIso){
+    var start=cycleStartDay(), t=dateIso?new Date(dateIso+'T12:00:00'):new Date(today66()+'T12:00:00');
+    var y=t.getFullYear(), m=t.getMonth();
+    var from=new Date(y,m,start); if(t<from)from=new Date(y,m-1,start);
+    var to=new Date(from.getFullYear(),from.getMonth()+1,start); to.setDate(to.getDate()-1);
+    function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+    var daysTotal=Math.round((to-from)/86400000)+1;
+    var daysLeft=Math.max(1,Math.round((to-t)/86400000)+1);
+    return {from:iso(from),to:iso(to),daysTotal:daysTotal,daysLeft:daysLeft,startDay:start};
+  }
+
+  /* --- 2) safe to spend today --- */
+  function safeToday(){
+    var cyc=cycleRange();
+    var balance=0;
+    (DB.accounts||[]).forEach(function(a){ if(a.excludeNetWorth||a.archived)return;
+      if(typeof accountBalance==='function')balance+=egp66(accountBalance(a),a.currency); });
+    var bills=0;
+    (DB.commitments||[]).forEach(function(cm){ if(cm.status==='completed')return;
+      var due=cm.nextDueDate||cm.dueDate; var amt=Math.abs(Number(cm.installmentAmount)||0);
+      if(!due||due<=cyc.to)bills+=amt; });
+    (DB.subscriptions||[]).forEach(function(s){ if(!s.paused&&s.nextDate&&s.nextDate<=cyc.to)bills+=Math.abs(Number(s.amount)||0); });
+    (DB.debts||[]).forEach(function(d){ if(!d.settled&&d.direction==='by_me'&&(!d.dueDate||d.dueDate<=cyc.to))bills+=Math.abs(Number(d.amount)||0); });
+    var budgetLeft=0;
+    try{ var bs=budgetStatus(today66().slice(0,7)); budgetLeft=Math.max(0,Number(bs.remaining)||0); }catch(e){}
+    var free=balance-bills;
+    var cap=budgetLeft>0?Math.min(free,budgetLeft):free;
+    var perDay=cap/cyc.daysLeft;
+    return {balance:balance,bills:bills,budgetLeft:budgetLeft,free:free,
+      perDay:perDay,safeToday:Math.max(0,perDay),cycle:cyc};
+  }
+
+  /* --- 1) SMS parser --- */
+  function parseSMS(text){
+    var raw=String(text||'');
+    var norm=raw.replace(/[٠-٩]/g,function(ch){return '٠١٢٣٤٥٦٧٨٩'.indexOf(ch);})
+      .replace(/٬/g,'').replace(/٫/g,'.');
+    var lower=norm.toLowerCase();
+    var creditWords=['إيداع','ايداع','أضيف','اضيف','تم إضافة','تم اضافة','credited','deposit','received','استلمت','وارد'];
+    var debitWords=['خصم','سحب','debited','withdraw','purchase','شراء','دفع','تحويل صادر','صادر'];
+    var type='expense';
+    var ci=Math.min.apply(null,creditWords.map(function(w){var i=lower.indexOf(w);return i<0?1e9:i;}));
+    var di=Math.min.apply(null,debitWords.map(function(w){var i=lower.indexOf(w);return i<0?1e9:i;}));
+    if(ci<di)type='income';
+    function amountsNear(keywords){
+      var out=[];
+      keywords.forEach(function(k){ var idx=lower.indexOf(k); if(idx<0)return;
+        var seg=norm.slice(idx,idx+60);
+        var m=seg.match(/[\d][\d,]*\.?\d*/g); if(m)m.forEach(function(x){out.push(parseFloat(x.replace(/,/g,'')));}); });
+      return out.filter(function(n){return isFinite(n)&&n>0;});
+    }
+    var feeList=amountsNear(['رسوم','fee','charges','عمولة']);
+    var fee=feeList.length?Math.min.apply(null,feeList):0;
+    var balList=amountsNear(['الرصيد','رصيدك','balance','المتاح']);
+    var all=(norm.match(/[\d][\d,]*\.?\d*/g)||[]).map(function(x){return parseFloat(x.replace(/,/g,''));})
+      .filter(function(n){return isFinite(n)&&n>0;});
+    var candidates=all.filter(function(n){
+      if(fee&&Math.abs(n-fee)<0.005)return false;
+      if(balList.some(function(b){return Math.abs(n-b)<0.005;}))return false;
+      if(n>=1900&&n<=2100&&Number.isInteger(n))return false; // year
+      return true;
+    });
+    var amount=candidates.length?candidates[0]:0;
+    var acc=null;
+    (DB.accounts||[]).forEach(function(a){ if(a.name&&lower.indexOf(String(a.name).toLowerCase())>=0)acc=a; });
+    if(!acc)acc=(DB.accounts||[]).find(function(a){return a.type==='bank';})||(DB.accounts||[])[0]||null;
+    var catGuess=null;
+    var hints=[['بنزين|وقود|fuel','وقود'],['سوبر|ماركت|بقالة|grocery','طعام'],
+      ['كهربا|مياه|غاز|فاتورة|bill','فواتير'],['صيدلية|دواء|pharmacy','دواء'],
+      ['راتب|مرتب|salary','راتب'],['مطعم|restaurant','طعام']];
+    for(var i=0;i<hints.length;i++){ if(new RegExp(hints[i][0]).test(lower)){
+      catGuess=(DB.categories||[]).find(function(c){return c.name&&c.name.indexOf(hints[i][1])>=0;});
+      if(catGuess)break; } }
+    if(!catGuess)catGuess=(DB.categories||[]).find(function(c){return c.type===(type==='income'?'income':'expense');});
+    return {type:type,amount:amount,fee:fee,accountId:acc?acc.id:null,
+      categoryId:catGuess?catGuess.id:null,note:raw.slice(0,120)};
+  }
+
+  /* --- 3) InstaPay fee --- */
+  function instapayFee(amount){ var a=Math.abs(Number(amount)||0);
+    return Math.round(Math.min(20,a*0.001)*100)/100; }
+
+  /* --- 6) templates & tags --- */
+  function ensureTpl(){ DB.templates=DB.templates||[]; }
+  function tagTotals(){
+    var map={};
+    (DB.transactions||[]).forEach(function(t){ if(t.deletedAt||!t.tags)return;
+      String(t.tags).split(/[,،]/).map(function(x){return x.trim();}).filter(Boolean).forEach(function(tag){
+        map[tag]=map[tag]||{count:0,total:0}; map[tag].count++;
+        map[tag].total+=(t.type==='income'?1:-1)*egp66(Math.abs(Number(t.amount)||0),'EGP'); }); });
+    return map;
+  }
+
+  /* --- 5) exports / reports --- */
+  function txnRows(year){
+    return (DB.transactions||[]).filter(function(t){return !t.deletedAt&&(!year||String(t.date||'').slice(0,4)===String(year));})
+      .slice().sort(function(a,b){return String(a.date)<String(b.date)?-1:1;});
+  }
+  function accName(id){ var a=(DB.accounts||[]).find(function(x){return x.id===id;}); return a?a.name:''; }
+  function catName(id){ if(!id)return ''; var c=(DB.categories||[]).find(function(x){return x.id===id;});
+    return c?(typeof categoryLabel==='function'?categoryLabel(id):c.name):''; }
+  function download66(name,content,type){
+    var blob=new Blob(['\ufeff'+content],{type:type}); var url=URL.createObjectURL(blob);
+    var a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a);
+    a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(url);},2000);
+  }
+  function exportExcel(){
+    if(!gate66())return;
+    var rows=txnRows().map(function(t){
+      return '<tr><td>'+notifyEsc(t.date||'')+'</td><td>'+notifyEsc(t.type||'')+'</td><td>'+notifyEsc(accName(t.accountId))
+        +'</td><td>'+notifyEsc(catName(t.categoryId))+'</td><td>'+(Number(t.amount)||0)+'</td><td>'
+        +notifyEsc(t.currency||'EGP')+'</td><td>'+notifyEsc(t.note||'')+'</td><td>'+notifyEsc(t.tags||'')+'</td></tr>'; }).join('');
+    download66('moneymap-transactions.xls',
+      '<html><head><meta charset="utf-8"></head><body><table border="1"><tr><th>Date</th><th>Type</th><th>Account</th><th>Category</th><th>Amount</th><th>Currency</th><th>Note</th><th>Tags</th></tr>'
+      +rows+'</table></body></html>','application/vnd.ms-excel');
+    if(typeof toast==='function')toast(tt('اتنزل ملف Excel','Excel file downloaded'));
+  }
+  function yearSummary(year){
+    var inc=0,exp=0,byCat={};
+    txnRows(year).forEach(function(t){ var v=egp66(Math.abs(Number(t.amount)||0),'EGP');
+      if(t.type==='income'){inc+=v;}
+      else if(t.type==='expense'){exp+=v; var c=catName(t.categoryId)||tt('بدون فئة','Uncategorized');
+        byCat[c]=(byCat[c]||0)+v;} });
+    var top=Object.keys(byCat).map(function(k){return {name:k,total:byCat[k]};})
+      .sort(function(a,b){return b.total-a.total;}).slice(0,10);
+    return {year:year,income:inc,expenses:exp,net:inc-exp,top:top,count:txnRows(year).length};
+  }
+  function printReport(year){
+    if(!gate66())return;
+    var y=year||new Date().getFullYear(); var s=yearSummary(y);
+    var rows=s.top.map(function(c){return '<tr><td>'+notifyEsc(c.name)+'</td><td>'+fmtMoney(c.total)+'</td></tr>';}).join('');
+    var w=window.open('','_blank'); if(!w){ if(typeof toast==='function')toast(tt('اسمح بالنوافذ المنبثقة','Allow pop-ups')); return; }
+    w.document.write('<html dir="'+(document.documentElement.dir||'rtl')+'"><head><meta charset="utf-8"><title>MoneyMap '+y+'</title>'
+      +'<style>body{font-family:sans-serif;padding:24px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:8px}</style></head><body>'
+      +'<h1>MoneyMap — '+tt('تقرير سنة','Year report')+' '+y+'</h1>'
+      +'<p>'+tt('الدخل','Income')+': EGP '+fmtMoney(s.income)+'<br>'+tt('المصاريف','Expenses')+': EGP '+fmtMoney(s.expenses)
+      +'<br>'+tt('الصافي','Net')+': EGP '+fmtMoney(s.net)+'<br>'+tt('عدد المعاملات','Transactions')+': '+s.count+'</p>'
+      +'<h2>'+tt('أكبر بنود الصرف','Top spending')+'</h2><table>'+rows+'</table>'
+      +'<script>window.onload=function(){window.print();}<\/script></body></html>');
+    w.document.close();
+  }
+
+  /* --- panels --- */
+  function panel(id,hostId,html){
+    var host=document.getElementById(hostId); if(!host)return null;
+    var old=document.getElementById(id); if(old)old.remove();
+    var el=document.createElement('section'); el.id=id; el.className='f16-panel'; el.innerHTML=html;
+    host.appendChild(el); return el;
+  }
+  function render66(){
+    if(typeof DB==='undefined')return;
+    ensureTpl();
+    /* dashboard: safe today + payday */
+    var st=safeToday();
+    var dash=panel('mm-safe-today','view-dashboard',
+      '<h3>🛟 '+tt('تصرف كام النهاردة؟','Safe to spend today')+'</h3>'
+      +'<div class="f16-row"><span style="font-size:1.4em;font-weight:800">EGP '+fmtMoney(st.safeToday)+'</span>'
+      +'<span>'+tt('من غير ما تزنق نفسك لآخر الدورة','without squeezing yourself before cycle end')+'</span></div>'
+      +'<div class="f16-row"><span>'+tt('معاك','Balance')+' EGP '+fmtMoney(st.balance)
+      +' · '+tt('التزامات الدورة','Cycle bills')+' EGP '+fmtMoney(st.bills)
+      +(st.budgetLeft>0?' · '+tt('متبقي ميزانيات','Budget left')+' EGP '+fmtMoney(st.budgetLeft):'')
+      +' · '+tt('فاضل','Left')+' '+st.cycle.daysLeft+' '+tt('يوم','day(s)')
+      +' ('+st.cycle.from+' ← '+st.cycle.to+')</span></div>'
+      +'<div class="f16-grid"><label>'+tt('الشهر يبدأ يوم القبض (1-28)','Month starts on payday (1-28)')
+      +'<input id="mm-cycle-day" type="number" min="1" max="28" value="'+cycleStartDay()+'"></label>'
+      +'<button class="btn sm" id="mm-cycle-save">'+tt('حفظ يوم القبض','Save payday')+'</button></div>');
+    if(dash){ var b=dash.querySelector('#mm-cycle-save');
+      if(b)b.addEventListener('click',function(){
+        var v=parseInt(dash.querySelector('#mm-cycle-day').value,10);
+        if(!(v>=1&&v<=28)){ if(typeof toast==='function')toast(tt('اكتب يوم من 1 لـ28','Enter a day 1-28')); return; }
+        S().cycleStartDay=v; if(typeof saveDB==='function')saveDB(); renderAll();
+        if(typeof toast==='function')toast(tt('اتحفظ: دورتك تبدأ يوم '+v,'Saved: your cycle starts on day '+v)); }); }
+
+    /* transactions: SMS + templates + tags */
+    var accOpts=(DB.accounts||[]).map(function(a){return '<option value="'+notifyEsc(a.id)+'">'+notifyEsc(a.name)+'</option>';}).join('');
+    var catOpts=(DB.categories||[]).map(function(c){return '<option value="'+notifyEsc(c.id)+'">'+notifyEsc(catName(c.id))+'</option>';}).join('');
+    var tplRows=(DB.templates||[]).map(function(t){
+      return '<div class="f16-row"><span>⚡ <b>'+notifyEsc(t.name)+'</b> '+fmtMoney(t.amount)+' · '+notifyEsc(accName(t.accountId))
+        +' · '+notifyEsc(catName(t.categoryId))+'</span>'
+        +'<button class="btn sm" data-tpl-use="'+notifyEsc(t.id)+'">'+tt('سجل دلوقتي','Record now')+'</button>'
+        +'<button class="btn ghost sm" data-tpl-del="'+notifyEsc(t.id)+'">'+tt('حذف','Delete')+'</button></div>'; }).join('')
+      ||'<p>'+tt('لسه مفيش قوالب. اعمل قالب لقهوتك أو مواصلاتك وسجلها بدوسة.','No templates yet. Make one for coffee or transport and record in one tap.')+'</p>';
+    var tags=tagTotals(); var tagRows=Object.keys(tags).map(function(k){
+      return '<span class="btn ghost sm" style="cursor:default">#'+notifyEsc(k)+' ('+tags[k].count+') EGP '+fmtMoney(tags[k].total)+'</span>'; }).join(' ')
+      ||tt('لسه مفيش وسوم. اكتب وسم في خانة الوسوم وانت بتسجل معاملة.','No tags yet. Add a tag in the Tags field when recording.');
+    var tx=panel('mm-compete-tx','view-transactions',
+      '<h3>📩 '+tt('الصق رسالة البنك أو إنستاباي','Paste a bank / InstaPay message')+' ⭐</h3>'
+      +'<div class="f16-grid"><label>'+tt('نص الرسالة','Message text')
+      +'<textarea id="mm-sms-text" rows="3" placeholder="'+tt('الصق الرسالة هنا وهنقترح المعاملة وانت تأكد','Paste the message and we propose the transaction for your confirmation')+'"></textarea></label>'
+      +'<button class="btn sm" id="mm-sms-parse">'+tt('حلّل الرسالة','Parse message')+'</button></div>'
+      +'<div id="mm-sms-result"></div>'
+      +'<h3>⚡ '+tt('قوالب سريعة','Quick templates')+'</h3>'+tplRows
+      +'<div class="f16-grid">'
+      +'<label>'+tt('اسم القالب','Template name')+'<input id="mm-tpl-name" placeholder="'+tt('قهوة / مواصلات','Coffee / transport')+'"></label>'
+      +'<label>'+tt('المبلغ','Amount')+'<input id="mm-tpl-amount" type="number" step="0.01" min="0"></label>'
+      +'<label>'+tt('النوع','Type')+'<select id="mm-tpl-type"><option value="expense">'+tt('مصروف','Expense')+'</option><option value="income">'+tt('دخل','Income')+'</option></select></label>'
+      +'<label>'+tt('الحساب','Account')+'<select id="mm-tpl-acc">'+accOpts+'</select></label>'
+      +'<label>'+tt('الفئة','Category')+'<select id="mm-tpl-cat">'+catOpts+'</select></label>'
+      +'<label>'+tt('وسوم','Tags')+'<input id="mm-tpl-tags" placeholder="'+tt('شغل، بيت','work, home')+'"></label>'
+      +'<button class="btn sm" id="mm-tpl-add">'+tt('ضيف قالب','Add template')+'</button></div>'
+      +'<h3>🏷️ '+tt('وسومك','Your tags')+'</h3><div class="f16-row"><span>'+tagRows+'</span></div>');
+    if(tx){
+      tx.querySelector('#mm-sms-parse').addEventListener('click',function(){
+        if(!gate66())return;
+        var p=parseSMS(tx.querySelector('#mm-sms-text').value);
+        var host=tx.querySelector('#mm-sms-result');
+        if(!p.amount){ host.innerHTML='<p>'+tt('مش لاقي مبلغ واضح في الرسالة، راجع النص.','No clear amount found, check the text.')+'</p>'; return; }
+        host.innerHTML='<div class="f16-grid">'
+          +'<label>'+tt('النوع','Type')+'<select id="mm-sms-type"><option value="expense"'+(p.type==='expense'?' selected':'')+'>'+tt('مصروف','Expense')+'</option><option value="income"'+(p.type==='income'?' selected':'')+'>'+tt('دخل','Income')+'</option></select></label>'
+          +'<label>'+tt('المبلغ','Amount')+'<input id="mm-sms-amount" type="number" step="0.01" value="'+p.amount+'"></label>'
+          +'<label>'+tt('رسوم','Fee')+'<input id="mm-sms-fee" type="number" step="0.01" value="'+p.fee+'"></label>'
+          +'<label>'+tt('الحساب','Account')+'<select id="mm-sms-acc">'+accOpts+'</select></label>'
+          +'<label>'+tt('الفئة','Category')+'<select id="mm-sms-cat">'+catOpts+'</select></label>'
+          +'<label>'+tt('ملاحظة','Note')+'<input id="mm-sms-note" value="'+notifyEsc(p.note)+'"></label>'
+          +'<button class="btn sm" id="mm-sms-confirm">'+tt('أكد وسجل','Confirm & record')+'</button></div>'
+          +'<p>'+tt('الرصيد اللي في الرسالة اتجاهل، والرسوم هتتسجل لوحدها لو موجودة.','The balance in the message is ignored; any fee is recorded separately.')+'</p>';
+        if(p.accountId)host.querySelector('#mm-sms-acc').value=p.accountId;
+        if(p.categoryId)host.querySelector('#mm-sms-cat').value=p.categoryId;
+        host.querySelector('#mm-sms-confirm').addEventListener('click',function(){
+          var amt=Math.abs(Number(host.querySelector('#mm-sms-amount').value)||0);
+          var fee=Math.abs(Number(host.querySelector('#mm-sms-fee').value)||0);
+          var accId=host.querySelector('#mm-sms-acc').value;
+          var acc=(DB.accounts||[]).find(function(a){return a.id===accId;});
+          DB.transactions.push({id:uid('txn'),accountId:accId,amount:amt,
+            categoryId:host.querySelector('#mm-sms-cat').value||null,createdAt:Date.now(),
+            currency:acc?acc.currency||'EGP':'EGP',date:today66(),deletedAt:null,
+            note:host.querySelector('#mm-sms-note').value,transferPairId:null,
+            type:host.querySelector('#mm-sms-type').value,source:'sms-paste'});
+          if(fee>0)DB.transactions.push({id:uid('txn'),accountId:accId,amount:fee,
+            categoryId:null,createdAt:Date.now(),currency:acc?acc.currency||'EGP':'EGP',
+            date:today66(),deletedAt:null,note:tt('رسوم تحويل','Transfer fee'),
+            transferPairId:null,type:'expense',source:'sms-paste-fee'});
+          if(typeof saveDB==='function')saveDB(); renderAll();
+          if(typeof toast==='function')toast(tt('اتسجلت المعاملة','Transaction recorded'));
+        });
+      });
+      tx.querySelector('#mm-tpl-add').addEventListener('click',function(){
+        var name=tx.querySelector('#mm-tpl-name').value.trim();
+        var amt=Math.abs(Number(tx.querySelector('#mm-tpl-amount').value)||0);
+        if(!name||!amt){ if(typeof toast==='function')toast(tt('اكتب اسم ومبلغ القالب','Enter template name and amount')); return; }
+        DB.templates.push({id:uid('tpl'),name:name,amount:amt,
+          type:tx.querySelector('#mm-tpl-type').value,
+          accountId:tx.querySelector('#mm-tpl-acc').value,
+          categoryId:tx.querySelector('#mm-tpl-cat').value||null,
+          tags:tx.querySelector('#mm-tpl-tags').value.trim()});
+        if(typeof saveDB==='function')saveDB(); renderAll();
+      });
+      tx.querySelectorAll('[data-tpl-use]').forEach(function(b){b.addEventListener('click',function(){
+        var t=DB.templates.find(function(x){return x.id===b.dataset.tplUse;}); if(!t)return;
+        var acc=(DB.accounts||[]).find(function(a){return a.id===t.accountId;});
+        DB.transactions.push({id:uid('txn'),accountId:t.accountId,amount:Math.abs(Number(t.amount)||0),
+          categoryId:t.categoryId||null,createdAt:Date.now(),currency:acc?acc.currency||'EGP':'EGP',
+          date:today66(),deletedAt:null,note:t.name,transferPairId:null,type:t.type||'expense',tags:t.tags||''});
+        if(typeof saveDB==='function')saveDB(); renderAll();
+        if(typeof toast==='function')toast(tt('اتسجل: ','Recorded: ')+t.name);
+      });});
+      tx.querySelectorAll('[data-tpl-del]').forEach(function(b){b.addEventListener('click',function(){
+        DB.templates=DB.templates.filter(function(x){return x.id!==b.dataset.tplDel;});
+        if(typeof saveDB==='function')saveDB(); renderAll();
+      });});
+    }
+
+    /* reports: exports + year-end + price alerts */
+    var pa=S().priceAlerts||{};
+    var yr=new Date().getFullYear(); var ys=yearSummary(yr);
+    var rep=panel('mm-compete-reports','view-reports',
+      '<h3>📤 '+tt('تصدير وتقارير','Export & reports')+' ⭐</h3>'
+      +'<div class="f16-row"><button class="btn sm" id="mm-export-xls">'+tt('تصدير Excel','Export Excel')+'</button>'
+      +'<button class="btn sm" id="mm-export-pdf">'+tt('تقرير PDF / طباعة','PDF / print report')+'</button></div>'
+      +'<div class="f16-row"><span>🏆 '+tt('تقرير نهاية سنة','Year-end report')+' '+yr+': '
+      +tt('دخل','Income')+' EGP '+fmtMoney(ys.income)+' · '+tt('مصاريف','Expenses')+' EGP '+fmtMoney(ys.expenses)
+      +' · '+tt('صافي','Net')+' EGP '+fmtMoney(ys.net)
+      +(ys.top.length?' · '+tt('أكبر بند','Top')+': '+notifyEsc(ys.top[0].name)+' EGP '+fmtMoney(ys.top[0].total):'')
+      +'</span></div>'
+      +'<h3>🔔 '+tt('تنبيهات أسعار الدهب والدولار','Gold & USD price alerts')+' ⭐</h3>'
+      +'<div class="f16-grid">'
+      +'<label>'+tt('دهب ٢١ فوق','Gold 21k above')+'<input id="mm-pa-gold-hi" type="number" step="0.01" value="'+(pa.goldAbove||'')+'"></label>'
+      +'<label>'+tt('دهب ٢١ تحت','Gold 21k below')+'<input id="mm-pa-gold-lo" type="number" step="0.01" value="'+(pa.goldBelow||'')+'"></label>'
+      +'<label>'+tt('دولار فوق','USD above')+'<input id="mm-pa-usd-hi" type="number" step="0.01" value="'+(pa.usdAbove||'')+'"></label>'
+      +'<label>'+tt('دولار تحت','USD below')+'<input id="mm-pa-usd-lo" type="number" step="0.01" value="'+(pa.usdBelow||'')+'"></label>'
+      +'<button class="btn sm" id="mm-pa-save">'+tt('حفظ التنبيهات','Save alerts')+'</button></div>'
+      +'<p>'+tt('التنبيه بيظهر في الجرس لما السعر يعدي الحد اللي كتبته.','The alert appears in the bell when the price crosses your limit.')+'</p>');
+    if(rep){
+      rep.querySelector('#mm-export-xls').addEventListener('click',exportExcel);
+      rep.querySelector('#mm-export-pdf').addEventListener('click',function(){printReport();});
+      rep.querySelector('#mm-pa-save').addEventListener('click',function(){
+        if(!gate66())return;
+        function num(id){var v=Number(rep.querySelector(id).value);return v>0?v:null;}
+        S().priceAlerts={goldAbove:num('#mm-pa-gold-hi'),goldBelow:num('#mm-pa-gold-lo'),
+          usdAbove:num('#mm-pa-usd-hi'),usdBelow:num('#mm-pa-usd-lo')};
+        if(typeof saveDB==='function')saveDB(); renderAll();
+        if(typeof toast==='function')toast(tt('اتحفظت تنبيهات الأسعار','Price alerts saved'));
+      });
+    }
+  }
+
+  /* modal augmentation: tags field + InstaPay fee on transfer */
+  if(typeof openModal==='function'){
+    var _origOpenModal66=openModal;
+    openModal=function(kind,ctx){
+      var r=_origOpenModal66(kind,ctx);
+      try{
+        var form=document.getElementById('form-transaction');
+        if(form&&!form.querySelector('#mm-tags-field')){
+          var editingId=form.querySelector('input[name="txnId"]');
+          var cur=editingId?(DB.transactions||[]).find(function(t){return t.id===editingId.value;}):null;
+          var div=document.createElement('div'); div.className='field'; div.id='mm-tags-field';
+          div.innerHTML='<label>'+tt('وسوم (اختياري، افصل بفاصلة)','Tags (optional, comma separated)')
+            +'</label><input name="mmTags" value="'+notifyEsc(cur&&cur.tags?cur.tags:'')+'" placeholder="'+tt('شغل، بيت، سفر','work, home, travel')+'">';
+          var actions=form.querySelector('.modal-actions');
+          if(actions)form.insertBefore(div,actions); else form.appendChild(div);
+          var feeDiv=document.createElement('div'); feeDiv.className='field'; feeDiv.id='mm-instapay-field';
+          feeDiv.innerHTML='<label style="display:flex;align-items:center;gap:8px;cursor:pointer">'
+            +'<input type="checkbox" id="mm-instapay-check" style="width:auto"> '
+            +tt('تحويل إنستاباي (رسوم ٠٫١٪ بحد أقصى ٢٠ جنيه)','InstaPay transfer (0.1% fee, capped at 20 EGP)')
+            +'</label><div class="help-text" id="mm-instapay-hint"></div>';
+          if(actions)form.insertBefore(feeDiv,actions); else form.appendChild(feeDiv);
+          var amtInput=form.querySelector('input[name="amount"]');
+          var check=feeDiv.querySelector('#mm-instapay-check');
+          var hint=feeDiv.querySelector('#mm-instapay-hint');
+          function updFee(){ var f=instapayFee(amtInput?amtInput.value:0);
+            hint.textContent=check.checked?tt('الرسوم هتتسجل مصروف لوحدها: EGP ','Fee will be recorded separately: EGP ')+fmtMoney(f):''; }
+          if(amtInput)amtInput.addEventListener('input',updFee);
+          check.addEventListener('change',updFee);
+          form.addEventListener('submit',function(){
+            var tagsVal=(form.querySelector('input[name="mmTags"]')||{}).value||'';
+            var useFee=check.checked;
+            var amt=Math.abs(Number(amtInput?amtInput.value:0)||0);
+            var accSel=form.querySelector('select[name="accountId"]');
+            var accId=accSel?accSel.value:null;
+            var typeInput=form.querySelector('input[name="type"]');
+            var isTransfer=typeInput&&typeInput.value==='transfer';
+            setTimeout(function(){
+              var changed=false;
+              var mine=(DB.transactions||[]).filter(function(t){return !t.deletedAt;})
+                .sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0);});
+              if(tagsVal.trim()&&mine.length){ mine[0].tags=tagsVal.trim(); changed=true; }
+              if(useFee&&isTransfer&&amt>0){
+                var fee=instapayFee(amt);
+                if(fee>0){ var acc=(DB.accounts||[]).find(function(a){return a.id===accId;});
+                  DB.transactions.push({id:uid('txn'),accountId:accId,amount:fee,categoryId:null,
+                    createdAt:Date.now(),currency:acc?acc.currency||'EGP':'EGP',date:today66(),
+                    deletedAt:null,note:tt('رسوم إنستاباي','InstaPay fee'),transferPairId:null,
+                    type:'expense',source:'instapay-fee'}); changed=true; } }
+              if(changed){ if(typeof saveDB==='function')saveDB(); renderAll(); }
+            },350);
+          });
+        }
+      }catch(e){console.error('MM v66 modal',e);}
+      return r;
+    };
+  }
+
+  if(typeof renderAll==='function'){
+    var _origRenderAll66=renderAll;
+    renderAll=function(){ _origRenderAll66(); try{render66();}catch(e){console.error('MM v66',e);} };
+  }
+  if(typeof computeAlerts==='function'){
+    var _origAlerts66=computeAlerts;
+    computeAlerts=function(now){
+      var alerts=_origAlerts66(now);
+      try{
+        var pa=S().priceAlerts||{};
+        var g21=(typeof goldPrice24==='function'&&goldPrice24())?goldPrice24()*21/24:0;
+        var usd=(typeof fxRate==='function')?fxRate('USD'):0;
+        function push(id,title,sub){alerts.push({id:id,icon:'🔔',days:0,view:'wealth',title:title,sub:sub});}
+        if(g21&&pa.goldAbove&&g21>=pa.goldAbove)push('pa:gold-hi:'+Math.round(g21),tt('الدهب عدى حدك','Gold crossed your limit'),'21k EGP '+fmtMoney(g21));
+        if(g21&&pa.goldBelow&&g21<=pa.goldBelow)push('pa:gold-lo:'+Math.round(g21),tt('الدهب نزل تحت حدك','Gold dropped below your limit'),'21k EGP '+fmtMoney(g21));
+        if(usd&&pa.usdAbove&&usd>=pa.usdAbove)push('pa:usd-hi:'+usd,tt('الدولار عدى حدك','USD crossed your limit'),'USD EGP '+fmtMoney(usd));
+        if(usd&&pa.usdBelow&&usd<=pa.usdBelow)push('pa:usd-lo:'+usd,tt('الدولار نزل تحت حدك','USD dropped below your limit'),'USD EGP '+fmtMoney(usd));
+      }catch(e){}
+      return alerts;
+    };
+  }
+  window.MMCompete={parseSMS:parseSMS,instapayFee:instapayFee,cycleRange:cycleRange,
+    safeToday:safeToday,yearSummary:yearSummary,tagTotals:tagTotals};
 })();
 
 window.MMPro={isPro:function(){return refreshPro();},verifyCode:verifyCode,openUpgrade:openUpgrade,
