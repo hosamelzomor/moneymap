@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://xaus.com https://api.gold-api.com https://open.er-api.com https://script.google.com https://script.googleusercontent.com; frame-src https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="manifest" href="manifest.json?v=23">
+<link rel="manifest" href="manifest.json?v=24">
 <meta name="theme-color" content="#0B0E14">
 <link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="icon-192.png?v=1" type="image/png" sizes="192x192">
@@ -1291,6 +1291,34 @@
   @media (hover:hover){.card:hover,.commit-card:hover{transform:translateY(-2px);}}
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important;}
+  }
+
+  /* ===== v72 compact header + readable cards (2026-12-31) ===== */
+  @media (max-width:760px){
+    body{font-size:14px;}
+    body .brand{height:40px !important;}
+    body .brand .mark{font-size:16px;gap:7px;}
+    body .brand .mark img{width:28px;height:28px;}
+    body .global-toolbar{top:40px !important;height:46px !important;
+      padding:4px 6px !important;gap:10px;}
+    body .global-toolbar .gt-btn{width:38px;height:38px;flex:0 0 38px;}
+    .content{padding-top:92px !important;padding-inline:10px;}
+    body .settings-panel,body .notify-panel{top:90px !important;}
+    #view-dashboard .topbar{margin-top:0;margin-bottom:10px;}
+    .install-banner{margin-bottom:10px;}
+    .card{padding:14px;}
+    .card h3{font-size:12.5px;}
+    .card .delta{font-size:12.5px;line-height:1.45;}
+    .dash-top{gap:10px;margin-bottom:10px;}
+    .dash-top .card,.dash-strip .card{padding:14px;}
+    .dash-top .big,.dash-strip .big{font-size:clamp(18px,5.2vw,23px);}
+    .dash-top .delta,.dash-strip .delta{font-size:12.5px;line-height:1.45;}
+    .dash-strip{gap:10px;}
+    .dash-month{gap:10px;padding:14px;}
+    .dash-month .big{font-size:clamp(15px,4.4vw,18px);}
+    .dash-month .delta{font-size:12.5px;line-height:1.45;}
+    .dash-hero{padding:16px;}
+    .dash-hero .big{font-size:clamp(26px,8.5vw,34px);}
   }
 </style>
 <script>
@@ -9818,7 +9846,7 @@ document.getElementById('guide-tabs')?.addEventListener('click', e => {
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js?v=71').then(function (reg) {
+    navigator.serviceWorker.register('sw.js?v=72').then(function (reg) {
       if (reg && reg.update) reg.update().catch(function () {});
     }).catch(function () {});
   });
@@ -9826,8 +9854,8 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('controllerchange', function () {
     if (__mmSwReloaded) return; __mmSwReloaded = true;
     try {
-      if (sessionStorage.getItem('moneymap_sw_reloaded') === '71') return;
-      sessionStorage.setItem('moneymap_sw_reloaded', '71');
+      if (sessionStorage.getItem('moneymap_sw_reloaded') === '72') return;
+      sessionStorage.setItem('moneymap_sw_reloaded', '72');
     } catch (e) {}
     location.reload();
   });
@@ -10521,7 +10549,7 @@ function showLock(){
    (bioEnabled?'<div class="f16-row" style="justify-content:center;margin-top:6px"><button type="button" class="btn" id="f16-bio2" onclick="window.__mmLockBio&&window.__mmLockBio()">👆 '+T('الفتح بالبصمة','Unlock with fingerprint')+'</button></div>':'')+
    '</div>'+
    '<p id="f16-lock-msg" aria-live="polite"></p>'+
-   '<p style="font-size:11px;opacity:.55">v71</p></div>';
+   '<p style="font-size:11px;opacity:.55">v72</p></div>';
   document.body.appendChild(el);
   var pin='',bioInFlight=false,bioAbort=null,bioWatchdog=null;
   function msgEl(){return document.getElementById('f16-lock-msg');}
