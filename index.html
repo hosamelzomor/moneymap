@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://xaus.com https://api.gold-api.com https://open.er-api.com https://script.google.com https://script.googleusercontent.com; frame-src https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="manifest" href="manifest.json?v=22">
+<link rel="manifest" href="manifest.json?v=23">
 <meta name="theme-color" content="#0B0E14">
 <link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="icon-192.png?v=1" type="image/png" sizes="192x192">
@@ -9818,7 +9818,7 @@ document.getElementById('guide-tabs')?.addEventListener('click', e => {
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js?v=70').then(function (reg) {
+    navigator.serviceWorker.register('sw.js?v=71').then(function (reg) {
       if (reg && reg.update) reg.update().catch(function () {});
     }).catch(function () {});
   });
@@ -9826,8 +9826,8 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('controllerchange', function () {
     if (__mmSwReloaded) return; __mmSwReloaded = true;
     try {
-      if (sessionStorage.getItem('moneymap_sw_reloaded') === '70') return;
-      sessionStorage.setItem('moneymap_sw_reloaded', '70');
+      if (sessionStorage.getItem('moneymap_sw_reloaded') === '71') return;
+      sessionStorage.setItem('moneymap_sw_reloaded', '71');
     } catch (e) {}
     location.reload();
   });
@@ -10521,7 +10521,7 @@ function showLock(){
    (bioEnabled?'<div class="f16-row" style="justify-content:center;margin-top:6px"><button type="button" class="btn" id="f16-bio2" onclick="window.__mmLockBio&&window.__mmLockBio()">👆 '+T('الفتح بالبصمة','Unlock with fingerprint')+'</button></div>':'')+
    '</div>'+
    '<p id="f16-lock-msg" aria-live="polite"></p>'+
-   '<p style="font-size:11px;opacity:.55">v70</p></div>';
+   '<p style="font-size:11px;opacity:.55">v71</p></div>';
   document.body.appendChild(el);
   var pin='',bioInFlight=false,bioAbort=null,bioWatchdog=null;
   function msgEl(){return document.getElementById('f16-lock-msg');}
@@ -11622,84 +11622,7 @@ setTimeout(renderTrialBanner,600);
         +notifyEsc(t.currency||'EGP')+'</td><td>'+notifyEsc(t.note||'')+'</td><td>'+notifyEsc(t.tags||'')+'</td></tr>'; }).join('');
     download66('moneymap-transactions.xls',
       '<html><head><meta charset="utf-8"></head><body><table border="1"><tr><th>Date</th><th>Type</th><th>Account</th><th>Category</th><th>Amount</th><th>Currency</th><th>Note</th><th>Tags</th></tr>'
-      +rows+'</table>
-<script>
-/* Owner dashboard v70: only for the owner's activated email + read key. */
-(function(){
-var OWNER='hosam.elzomor@gmail.com', EP='https://script.google.com/macros/s/AKfycbwzq813Lcczrgg8CNtWNLQamKuJ8SwdmpATp6stpGaEWQkdURaLiJLeLgNC4gGEi_Te/exec', LS='mm_owner_read_key';
-function isOwner(){ try{ return !!(typeof paidPro!=='undefined'&&paidPro&&typeof proEmail!=='undefined'&&String(proEmail).trim().toLowerCase()===OWNER); }catch(e){ return false; } }
-function tt(ar,en){ return (typeof LANG!=='undefined'&&LANG==='ar')?ar:en; }
-function esc(v){ return String(v==null?'':v).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-function ensureBtn(){
-  var host=document.getElementById('settings-panel'); if(!host)return;
-  var old=document.getElementById('mm-owner-btn');
-  if(!isOwner()){ if(old)old.remove(); return; }
-  if(old)return;
-  var b=document.createElement('button'); b.type='button'; b.id='mm-owner-btn'; b.className='btn sm';
-  b.textContent=tt('👑 داشبورد المالك','👑 Owner dashboard');
-  b.style.cssText='width:100%;min-height:46px;font-weight:800;margin:2px 2px 10px';
-  var pro=document.getElementById('mm-pro-settings');
-  if(pro&&pro.nextSibling)host.insertBefore(b,pro.nextSibling); else host.appendChild(b);
-  b.addEventListener('click',openOwner);
-}
-function closeOwner(){ var m=document.getElementById('mm-owner-modal'); if(m)m.remove(); }
-function openOwner(){
-  if(!isOwner())return; closeOwner();
-  var m=document.createElement('div'); m.id='mm-owner-modal';
-  m.style.cssText='position:fixed;inset:0;z-index:10050;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px';
-  m.innerHTML='<div style="background:var(--surface,#141a26);color:var(--text,#fff);border-radius:16px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:20px">'
-    +'<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">'+tt('👑 داشبورد المالك','👑 Owner dashboard')+'</h3>'
-    +'<button type="button" id="mm-owner-close" class="btn sm">✕</button></div>'
-    +'<div id="mm-owner-body" style="margin-top:14px"></div>'
-    +'<div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">'
-    +'<a class="btn sm" target="_blank" rel="noopener" href="https://www.facebook.com/moneymap.app.eg">📘 '+tt('صفحة فيسبوك','Facebook Page')+'</a>'
-    +'<a class="btn sm" target="_blank" rel="noopener" href="https://github.com/moneymap-eg/moneymap">🐙 GitHub</a>'
-    +'<a class="btn sm" target="_blank" rel="noopener" href="https://moneymap-eg.github.io/moneymap/">🗺️ '+tt('النظام','System')+'</a></div></div>';
-  document.body.appendChild(m);
-  m.querySelector('#mm-owner-close').addEventListener('click',closeOwner);
-  m.addEventListener('click',function(e){ if(e.target===m)closeOwner(); });
-  var key=''; try{ key=localStorage.getItem(LS)||''; }catch(e){}
-  if(key)load(key); else askKey('');
-}
-function askKey(msg){
-  var body=document.getElementById('mm-owner-body'); if(!body)return;
-  body.innerHTML=(msg?'<p style="color:var(--negative,#f66)">'+esc(msg)+'</p>':'')
-    +'<p>'+tt('اكتب مفتاح القراءة مرة واحدة، هيتخزن على جهازك بس.','Enter the read key once; it is stored only on this device.')+'</p>'
-    +'<input id="mm-owner-key" type="password" dir="ltr" autocomplete="off" style="width:100%;min-height:44px;margin:8px 0">'
-    +'<button type="button" class="btn sm" id="mm-owner-go" style="width:100%;min-height:46px;font-weight:800">'+tt('افتح الداشبورد','Open dashboard')+'</button>';
-  body.querySelector('#mm-owner-go').addEventListener('click',function(){
-    var k=body.querySelector('#mm-owner-key').value.trim();
-    if(k)load(k,true);
-  });
-}
-function load(key,saveOnOk){
-  var body=document.getElementById('mm-owner-body'); if(!body)return;
-  body.innerHTML='<p>'+tt('جاري التحميل…','Loading…')+'</p>';
-  fetch(EP+'?key='+encodeURIComponent(key)).then(function(r){return r.json();}).then(function(d){
-    if(!d||typeof d.trial_start==='undefined'){ askKey(tt('المفتاح غلط، جرّب تاني.','Wrong key, try again.')); return; }
-    if(saveOnOk){ try{ localStorage.setItem(LS,key); }catch(e){} }
-    var days=Object.keys(d.by_day||{}).sort().reverse();
-    var rows=days.map(function(day){ var v=d.by_day[day]||{};
-      return '<tr><td dir="ltr">'+esc(day)+'</td><td>'+esc(v.trial_start||0)+'</td><td>'+esc(v.activation||0)+'</td></tr>'; }).join('');
-    body.innerHTML='<div style="display:flex;gap:10px">'
-      +'<div style="flex:1;text-align:center;padding:14px;border:1px solid var(--border,#333);border-radius:12px"><div style="font-size:30px;font-weight:900">'+esc(d.trial_start||0)+'</div><div>'+tt('بدأوا التجربة','Trial starts')+'</div></div>'
-      +'<div style="flex:1;text-align:center;padding:14px;border:1px solid var(--border,#333);border-radius:12px"><div style="font-size:30px;font-weight:900">'+esc(d.activation||0)+'</div><div>'+tt('فعّلوا Pro','Pro activations')+'</div></div></div>'
-      +(rows?'<table style="width:100%;margin-top:14px;text-align:center"><thead><tr><th>'+tt('اليوم','Day')+'</th><th>'+tt('تجربة','Trials')+'</th><th>'+tt('تفعيل','Activations')+'</th></tr></thead><tbody>'+rows+'</tbody></table>'
-             :'<p style="margin-top:12px">'+tt('لسه مفيش بيانات يومية.','No daily data yet.')+'</p>')
-      +'<button type="button" class="btn sm" id="mm-owner-refresh" style="width:100%;min-height:44px;margin-top:14px">↻ '+tt('تحديث','Refresh')+'</button>'
-      +'<button type="button" class="btn sm" id="mm-owner-forget" style="width:100%;min-height:44px;margin-top:8px">'+tt('امسح المفتاح من الجهاز','Remove key from device')+'</button>';
-    body.querySelector('#mm-owner-refresh').addEventListener('click',function(){load(key);});
-    body.querySelector('#mm-owner-forget').addEventListener('click',function(){
-      try{ localStorage.removeItem(LS); }catch(e){} askKey('');
-    });
-  }).catch(function(){ askKey(tt('ما قدرناش نوصل للعدّاد، اتأكد من النت وجرّب تاني.','Could not reach the counter; check connection and retry.')); });
-}
-window.__mmOwner={isOwner:isOwner,ensureBtn:ensureBtn,openOwner:openOwner};
-setInterval(ensureBtn,1500); ensureBtn();
-})();
-</script>
-
-</body></html>','application/vnd.ms-excel');
+      +rows+'</table></body></html>','application/vnd.ms-excel');
     if(typeof toast==='function')toast(tt('اتنزل ملف Excel','Excel file downloaded'));
   }
   function yearSummary(year){
@@ -12498,5 +12421,83 @@ window.MMPro={isPro:function(){return refreshPro();},verifyCode:verifyCode,openU
 })();
 
 </script>
+
+<script>
+/* Owner dashboard v70: only for the owner's activated email + read key. */
+(function(){
+var OWNER='hosam.elzomor@gmail.com', EP='https://script.google.com/macros/s/AKfycbwzq813Lcczrgg8CNtWNLQamKuJ8SwdmpATp6stpGaEWQkdURaLiJLeLgNC4gGEi_Te/exec', LS='mm_owner_read_key';
+function isOwner(){ try{ if(typeof paidPro!=='undefined'&&paidPro&&typeof proEmail!=='undefined'&&String(proEmail).trim().toLowerCase()===OWNER)return true; var sv=JSON.parse(localStorage.getItem('moneymap_pro')||'null'); return !!(sv&&sv.email&&String(sv.email).trim().toLowerCase()===OWNER); }catch(e){ return false; } }
+function tt(ar,en){ return (typeof LANG!=='undefined'&&LANG==='ar')?ar:en; }
+function esc(v){ return String(v==null?'':v).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function ensureBtn(){
+  var host=document.getElementById('settings-panel'); if(!host)return;
+  var old=document.getElementById('mm-owner-btn');
+  if(!isOwner()){ if(old)old.remove(); return; }
+  if(old)return;
+  var b=document.createElement('button'); b.type='button'; b.id='mm-owner-btn'; b.className='btn sm';
+  b.textContent=tt('👑 داشبورد المالك','👑 Owner dashboard');
+  b.style.cssText='width:100%;min-height:46px;font-weight:800;margin:2px 2px 10px';
+  var pro=document.getElementById('mm-pro-settings');
+  if(pro&&pro.nextSibling)host.insertBefore(b,pro.nextSibling); else host.appendChild(b);
+  b.addEventListener('click',openOwner);
+}
+function closeOwner(){ var m=document.getElementById('mm-owner-modal'); if(m)m.remove(); }
+function openOwner(){
+  if(!isOwner())return; closeOwner();
+  var m=document.createElement('div'); m.id='mm-owner-modal';
+  m.style.cssText='position:fixed;inset:0;z-index:10050;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px';
+  m.innerHTML='<div style="background:var(--surface,#141a26);color:var(--text,#fff);border-radius:16px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:20px">'
+    +'<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">'+tt('👑 داشبورد المالك','👑 Owner dashboard')+'</h3>'
+    +'<button type="button" id="mm-owner-close" class="btn sm">✕</button></div>'
+    +'<div id="mm-owner-body" style="margin-top:14px"></div>'
+    +'<div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">'
+    +'<a class="btn sm" target="_blank" rel="noopener" href="https://www.facebook.com/moneymap.app.eg">📘 '+tt('صفحة فيسبوك','Facebook Page')+'</a>'
+    +'<a class="btn sm" target="_blank" rel="noopener" href="https://github.com/moneymap-eg/moneymap">🐙 GitHub</a>'
+    +'<a class="btn sm" target="_blank" rel="noopener" href="https://moneymap-eg.github.io/moneymap/">🗺️ '+tt('النظام','System')+'</a></div></div>';
+  document.body.appendChild(m);
+  m.querySelector('#mm-owner-close').addEventListener('click',closeOwner);
+  m.addEventListener('click',function(e){ if(e.target===m)closeOwner(); });
+  var key=''; try{ key=localStorage.getItem(LS)||''; }catch(e){}
+  if(key)load(key); else askKey('');
+}
+function askKey(msg){
+  var body=document.getElementById('mm-owner-body'); if(!body)return;
+  body.innerHTML=(msg?'<p style="color:var(--negative,#f66)">'+esc(msg)+'</p>':'')
+    +'<p>'+tt('اكتب مفتاح القراءة مرة واحدة، هيتخزن على جهازك بس.','Enter the read key once; it is stored only on this device.')+'</p>'
+    +'<input id="mm-owner-key" type="password" dir="ltr" autocomplete="off" style="width:100%;min-height:44px;margin:8px 0">'
+    +'<button type="button" class="btn sm" id="mm-owner-go" style="width:100%;min-height:46px;font-weight:800">'+tt('افتح الداشبورد','Open dashboard')+'</button>';
+  body.querySelector('#mm-owner-go').addEventListener('click',function(){
+    var k=body.querySelector('#mm-owner-key').value.trim();
+    if(k)load(k,true);
+  });
+}
+function load(key,saveOnOk){
+  var body=document.getElementById('mm-owner-body'); if(!body)return;
+  body.innerHTML='<p>'+tt('جاري التحميل…','Loading…')+'</p>';
+  fetch(EP+'?key='+encodeURIComponent(key)).then(function(r){return r.json();}).then(function(d){
+    if(!d||typeof d.trial_start==='undefined'){ askKey(tt('المفتاح غلط، جرّب تاني.','Wrong key, try again.')); return; }
+    if(saveOnOk){ try{ localStorage.setItem(LS,key); }catch(e){} }
+    var days=Object.keys(d.by_day||{}).sort().reverse();
+    var rows=days.map(function(day){ var v=d.by_day[day]||{};
+      return '<tr><td dir="ltr">'+esc(day)+'</td><td>'+esc(v.trial_start||0)+'</td><td>'+esc(v.activation||0)+'</td></tr>'; }).join('');
+    body.innerHTML='<div style="display:flex;gap:10px">'
+      +'<div style="flex:1;text-align:center;padding:14px;border:1px solid var(--border,#333);border-radius:12px"><div style="font-size:30px;font-weight:900">'+esc(d.trial_start||0)+'</div><div>'+tt('بدأوا التجربة','Trial starts')+'</div></div>'
+      +'<div style="flex:1;text-align:center;padding:14px;border:1px solid var(--border,#333);border-radius:12px"><div style="font-size:30px;font-weight:900">'+esc(d.activation||0)+'</div><div>'+tt('فعّلوا Pro','Pro activations')+'</div></div></div>'
+      +(rows?'<table style="width:100%;margin-top:14px;text-align:center"><thead><tr><th>'+tt('اليوم','Day')+'</th><th>'+tt('تجربة','Trials')+'</th><th>'+tt('تفعيل','Activations')+'</th></tr></thead><tbody>'+rows+'</tbody></table>'
+             :'<p style="margin-top:12px">'+tt('لسه مفيش بيانات يومية.','No daily data yet.')+'</p>')
+      +'<button type="button" class="btn sm" id="mm-owner-refresh" style="width:100%;min-height:44px;margin-top:14px">↻ '+tt('تحديث','Refresh')+'</button>'
+      +'<button type="button" class="btn sm" id="mm-owner-forget" style="width:100%;min-height:44px;margin-top:8px">'+tt('امسح المفتاح من الجهاز','Remove key from device')+'</button>';
+    body.querySelector('#mm-owner-refresh').addEventListener('click',function(){load(key);});
+    body.querySelector('#mm-owner-forget').addEventListener('click',function(){
+      try{ localStorage.removeItem(LS); }catch(e){} askKey('');
+    });
+  }).catch(function(){ askKey(tt('ما قدرناش نوصل للعدّاد، اتأكد من النت وجرّب تاني.','Could not reach the counter; check connection and retry.')); });
+}
+window.__mmOwner={isOwner:isOwner,ensureBtn:ensureBtn,openOwner:openOwner};
+setInterval(ensureBtn,1000); ensureBtn(); setTimeout(ensureBtn,300); setTimeout(ensureBtn,1200);
+document.addEventListener('click',function(e){ if(e.target&&e.target.closest&&e.target.closest('#btn-settings')){ setTimeout(ensureBtn,0); setTimeout(ensureBtn,150); } },true);
+})();
+</script>
+
 </body>
 </html>
