@@ -10825,7 +10825,7 @@ function showLock(){
    (bioEnabled?'<div class="f16-row" style="justify-content:center;margin-top:6px"><button type="button" class="btn" id="f16-bio2" onclick="window.__mmLockBio&&window.__mmLockBio()">👆 '+T('الفتح بالبصمة','Unlock with fingerprint')+'</button></div>':'')+
    '</div>'+
    '<p id="f16-lock-msg" aria-live="polite"></p>'+
-   '<p style="font-size:11px;opacity:.55">v84</p></div>';
+   '<p style="font-size:11px;opacity:.55">v85</p></div>';
   document.body.appendChild(el);
   var pin='',bioInFlight=false,bioAbort=null,bioWatchdog=null;
   function msgEl(){return document.getElementById('f16-lock-msg');}
@@ -11626,7 +11626,7 @@ function renderTrialBanner(){
     old.style.cssText='position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:99990;background:linear-gradient(135deg,#0b3d2e,#14532d);color:#fff;border:1px solid rgba(212,175,55,.65);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:13px;font-weight:700';
     document.body.appendChild(old);
   }
-  old.innerHTML='<span style="flex:1;line-height:1.5">'+txt+'</span>'
+  old.innerHTML='<span style="flex:1;min-width:0;line-height:1.5;overflow-wrap:break-word">'+txt+'</span>'
     +'<button type="button" id="mm-trial-activate" style="background:#d4af37;color:#111;border:0;border-radius:10px;padding:9px 12px;font-weight:800;white-space:nowrap;cursor:pointer">'+tt('فعّل Pro','Activate Pro')+'</button>'
     +'<button type="button" id="mm-trial-dismiss" aria-label="dismiss" style="background:transparent;color:#fff;border:0;font-size:16px;cursor:pointer;padding:4px">✕</button>';
   old.querySelector('#mm-trial-activate').addEventListener('click',openUpgrade);
@@ -11641,10 +11641,10 @@ function renderProDashCard(){
   if(!host||paidPro||trial){ if(old)old.remove(); return; }
   if(old)return;
   var d=document.createElement('div'); d.id='mm-pro-dash-card';
-  d.style.cssText='background:linear-gradient(135deg,#0b3d2e,#14532d);color:#fff;border:1px solid rgba(212,175,55,.65);border-radius:16px;padding:14px 16px;margin:0 0 12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap';
-  d.innerHTML='<div style="flex:1;min-width:200px"><div style="font-weight:800;font-size:16px">⭐ MoneyMap Pro</div>'
+  d.style.cssText='background:linear-gradient(135deg,#0b3d2e,#14532d);color:#fff;border:1px solid rgba(212,175,55,.65);border-radius:16px;padding:14px 16px;margin:0 0 12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-sizing:border-box;max-width:100%';
+  d.innerHTML='<div style="flex:1 1 200px;min-width:0;overflow-wrap:break-word"><div style="font-weight:800;font-size:16px">⭐ MoneyMap Pro</div>'
     +'<div style="font-size:13px;opacity:.9;line-height:1.6">'+tt('دهب وفضة وزكاة، دخل مفروض، أقساط متكررة وأهداف وقفل بالبصمة — جرّب 14 يوم مجانًا، ولمعرفة السعر والتفعيل كلمنا رسائل الصفحة.','Gold, silver & zakat, required income, recurring, goals and biometric lock — try 14 days free, and message our Facebook page for the price and activation.')+'</div></div>'
-    +'<button type="button" id="mm-pro-dash-open" style="background:#d4af37;color:#111;border:0;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;white-space:nowrap">'+tt('اشتري أو جرّب Pro','Buy or try Pro')+'</button>';
+    +'<button type="button" id="mm-pro-dash-open" style="background:#d4af37;color:#111;border:0;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;white-space:normal;flex:0 1 auto;max-width:100%">'+tt('فعّل أو جرّب Pro','Activate or try Pro')+'</button>';
   host.insertBefore(d,host.firstChild);
   d.querySelector('#mm-pro-dash-open').addEventListener('click',openUpgrade);
 }
