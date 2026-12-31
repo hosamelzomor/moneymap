@@ -1226,6 +1226,35 @@
     details.mm-add input,details.mm-add select,details.mm-add label{flex:1 1 42% !important;}
     details.mm-add .btn{flex:1 1 100%;min-height:44px;}
   }
+
+  /* wealth-overflow-v78 */
+  html,body{max-width:100%;overflow-x:clip;}
+  .content,.content>.views-wrapper,.view{max-width:100%;min-width:0;overflow-x:clip;}
+  #view-wealth{width:100%;max-width:min(980px,100%);min-width:0;overflow-x:clip;}
+  #view-wealth *,#view-wealth *::before,#view-wealth *::after{box-sizing:border-box;}
+  #view-wealth .grid,#view-wealth .card,#view-wealth .panel,
+  #gold-section,#silver-section,#diamonds-section,#mm-stocks-cards,
+  #f16-zakat,#f16-nwhistory,details.mm-add{max-width:100%;min-width:0;}
+  #wealth-cards{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #view-wealth p,#view-wealth div,#view-wealth span,#view-wealth h3,
+  #view-wealth .help-text,#view-wealth .delta{overflow-wrap:anywhere;}
+  #view-wealth .head-row{flex-wrap:wrap;max-width:100%;}
+  #view-wealth input,#view-wealth select,#view-wealth textarea,
+  #view-wealth button{max-width:100%;min-width:0;}
+  #view-wealth .table-wrap{display:block;width:100%;max-width:100%;
+    overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .mm-wealth-nav{display:flex;width:100%;max-width:100%;min-width:0;
+    overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;scrollbar-width:none;padding-inline:2px;}
+  .mm-wealth-nav::-webkit-scrollbar{display:none;}
+  .mm-wealth-nav button{flex:0 0 auto;white-space:nowrap;}
+  @media (max-width:760px){
+    .content{width:100vw;max-width:100vw;}
+    #view-wealth{width:100%;}
+    #wealth-cards{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+    #gold-section,#silver-section,#diamonds-section,#mm-stocks-cards,
+    #f16-zakat,#f16-nwhistory{width:100%;}
+  }
   /* ===== Header: previous design, compact logo/icons spacing ===== */
   @media (max-width:760px){
     body .brand{height:44px;}
@@ -9968,7 +9997,7 @@ document.getElementById('guide-tabs')?.addEventListener('click', e => {
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js?v=77').then(function (reg) {
+    navigator.serviceWorker.register('sw.js?v=78').then(function (reg) {
       if (reg && reg.update) reg.update().catch(function () {});
     }).catch(function () {});
   });
@@ -9976,8 +10005,8 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('controllerchange', function () {
     if (__mmSwReloaded) return; __mmSwReloaded = true;
     try {
-      if (sessionStorage.getItem('moneymap_sw_reloaded') === '77') return;
-      sessionStorage.setItem('moneymap_sw_reloaded', '77');
+      if (sessionStorage.getItem('moneymap_sw_reloaded') === '78') return;
+      sessionStorage.setItem('moneymap_sw_reloaded', '78');
     } catch (e) {}
     location.reload();
   });
@@ -10671,7 +10700,7 @@ function showLock(){
    (bioEnabled?'<div class="f16-row" style="justify-content:center;margin-top:6px"><button type="button" class="btn" id="f16-bio2" onclick="window.__mmLockBio&&window.__mmLockBio()">👆 '+T('الفتح بالبصمة','Unlock with fingerprint')+'</button></div>':'')+
    '</div>'+
    '<p id="f16-lock-msg" aria-live="polite"></p>'+
-   '<p style="font-size:11px;opacity:.55">v77</p></div>';
+   '<p style="font-size:11px;opacity:.55">v78</p></div>';
   document.body.appendChild(el);
   var pin='',bioInFlight=false,bioAbort=null,bioWatchdog=null;
   function msgEl(){return document.getElementById('f16-lock-msg');}
