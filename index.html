@@ -10898,7 +10898,7 @@ function showLock(){
    (bioEnabled?'<div class="f16-row" style="justify-content:center;margin-top:6px"><button type="button" class="btn" id="f16-bio2" onclick="window.__mmLockBio&&window.__mmLockBio()">👆 '+T('الفتح بالبصمة','Unlock with fingerprint')+'</button></div>':'')+
    '</div>'+
    '<p id="f16-lock-msg" aria-live="polite"></p>'+
-   '<p style="font-size:11px;opacity:.55">v89</p></div>';
+   '<p style="font-size:11px;opacity:.55">v90</p></div>';
   document.body.appendChild(el);
   var pin='',bioInFlight=false,bioAbort=null,bioWatchdog=null;
   function msgEl(){return document.getElementById('f16-lock-msg');}
@@ -12936,6 +12936,280 @@ document.addEventListener('click',function(e){
 });
 setInterval(organize,1000); organize();
 })();
+</script>
+<script>
+/* features-v90: voice recording, monthly plan, subscriptions calendar, smarter insights */
+(function(){
+'use strict';
+function T(ar,en){return (typeof tt==='function')?tt(ar,en):ar;}
+function esc90(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function money90(v){return (typeof fmtMoney==='function')?fmtMoney(v):Number(v||0).toFixed(2);}
+function today90(){return (typeof todayLocalISO==='function')?todayLocalISO():new Date().toISOString().slice(0,10);}
+function norm90(s){return String(s||'').toLowerCase()
+  .replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);})
+  .replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[,،]/g,' ');}
+var SYN90=[['اكل|طعام|مطعم|غدا|عشا|فطار|سوبر ماركت|بقاله','food|اكل|طعام|مطاعم|بقال'],
+['قهوه|كافيه|شاي','قهو|كافيه|مشروب'],['بنزين|مواصلات|تاكسي|اوبر|مترو|عربيه|سياره','مواصلات|بنزين|عرب|سيار|نقل'],
+['كهربا|مياه|غاز|فواتير|فاتوره','فواتير|كهرب|مياه|غاز'],['دواء|دكتور|صيدليه|علاج|مستشفي','صح|دواء|علاج|طبي'],
+['لبس|ملابس|هدوم','ملابس|لبس'],['ايجار','ايجار|سكن'],['مدرسه|تعليم|كورس|دروس','تعليم|مدرس'],
+['نت|انترنت|موبايل|باقه|شحن','اتصالات|موبايل|انترنت|نت'],['مرتب|راتب','مرتب|راتب|دخل']];
+function parseVoice90(text){
+  var s=norm90(text), amount=0, m=s.match(/(\d+(?:\.\d+)?)\s*(الف|الاف|k)?/);
+  if(m){amount=parseFloat(m[1]); if(m[2])amount*=1000;}
+  if(!amount){var words={'ميه':100,'مايه':100,'متين':200,'تلتميه':300,'ربعمية':400,'خمسميه':500,'الف':1000,'الفين':2000};
+    for(var w in words)if(s.indexOf(w)>=0){amount=words[w];break;}}
+  var type=/(قبضت|استلمت|دخل|مرتبي|جالي|وصلني)/.test(s)?'income':'expense';
+  var cat=null,best=0;
+  (typeof DB!=='undefined'?DB.categories||[]:[]).forEach(function(c){
+    if(c.type&&c.type!==type)return;
+    var name=norm90((typeof categoryLabel==='function')?categoryLabel(c.id):c.name);
+    var score=0;
+    name.split(/[\s\/\-]+/).forEach(function(part){if(part.length>2&&s.indexOf(part)>=0)score+=part.length;});
+    SYN90.forEach(function(pair){if(new RegExp(pair[0]).test(s)&&new RegExp(pair[1]).test(name))score+=10;});
+    if(score>best){best=score;cat=c;}
+  });
+  var acc=null;
+  (typeof DB!=='undefined'?DB.accounts||[]:[]).forEach(function(a){
+    var n=norm90(a.name);
+    if(n&&s.indexOf(n)>=0)acc=a;
+    else if(!acc&&/(كاش|نقدي|جيبي)/.test(s)&&a.type==='cash')acc=a;
+    else if(!acc&&/(بنك|حساب البنك|فيزا)/.test(s)&&a.type==='bank')acc=a;
+    else if(!acc&&/(محفظه|فودافون كاش|انستاباي)/.test(s)&&a.type==='wallet')acc=a;
+  });
+  if(!acc&&(typeof DB!=='undefined'))acc=(DB.accounts||[]).find(function(a){return a.type==='cash';})||(DB.accounts||[])[0]||null;
+  return {amount:amount,type:type,categoryId:cat?cat.id:null,categoryName:cat?((typeof categoryLabel==='function')?categoryLabel(cat.id):cat.name):'',
+    accountId:acc?acc.id:null,accountName:acc?acc.name:'',note:String(text||'').trim()};
+}
+function fillForm90(p){
+  var f=document.getElementById('form-transaction'); if(!f)return false;
+  var typeIn=f.querySelector('[name="type"]');
+  if(typeIn&&typeIn.value!==p.type){
+    var opt=f.querySelector('#txn-type-group [data-val="'+p.type+'"]');
+    if(opt)opt.click();
+  }
+  setTimeout(function(){
+    var amt=f.querySelector('[name="amount"]'); if(amt&&p.amount)amt.value=p.amount;
+    var acc=f.querySelector('[name="accountId"]'); if(acc&&p.accountId)acc.value=p.accountId;
+    var cat=f.querySelector('[name="categoryId"]'); if(cat&&p.categoryId)cat.value=p.categoryId;
+    var note=f.querySelector('[name="note"]'); if(note)note.value=p.note;
+    if(typeof toast==='function')toast(T('راجع البيانات واضغط حفظ','Review and tap Save'));
+  },80);
+  return true;
+}
+function handleVoice90(text){
+  var p=parseVoice90(text);
+  if(!p.amount){if(typeof toast==='function')toast(T('ما سمعتش مبلغ واضح، جرّب: صرفت 200 أكل كاش','No clear amount heard; try: spent 200 food cash'));return;}
+  if(!fillForm90(p)){
+    if(typeof openModal==='function')openModal('transaction',{});
+    setTimeout(function(){fillForm90(p);},350);
+  }
+}
+function startVoice90(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){
+    var txt=window.prompt(T('الصوت مش مدعوم هنا، اكتب: صرفت 200 أكل كاش','Voice unsupported; type: spent 200 food cash'));
+    if(txt)handleVoice90(txt); return;
+  }
+  try{
+    var rec=new SR(); rec.lang=(typeof LANG!=='undefined'&&LANG==='en')?'en-US':'ar-EG'; rec.interimResults=false;
+    rec.onresult=function(ev){handleVoice90(ev.results[0][0].transcript);};
+    rec.onerror=function(){if(typeof toast==='function')toast(T('الصوت ما اتسمعش، جرّب تاني','Voice not heard, retry'));};
+    rec.start();
+    if(typeof toast==='function')toast(T('بيسمعك... قول صرفت كام وفي إيه','Listening... say amount and category'));
+  }catch(e){if(typeof toast==='function')toast(T('الصوت مش متاح هنا','Voice unavailable here'));}
+}
+function micBtn90(id){
+  var b=document.createElement('button'); b.type='button'; b.id=id; b.className='btn ghost';
+  b.textContent='🎤 '+T('سجّل بصوتك','Record by voice');
+  b.title=T('قول: صرفت 200 أكل كاش','Say: spent 200 food cash');
+  b.addEventListener('click',startVoice90); return b;
+}
+function monthKey90(offset){
+  var d=new Date(today90()+'T12:00:00'); d.setMonth(d.getMonth()+(offset||0));
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+}
+function catSpend90(mk){
+  var out={};
+  ((typeof DB!=='undefined')?DB.transactions||[]:[]).forEach(function(t){
+    if(t.deletedAt||t.type!=='expense'||String(t.date||'').slice(0,7)!==mk)return;
+    if(t.categoryId==='cat_adjustment')return;
+    out[t.categoryId]=(out[t.categoryId]||0)+Math.abs(Number(t.amount)||0);
+  }); return out;
+}
+function plan90(){
+  var mk=monthKey90(0);
+  var income=0;
+  (DB.transactions||[]).forEach(function(t){if(!t.deletedAt&&t.type==='income'&&String(t.date||'').slice(0,7)===mk)income+=Math.abs(Number(t.amount)||0);});
+  if(!income){var pm=monthKey90(-1);(DB.transactions||[]).forEach(function(t){if(!t.deletedAt&&t.type==='income'&&String(t.date||'').slice(0,7)===pm)income+=Math.abs(Number(t.amount)||0);});}
+  var commitments=(DB.commitments||[]).filter(function(c){return c.status!=='completed';})
+    .reduce(function(s,c){return s+(Number(c.installmentAmount)||0);},0);
+  var subs=(DB.subscriptions||[]).filter(function(s){return !s.paused;})
+    .reduce(function(s,x){var mo=x.cycle==='yearly'?12:(Number(x.cycleMonths)||1);return s+(Number(x.amount)||0)/Math.max(1,mo);},0);
+  var fixed=commitments+subs;
+  var available=Math.max(0,income-fixed);
+  var spent=catSpend90(mk), hist={};
+  [-1,-2,-3].forEach(function(o){var h=catSpend90(monthKey90(o));Object.keys(h).forEach(function(k){hist[k]=(hist[k]||0)+h[k]/3;});});
+  var budgetMap={}; (DB.budgets||[]).forEach(function(b){if(Number(b.monthlyLimit)>0)budgetMap[b.categoryId]=Number(b.monthlyLimit);});
+  var cats=(DB.categories||[]).filter(function(c){return c.type==='expense'&&!c.parentId;});
+  var weights=cats.map(function(c){return budgetMap[c.id]||hist[c.id]||spent[c.id]||0;});
+  var totalW=weights.reduce(function(a,b){return a+b;},0);
+  var rows=cats.map(function(c,i){
+    var limit=budgetMap[c.id]||(totalW>0?Math.round(available*weights[i]/totalW/10)*10:0);
+    var sp=spent[c.id]||0;
+    return {categoryId:c.id,name:(typeof categoryLabel==='function')?categoryLabel(c.id):c.name,
+      limit:limit,spent:sp,remaining:limit-sp,pct:limit>0?Math.round(sp/limit*100):0};
+  }).filter(function(r){return r.limit>0||r.spent>0;}).sort(function(a,b){return b.limit-a.limit;});
+  return {income:income,commitments:commitments,subscriptions:subs,fixed:fixed,available:available,rows:rows,
+    savings:Math.max(0,available-rows.reduce(function(s,r){return s+r.limit;},0))};
+}
+function insights90(){
+  var cur=catSpend90(monthKey90(0)), prev=catSpend90(monthKey90(-1)), out=[];
+  Object.keys(cur).forEach(function(id){
+    if(prev[id]>=100&&cur[id]>prev[id]*1.2){
+      var c=(DB.categories||[]).find(function(x){return x.id===id;});
+      out.push({kind:'increase',categoryId:id,name:c?((typeof categoryLabel==='function')?categoryLabel(id):c.name):id,
+        current:cur[id],previous:prev[id],pct:Math.round((cur[id]/prev[id]-1)*100)});
+    }
+  });
+  out.sort(function(a,b){return b.pct-a.pct;});
+  var alerts=[];
+  (DB.budgets||[]).forEach(function(b){
+    var limit=Number(b.monthlyLimit)||0; if(!limit)return;
+    var sp=(typeof budgetSpentEGP==='function')?budgetSpentEGP(b.categoryId,monthKey90(0)):(cur[b.categoryId]||0);
+    var pct=Math.round(sp/limit*100);
+    if(pct>=80){var c=(DB.categories||[]).find(function(x){return x.id===b.categoryId;});
+      alerts.push({kind:'limit',categoryId:b.categoryId,name:c?((typeof categoryLabel==='function')?categoryLabel(b.categoryId):c.name):b.categoryId,
+        spent:sp,limit:limit,pct:pct});}
+  });
+  return {increases:out.slice(0,3),alerts:alerts};
+}
+function subOccurrences90(mk){
+  var out=[];
+  (DB.subscriptions||[]).filter(function(s){return !s.paused&&s.nextDate;}).forEach(function(s){
+    var months=s.cycle==='yearly'?12:(Number(s.cycleMonths)||1);
+    var d=new Date(s.nextDate+'T12:00:00'); if(isNaN(d))return;
+    var guard=0;
+    while(d.toISOString().slice(0,7)>mk&&guard++<60)d.setMonth(d.getMonth()-months);
+    guard=0;
+    while(d.toISOString().slice(0,7)<mk&&guard++<60)d.setMonth(d.getMonth()+months);
+    if(d.toISOString().slice(0,7)===mk)
+      out.push({id:s.id,name:s.name,amount:Number(s.amount)||0,date:d.toISOString().slice(0,10),day:d.getDate()});
+  });
+  return out.sort(function(a,b){return a.day-b.day;});
+}
+var calOffset90=0;
+function panel90(id,hostId,html,prepend){
+  var host=document.getElementById(hostId); if(!host)return null;
+  var old=document.getElementById(id); if(old)old.remove();
+  var el=document.createElement('section'); el.id=id; el.className='f16-panel'; el.innerHTML=html;
+  if(prepend&&host.children[1])host.insertBefore(el,host.children[1]); else host.appendChild(el);
+  return el;
+}
+function bar90(pct){
+  var w=Math.min(100,Math.max(0,pct)), col=pct>=100?'var(--negative)':pct>=80?'#e8a33d':'var(--positive)';
+  return '<div style="height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden;flex:1;min-width:80px">'
+    +'<div style="height:100%;width:'+w+'%;background:'+col+'"></div></div>';
+}
+function render90(){
+  if(typeof DB==='undefined'||typeof document==='undefined')return;
+  /* mic: dashboard next to + معاملة جديدة, transactions topbar, inside modal */
+  var dashBtn=document.getElementById('dash-new-txn-btn');
+  if(dashBtn&&!document.getElementById('mm-mic-dash'))dashBtn.parentNode.insertBefore(micBtn90('mm-mic-dash'),dashBtn.nextSibling);
+  var txView=document.getElementById('view-transactions');
+  if(txView&&!document.getElementById('mm-mic-tx')){
+    var top=txView.querySelector('.topbar');
+    if(top)top.appendChild(micBtn90('mm-mic-tx'));
+  }
+  var form=document.getElementById('form-transaction');
+  if(form&&!document.getElementById('mm-mic-modal')){
+    var mb=micBtn90('mm-mic-modal'); mb.className='btn ghost sm';
+    form.insertBefore(mb,form.firstChild);
+  }
+  /* monthly plan in budgets */
+  var plan=plan90();
+  var planRows=plan.rows.map(function(r){
+    return '<div class="f16-row" style="flex-wrap:wrap"><span style="min-width:130px"><b>'+esc90(r.name)+'</b></span>'+bar90(r.pct)
+      +'<span>'+T('صرفت','Spent')+' EGP '+money90(r.spent)+' / '+T('الحد','limit')+' EGP '+money90(r.limit)
+      +' · '+(r.remaining>=0?T('فاضل','left')+' EGP '+money90(r.remaining):'<b style="color:var(--negative)">'+T('عديت بـ','over by')+' EGP '+money90(-r.remaining)+'</b>')
+      +' ('+r.pct+'%)</span></div>';
+  }).join('')||'<p>'+T('سجّل دخلك ومصاريفك وهنطلع لك خطة.','Record income and expenses and we will build your plan.')+'</p>';
+  var planEl=panel90('mm-plan90','view-budgets',
+    '<h3>🗓️ '+T('خطة الشهر','Monthly plan')+'</h3>'
+    +'<p>'+T('دخلك','Income')+' EGP '+money90(plan.income)+' − '+T('أقساط وجمعيات','installments & groups')+' EGP '+money90(plan.commitments)
+    +' − '+T('اشتراكات','subscriptions')+' EGP '+money90(plan.subscriptions)
+    +' = '+T('المتاح للبنود','available for categories')+' <b>EGP '+money90(plan.available)+'</b>'
+    +(plan.savings>0?' · '+T('تحويش مقترح','suggested saving')+' EGP '+money90(plan.savings):'')+'</p>'
+    +planRows
+    +'<div class="f16-row"><button class="btn sm" id="mm-plan-apply">'+T('اعتمد الحدود دي كميزانيات','Apply these limits as budgets')+'</button></div>',true);
+  if(planEl){var ap=planEl.querySelector('#mm-plan-apply');
+    if(ap)ap.addEventListener('click',function(){
+      DB.budgets=DB.budgets||[];
+      plan.rows.forEach(function(r){if(r.limit<=0)return;
+        var b=DB.budgets.find(function(x){return x.categoryId===r.categoryId;});
+        if(b)b.monthlyLimit=r.limit;
+        else DB.budgets.push({id:(typeof uid==='function')?uid('bud'):'bud_'+Date.now()+'_'+r.categoryId,categoryId:r.categoryId,monthlyLimit:r.limit});
+      });
+      if(typeof saveDB==='function')saveDB();
+      if(typeof toast==='function')toast(T('اتعتمدت حدود الخطة','Plan limits applied'));
+      if(typeof renderAll==='function')renderAll();
+    });}
+  /* subscriptions calendar in commitments */
+  var mk=monthKey90(calOffset90), occ=subOccurrences90(mk);
+  var total=occ.reduce(function(s,o){return s+o.amount;},0);
+  var first=new Date(mk+'-01T12:00:00'), daysIn=new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
+  var byDay={}; occ.forEach(function(o){(byDay[o.day]=byDay[o.day]||[]).push(o);});
+  var cells='';
+  for(var d=1;d<=daysIn;d++){
+    var items=(byDay[d]||[]).map(function(o){return '<div style="font-size:10px;line-height:1.25">📺 '+esc90(o.name)+'<br>EGP '+money90(o.amount)+'</div>';}).join('');
+    cells+='<div style="min-height:52px;border:1px solid var(--border);border-radius:8px;padding:4px;'+(items?'background:var(--surface-2)':'')+'">'
+      +'<b style="font-size:11px">'+d+'</b>'+items+'</div>';
+  }
+  var calEl=panel90('mm-subcal90','view-commitments',
+    '<h3>📅 '+T('كالندر الاشتراكات','Subscriptions calendar')+' — '+esc90(mk)+'</h3>'
+    +'<div class="f16-row"><button class="btn ghost sm" id="mm-cal-prev">‹</button>'
+    +'<span>'+T('إجمالي خصومات الشهر','Total deductions this month')+': <b>EGP '+money90(total)+'</b> ('+occ.length+' '+T('اشتراك','subscriptions')+')</span>'
+    +'<button class="btn ghost sm" id="mm-cal-next">›</button></div>'
+    +'<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">'+cells+'</div>');
+  if(calEl){
+    calEl.querySelector('#mm-cal-prev').addEventListener('click',function(){calOffset90--;render90();});
+    calEl.querySelector('#mm-cal-next').addEventListener('click',function(){calOffset90++;render90();});
+  }
+  /* smarter insights on dashboard */
+  var ins=insights90(), lines=[];
+  ins.increases.forEach(function(x){lines.push('📈 <b>'+esc90(x.name)+'</b> '+T('زاد','up')+' '+x.pct+'% '+T('عن الشهر اللي فات','vs last month')
+    +' (EGP '+money90(x.previous)+' ← EGP '+money90(x.current)+')');});
+  ins.alerts.forEach(function(x){lines.push((x.pct>=100?'🚨':'⚠️')+' <b>'+esc90(x.name)+'</b> '+T('وصل','reached')+' '+x.pct+'% '+T('من حدّه','of its limit')
+    +' (EGP '+money90(x.spent)+' / EGP '+money90(x.limit)+')');});
+  panel90('mm-insights90','view-dashboard',
+    '<h3>🧠 '+T('تحليلات سريعة','Quick insights')+'</h3>'
+    +(lines.length?lines.map(function(l){return '<div class="f16-row"><span>'+l+'</span></div>';}).join('')
+      :'<p>'+T('مفيش زيادات ملحوظة ولا بنود قربت من حدها الشهر ده.','No notable increases and no category near its limit this month.')+'</p>'));
+}
+if(typeof document!=='undefined'){
+  /* guide ar/en */
+  try{
+    if(typeof GUIDE_CONTENT!=='undefined'){
+      var gAr='<div class="g-section-title">🎤 التسجيل الصوتي وخطة الشهر وكالندر الاشتراكات</div><p class="g-p">زرار <strong>🎤 سجّل بصوتك</strong> موجود جنب «+ معاملة جديدة» في أول صفحة، وفي صفحة المعاملات، وجوه شاشة المعاملة نفسها: دوس وقول «صرفت 200 أكل كاش» فيتملأ المبلغ والبند والحساب، وانت تراجع وتضغط حفظ بنفسك — مفيش حاجة بتتسجل من غير تأكيدك. في صفحة الميزانيات هتلاقي <strong>خطة الشهر</strong>: دخلك ناقص الأقساط والجمعيات والاشتراكات متقسم على البنود بحد لكل بند وشريط يقولك فاضل كام، وتقدر تعتمد الحدود كميزانيات بضغطة. وفي الالتزامات <strong>كالندر الاشتراكات</strong> بيوريك كل خصم في يومه وإجمالي الشهر. والداشبورد فيه <strong>تحليلات سريعة</strong>: البند اللي زاد عن الشهر اللي فات والبنود اللي قربت من حدها. كل ده بيتحسب على جهازك من بياناتك.</p>';
+      var gEn='<div class="g-section-title">🎤 Voice recording, monthly plan & subscriptions calendar</div><p class="g-p">The <strong>🎤 Record by voice</strong> button sits next to "+ New Transaction" on the dashboard, on the Transactions page, and inside the transaction form itself: tap and say "spent 200 food cash" and amount, category and account fill in — you review and tap Save yourself; nothing is recorded without your confirmation. Budgets now has a <strong>Monthly plan</strong>: income minus installments, groups and subscriptions split across categories with a limit and remaining bar each, applicable as budgets in one tap. Commitments has a <strong>Subscriptions calendar</strong> showing each deduction on its day with the month total. The dashboard shows <strong>Quick insights</strong>: categories up vs last month and categories near their limit. All computed on your device from your data.</p>';
+      if(GUIDE_CONTENT.overview.ar['guide-ov-rest'].indexOf('features-v90')<0){
+        GUIDE_CONTENT.overview.ar['guide-ov-rest']+='<!--features-v90-->'+gAr;
+        GUIDE_CONTENT.overview.en['guide-ov-rest']+='<!--features-v90-->'+gEn;
+        var host=document.getElementById('guide-ov-rest');
+        if(host&&host.innerHTML.indexOf('features-v90')<0)
+          host.innerHTML+='<!--features-v90-->'+((typeof LANG!=='undefined'&&LANG==='en')?gEn:gAr);
+      }
+    }
+  }catch(e){}
+  if(typeof renderAll==='function'){
+    var _orig90=renderAll;
+    renderAll=function(){_orig90();try{render90();}catch(e){console.error('MM v90',e);}};
+  }
+  document.addEventListener('click',function(){setTimeout(render90,120);});
+  setTimeout(render90,400);
+}
+if(typeof window!=='undefined')window.MM90={parseVoice:parseVoice90,plan:plan90,insights:insights90,subOccurrences:subOccurrences90};
+})();
+
 </script>
 </body>
 </html>
