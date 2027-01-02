@@ -1403,6 +1403,92 @@
 .dash-strip .cur,.dash-hero .cur,.dash-month .cur{direction:ltr;unicode-bidi:isolate;letter-spacing:0;padding-inline-end:2px;overflow:visible;}
     .dash-strip .delta{font-size:10.5px;line-height:1.45;}
   }
+
+  /* ===== design-v92: unified design audit (2027-01-02) =====
+     Root cause of reconcile screenshot: mobile .field-row becomes column and
+     inline align-items:flex-end shrank fields to content width, leaving huge
+     empty space + stray diff dash under each input. Fix: stretch fields,
+     reconcile rows become compact account cards, diff sits under its input. */
+  .modal{width:min(520px,94vw);border-radius:16px;padding:18px 16px 16px;}
+  .modal h2{margin-bottom:10px;line-height:1.35;}
+  .modal .help-text{margin-bottom:12px;}
+  .field{margin-bottom:12px;min-width:0;}
+  .field label{font-size:12.5px;margin-bottom:6px;}
+  .field input,.field select,.field textarea{min-height:44px;border-radius:10px;
+    padding:10px 12px;box-sizing:border-box;min-width:0;}
+  .field textarea{min-height:64px;}
+  .btn{min-height:44px;border-radius:10px;padding:10px 16px;}
+  .btn.sm{min-height:40px;border-radius:9px;}
+  .card{border-radius:14px;}
+  .commit-card{border-radius:14px;}
+  .modal-actions{gap:10px;margin-top:14px;}
+  .modal-actions .btn{flex:1;min-width:0;}
+  .neg-wrap{width:100%;}
+  .neg-toggle{flex:0 0 44px;min-height:44px;border-radius:10px;}
+  .radio-opt{min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;}
+  .empty{padding:22px 16px;}
+  /* reconcile-all: one compact card per account */
+  .rec-row{background:var(--surface-2);border:1px solid var(--border);
+    border-radius:12px;padding:12px;margin-bottom:10px;}
+  .rec-row .field{margin-bottom:0;}
+  .rec-row label{display:flex;justify-content:space-between;align-items:baseline;
+    gap:10px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--text);}
+  .rec-row label .rec-sys{font-size:11.5px;font-weight:500;color:var(--text-faint);
+    direction:ltr;unicode-bidi:isolate;white-space:nowrap;}
+  .rec-diff{margin-top:7px;font-size:12px;color:var(--text-faint);text-align:end;
+    min-height:16px;}
+  .rec-diff:empty{display:none;}
+  @media (max-width:760px){
+    .app{display:block !important;width:100%;}
+    .content{width:100% !important;max-width:100% !important;
+      margin-inline:0 !important;box-sizing:border-box;}
+    .grid{gap:10px;}
+    .card{padding:14px;}
+    .section-title{margin:18px 0 10px;}
+    .topbar{gap:10px;margin-bottom:14px;}
+    /* field rows stack full-width, never shrink to content */
+    .field-row{flex-direction:column;gap:0;align-items:stretch !important;}
+    .field-row .field{flex:none;width:100%;min-width:0;}
+    /* filter bars: tidy 2-column grid, wide items span both */
+    #txn-filter-bar{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;}
+    #txn-reset,#rep-reset{width:auto !important;min-width:44px;justify-self:start;padding:7px 12px;}
+    #txn-reset::after{content:" مسح الفلاتر";}
+    #rep-reset::after{content:" مسح الفلاتر";}
+    #rep-summary-strip{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px !important;}
+    #rep-summary-strip .card{min-width:0;padding:11px 9px;}
+    #txn-filter-bar>*{min-width:0;width:100%;box-sizing:border-box;}
+    #txn-filter-bar .filter-wide{grid-column:1 / -1;}
+    #txn-date-range{display:none;gap:8px;align-items:center;}
+    #txn-date-range input{flex:1;min-width:0;width:100%;}
+    #rep-filter-bar{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 8px;}
+    #rep-filter-bar>*{min-width:0 !important;width:100%;}
+    #rep-filter-bar .filter-wide{grid-column:1 / -1;min-width:0 !important;}
+    #rep-filter-bar input,#rep-filter-bar select:not(.pk-native){width:100% !important;min-width:0 !important;box-sizing:border-box;}
+    #vlogs-filter-bar{flex-direction:row !important;flex-wrap:wrap;gap:8px;align-items:flex-end !important;}
+    #vlogs-filter-bar .field{flex:1 1 44% !important;width:auto;min-width:0 !important;}
+    /* action rows: equal, wrap cleanly */
+    .commit-card .actions{flex-wrap:wrap;}
+    .commit-card .actions .btn{flex:1;min-width:0;}
+    .pill-row{gap:7px;margin-bottom:12px;}
+    .filter-pill{min-height:36px;padding:7px 13px;}
+    #vlogs-filter-bar input,#vlogs-filter-bar select,#vlogs-filter-bar button{
+      width:100%;min-width:0;box-sizing:border-box;}
+    #vlogs-filter-bar input[type="date"]{padding-inline:8px;font-size:14px !important;}
+    #view-categories .card>div:last-child .tag{display:flex;width:100%;
+      justify-content:space-between;align-items:center;padding:4px 6px 4px 12px;
+      border-radius:10px;font-size:12.5px;box-sizing:border-box;}
+    #view-categories .card .tag .tag{width:auto !important;flex:none !important;padding:2px 8px;}
+    #view-categories .card>div:last-child .tag{overflow:hidden;}
+    #vlogs-filter-bar .field{overflow:hidden;}
+    #vlogs-filter-bar .catpick-btn{width:100%;min-width:0;}
+    .btn{padding:10px 12px;}
+    #view-reports .btn{white-space:normal;min-width:0;}
+    .f16-panel .btn{flex:1 1 auto;min-width:0;}
+    .modal{width:94vw;padding:16px 14px 14px;max-height:92dvh;}
+    .modal-actions{position:sticky;bottom:-14px;background:var(--surface);
+      padding:10px 0 calc(2px + env(safe-area-inset-bottom,0px));
+      border-top:1px solid var(--border);}
+  }
 </style>
 <script>
   // Match guide-tab button labels (icon + text) to the current language.
@@ -1465,8 +1551,8 @@
       en: {'guide-content-reports': '<div class="g-section-title">📈 Reports</div><p class="g-p">The Reports page gives you an analytical view of your spending and income, with filtering by period and category.</p><div class="g-section-title">Available Filters</div><div class="g-table-wrap"><table><thead><tr><th>Filter</th><th>Options</th></tr></thead><tbody><tr><td><strong>Period</strong></td><td>All time / This year / Last 6 months / Last 3 months / This month / Custom</td></tr><tr><td><strong>Category</strong></td><td>Multi-select tree list — parent or sub-categories</td></tr></tbody></table></div><div class="g-section-title">What You See in Reports</div><div class="g-card"><div class="g-card-body">📊 <strong>Monthly chart:</strong> Bar/line chart of spending month by month<br><br>🗂️ <strong>Category table:</strong> Total per category for the current month + the full period<br><br>📅 <strong>Monthly breakdown:</strong> Total spending month by month, in descending order</div></div><div class="g-section-title">Tips for Reports</div><div class="g-card"><div class="g-card-body">📊 Filter by a single category to see its spending precisely<br>📅 Pick the last 3 months to see your spending trend<br>🎯 Compare reports against budgets for full control over spending</div></div><div class="g-section-title">Report insights</div><p class="g-p">Beyond the monthly chart, category table and monthly breakdown, Reports include a Where your money went section splitting spending into fixed and variable by each branch setting in the category edit form, plus income, expenses and net month by month. Tapping any figure or category opens the transactions behind it. The chart toggles between bars and line, filters cover period (all time, this year, last 6 or 3 months, this month, or a custom from/to range) and multi-select category tree, and clear filters restores the full view.</p><div class="g-section-title">🔮 Month-end forecast</div><p class="g-p">The Month-end forecast line inside the Free Money card on the dashboard estimates where you will end the month: current balance + upcoming recurring minus commitments due this month minus your average daily spend over the remaining days; tap it to expand each component.</p><div class="g-section-title">💼 What should your income be?</div><p class="g-p">A summary card on the dashboard under the month cards; tap it for full details. Computed from your complete recorded months: at least 3, and up to the last 12 when available, weighted toward the recent ones (last 3 months weight 3, next 3 weight 2, older weight 1) so seasonality smooths out without the distant past outweighing the present. A month counts as recorded if it has income or expenses. Under the number you will see Based on the last X months with the exact count used: Survival income (fixed essentials + commitments), Same-lifestyle income (your actual average spending + fixed commitments), and Comfortable income (same lifestyle while saving 20% of income). Large seasonal expenses like licence and school are provisioned over 12 months instead of landing at once, and the result is compared with your recorded income: coverage percentage and monthly gap or surplus. With fewer than 3 recorded months it says Still collecting data with your progress, no made-up number. A large gap triggers a monthly bell nudge.</p>'}
     },
     drive: {
-      ar: {'guide-content-drive': '<div class="g-section-title">☁️ ربط Google Drive بضغطة واحدة</div><p class="g-p">بياناتك بتتسجل على جهازك. ربط Drive اختياري، وفايدته المزامنة بين أجهزتك ونسخة احتياطية دايمًا موجودة.</p><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">دوس زرار الإعدادات ⚙️ فوق، وبعدين ربط Google Drive 🔗</div><div class="g-step-desc">زرار الربط موجود جوه قائمة الإعدادات ⚙️ اللي فوق.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">وافق في نافذة Google</div><div class="g-step-desc">اختار حسابك ووافق على صلاحية واحدة بس: رؤية وتعديل الملفات اللي أنشأها التطبيق نفسه.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">خلاص، اتربط ✓</div><div class="g-step-desc">بيتنشأ ملف <code>moneymap-data.json</code> في Drive بتاعك انت، وكل تغيير بعد كده بيتزامن تلقائيًا. ولو عندك من قبل ملف <code>fintrack-data.json</code> من النسخة القديمة، النظام هيكمل مزامنة عليه زي ما هو من غير ما يعمل ملف جديد.</div></div></div></div><div class="g-callout tip">✓ النظام بيشوف ملف البيانات بتاعه بس، مش أي ملفات تانية في Drive بتاعك.</div><div class="g-section-title">مؤشرات حالة الـ Sync</div><div class="g-card"><div class="g-card-body">🟢 <strong>Google Drive: synced</strong> — كل حاجة متزامنة<br>🟡 <strong>Google Drive: syncing…</strong> — بيرفع دلوقتي<br>🔴 <strong>Google Drive: sync error</strong> — في مشكلة (تحقق من الانترنت)<br>⚪ <strong>Google Drive: not connected</strong> — مش مربوط بـ Drive</div></div><div class="g-section-title">أسئلة شائعة</div><div class="g-faq"><div class="g-faq-item"><div class="g-faq-q">بياناتي بتروح فين؟</div><div class="g-faq-a">على جهازك، ولو ربطت Drive ففي ملف واحد في Drive بتاعك انت. مفيش سيرفر بيستقبل بياناتك.</div></div><div class="g-faq-item"><div class="g-faq-q">صاحب النظام يقدر يشوف بياناتي؟</div><div class="g-faq-a">لا. ملف البيانات في حسابك انت، والنظام بيطلب صلاحية <code>drive.file</code> فقط، يعني الملف اللي أنشأه هو بس.</div></div><div class="g-faq-item"><div class="g-faq-q">إيه اللي بيحصل لو انقطع الانترنت؟</div><div class="g-faq-a">النظام بيكمل شغلك عادي وبياناتك بتتحفظ محليًا، والمزامنة بتتم تلقائيًا لما النت يرجع.</div></div><div class="g-faq-item"><div class="g-faq-q">النافذة مش بتظهر لما أضغط زرار الربط</div><div class="g-faq-a">المتصفح غالبًا بيمنع النوافذ المنبثقة. اسمح لـ MoneyMap بفتح النوافذ المنبثقة من إعدادات المتصفح وحاول تاني.</div></div></div><div class="g-section-title">🔒 الخصوصية</div><p class="g-p">MoneyMap بيشتغل بالكامل على جهازك. بياناتك المالية بتتسجل في متصفحك، ولو فعّلت مزامنة Drive بتتسجل كمان في ملف واحد داخل Google Drive الخاص بيك. لا يوجد سيرفر تابع لصاحب النظام يستقبل بياناتك أو يخزنها، وصاحب النظام لا يستطيع الوصول إليها. تقدر في أي وقت تقطع اتصال Drive من داخل النظام، أو تمسح بياناتك من جهازك وDrive بتاعك بنفسك. للتواصل: <a href="mailto:hosam.elzomor@gmail.com">hosam.elzomor@gmail.com</a></p><div class="g-section-title">المزامنة والتعارض والتحكم اليدوي</div><p class="g-p">بعد الربط، كل تغيير بيتزامن تلقائيًا، ولما تفتح النظام ونسخة Drive أحدث وانت معندكش تغييرات محلية غير متزامنة، بيجلبها لوحده ويقولك «اتحدّثت بياناتك من Drive تلقائيًا». لو فيه تغييرات محلية لسه ما اتزامنتش ونسخة Drive أحدث، بيظهر تحذير تعارض بدل ما يمسح شغلك، وانت تختار. من نافذة المزامنة (زرار الإعدادات ⚙️ فوق، وبعدين ربط Google Drive) تقدر تعمل «⬇ جلب من Drive» أو «⬆ رفع على Drive» يدويًا، وتقطع الاتصال في أي وقت. خلي بالك: تصدير واستيراد النسخة الاحتياطية في الإعدادات دول ملف نسخة احتياطية، مش Drive. وفيه إعداد متقدم اختياري لو عايز تستخدم OAuth Client ID خاص بيك بدل الافتراضي. مؤشر الحالة فوق بيوريك متزامن أو بيزامن أو فيه خطأ أو تعارض أو تغييرات غير متزامنة، مع وقت آخر مزامنة.</p><div class="g-section-title">🛡️ الأمان والخصوصية</div><p class="g-p">بياناتك المالية بتتسجل على جهازك في المتصفح، ولو فعّلت المزامنة بتتسجل كمان في ملف واحد داخل Google Drive بتاعك انت. مفيش سيرفر تابع لصاحب النظام بيستقبل بياناتك أو يخزنها، وصاحب النظام ما يقدرش يوصلها.</p><div class="g-card"><div class="g-card-body">🚫 <strong>مفيش تتبع ولا تحليلات:</strong> النظام ما بيستخدمش أدوات تتبع أو إعلانات أو تحليلات استخدام. الاستثناء الوحيد عدّاد مجهول تمامًا بيعد بس عدد مرات بدء التجربة المجانية وعدد مرات تفعيل Pro (نوع الحدث والتاريخ فقط)، من غير إيميل أو اسم أو جهاز أو أي معرّف أو بيانات مالية، عشان صاحب النظام يعرف كام واحد جرّب.<br>🌐 <strong>اتصالات خارجية محدودة:</strong> أسعار الدهب والفضة والصرف والخطوط وGoogle لتسجيل الدخول والمزامنة بس، وكلها من غير أي بيانات مالية من عندك.<br>🔑 <strong>صلاحية Drive الأضيق:</strong> النظام بيطلب صلاحية <code>drive.file</code> فقط، يعني يقدر يشوف ويعدّل الملف اللي أنشأه هو بس، مش أي ملفات تانية في Drive بتاعك. وتقدر تقطع الاتصال وإلغاء الصلاحية من داخل النظام في أي وقت.<br>🔒 <strong>القفل شاشة خصوصية، مش تشفير:</strong> الرقم السري والبصمة بيمنعوا فتح الواجهة على الجهاز، لكنهم ما بيشفّروش البيانات نفسها. الرقم الجديد من ٦ لـ١٢ رقم وبيتخزن بصورة مشفرة الاتجاه (PBKDF2 مع ملح عشوائي)، والمحاولات الغلط المتكررة بتقفل مؤقتًا. لو حد وصل لجهازك وملفات المتصفح يقدر يوصل للبيانات، فحافظ على قفل جهازك نفسه.<br>📥 <strong>استيراد النسخ الاحتياطية:</strong> أي نسخة مستوردة أو جاية من Drive أو لقطة محلية بتتفحص بنيتها وحجمها قبل ما تتحفظ، والنسخة غير الصالحة بتترفض من غير ما تمس بياناتك الحالية. ملف النسخة الاحتياطية نفسه فيه كل بياناتك، فاحفظه في مكان آمن وما تبعتوش لحد.</div></div><div class="g-section-title">⭐ MoneyMap Pro</div><p class="g-p">النسخة المجانية فيها الأساسيات: الحسابات والمعاملات والميزانيات والالتزامات والتقارير الأساسية والمزامنة مع Google Drive. مزايا Pro هي: الدهب والفضة والألماظ والزكاة، الدخل المفروض، المتكرر، الأهداف، التقسيم، التعديل الجماعي، القفل بالبصمة والرقم السري، وتصدير CSV.</p><div class="g-card"><div class="g-card-body">💳 <strong>السعر:</strong> لمعرفة السعر والتفعيل كلمنا رسائل الصفحة facebook.com/moneymap.app.eg، من غير اشتراك شهري.<br>📲 <strong>التفعيل:</strong> كلمنا رسائل الصفحة الأول لمعرفة السعر وتفاصيل الدفع، وبعد التحويل ابعت سكرين شوت وهيوصلك كود التفعيل.<br>🔑 <strong>التفعيل:</strong> هيوصلك كود مربوط بإيميلك، دخّل الإيميل والكود في شاشة الترقية. الكود يشتغل على أجهزتك بنفس الإيميل. الصق الكود زي ما وصلك بالظبط (الأكواد الجديدة متقسمة بنقط، والقديمة بشرطات، والمسافات والسطور الجديدة مقبولة) وما تحذفش أي علامة منه. وبعد التفعيل الناجح بيوصلك إيميل تأكيد على نفس الإيميل؛ طلب التأكيد بيبعت إيميلك ولغة الواجهة وحالة التفعيل بس لغرض إرسال التأكيد، ومش بيبعت الكود ولا أي بيانات مالية.<br>🎁 <strong>تجربة مجانية:</strong> من شاشة الترقية دوس «جرّب Pro مجانًا 14 يوم» مرة واحدة من غير دفع ولا كارت، وهيوصلك تذكير قبل ما تخلص. أثناء التجربة هيظهر شريط تحت بيقولك فاضل كام يوم وفيه زرار «فعّل Pro»، وهنفكرك قبل الانتهاء بـ٣ أيام ويوم. وبعد التجربة مزايا Pro بتبقى للقراءة فقط وبياناتك ظاهرة، ولمعرفة السعر والتفعيل كلمنا رسائل الصفحة، وبعد الدفع استلم الكود وأدخل الإيميل والكود في شاشة الترقية.<br>⛔ <strong>الأكواد المسربة:</strong> أي كود يتسرب أو يتنشر ممكن يتوقف، وساعتها هيظهر تنبيه للتواصل مع الدعم لإصدار بديل لصاحبه. من غير نت النظام بيكمل شغله عادي.<br>👑 <strong>داشبورد المالك:</strong> صاحب النظام بس يقدر يشوف عدّادات التجربة والتفعيل المجهولة من الإعدادات بعد إدخال مفتاح قراءة خاص بيه على جهازه؛ باقي المستخدمين ما بيظهرلهمش أي مدخل لها.<br>👀 <strong>بياناتك مش محبوسة:</strong> أي بيانات موجودة في مزايا Pro تفضل ظاهرة للقراءة دايمًا، والتفعيل بيفتح الإضافة والتعديل بس.</div></div>'},
-      en: {'guide-content-drive': '<div class="g-section-title">☁️ Connect Google Drive in one tap</div><p class="g-p">Your data is saved on your device. Connecting Drive is optional; it adds sync across your devices and an always-on backup.</p><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">Tap Settings ⚙️ at the top, then Connect Google Drive 🔗</div><div class="g-step-desc">The Connect button is inside the Settings ⚙️ menu at the top.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">Approve in the Google window</div><div class="g-step-desc">Pick your account and approve a single permission: view and edit only the files this app created.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">Done ✓</div><div class="g-step-desc">A <code>moneymap-data.json</code> file is created in YOUR Drive, and every change syncs automatically from then on. If you already have a <code>fintrack-data.json</code> from the old version, the app keeps syncing that same file instead of creating a new one.</div></div></div></div><div class="g-callout tip">✓ The app can only see its own data file — never any other files in your Drive.</div><div class="g-section-title">Sync status indicators</div><div class="g-card"><div class="g-card-body">🟢 <strong>Google Drive: synced</strong> — everything is in sync<br>🟡 <strong>Google Drive: syncing…</strong> — uploading now<br>🔴 <strong>Google Drive: sync error</strong> — something is wrong (check your connection)<br>⚪ <strong>Google Drive: not connected</strong> — Drive is not linked</div></div><div class="g-section-title">FAQ</div><div class="g-faq"><div class="g-faq-item"><div class="g-faq-q">Where does my data go?</div><div class="g-faq-a">On your device, and if you connect Drive, in a single file in your own Drive. No server receives your data.</div></div><div class="g-faq-item"><div class="g-faq-q">Can the system owner see my data?</div><div class="g-faq-a">No. The data file lives in your account, and the app only requests the <code>drive.file</code> permission — its own file only.</div></div><div class="g-faq-item"><div class="g-faq-q">What happens if the internet drops?</div><div class="g-faq-a">The app keeps working and saves locally; sync resumes automatically when you are back online.</div></div><div class="g-faq-item"><div class="g-faq-q">The Google window does not appear</div><div class="g-faq-a">Your browser is probably blocking popups. Allow popups for MoneyMap in your browser settings and try again.</div></div></div><div class="g-section-title">🔒 Privacy</div><p class="g-p">MoneyMap runs entirely on your device. Your financial data is stored in your browser, and if you enable Drive sync, also in a single file inside your own Google Drive. There is no server run by the system owner that receives or stores your data, and the owner cannot access it. You can disconnect Drive inside the app at any time, or delete your data from your device and your Drive yourself. Contact: <a href="mailto:hosam.elzomor@gmail.com">hosam.elzomor@gmail.com</a></p><div class="g-section-title">Sync, conflicts and manual control</div><p class="g-p">After connecting, every change syncs automatically, and when you open the app with a newer Drive copy and no unsynced local changes, it pulls it by itself and tells you your data was updated from Drive. If you have unsynced local changes and Drive is newer, a conflict warning appears instead of overwriting your work, and you choose. From the sync window (Settings ⚙️ at the top, then Connect Google Drive) you can Force Pull from Drive or Force Push to Drive manually, and disconnect at any time. Note: export and import in Settings handle a backup file, they are not Drive. An optional advanced setting lets you use your own OAuth Client ID instead of the built-in one. The status indicator at the top shows synced, syncing, error, conflict or unsynced changes, with the last sync time.</p><div class="g-section-title">🛡️ Security &amp; privacy</div><p class="g-p">Your financial data is stored on your device in your browser, and if you enable sync, also in a single file inside your own Google Drive. There is no server run by the system owner that receives or stores your data, and the owner cannot access it.</p><div class="g-card"><div class="g-card-body">🚫 <strong>No tracking or analytics:</strong> the app uses no trackers, ads, or usage analytics. The only exception is a fully anonymous counter of how many free trials start and how many Pro activations happen (event type and date only) — no email, name, device, identifier, or financial data — so the owner can know how many people tried it.<br>🌐 <strong>Limited external connections:</strong> gold/silver/FX prices, fonts, and Google for sign-in and sync only — none of them receive any of your financial data.<br>🔑 <strong>Narrowest Drive permission:</strong> the app requests only the <code>drive.file</code> scope, so it can see and edit only the file it created itself, never your other Drive files. You can disconnect and revoke that permission inside the app at any time.<br>🔒 <strong>The lock is a privacy screen, not encryption:</strong> the PIN and biometric stop the interface from opening on the device, but they do not encrypt the data itself. A new PIN is 6–12 digits, stored as a salted PBKDF2 hash, and repeated wrong attempts lock temporarily. Anyone with access to your device and browser files could reach the data, so keep your device itself locked.<br>📥 <strong>Backup imports:</strong> any imported backup, Drive copy, or local snapshot is structurally validated and size-checked before it is saved; an invalid copy is rejected without touching your current data. The backup file itself contains all your data — keep it somewhere safe and do not send it to anyone.</div></div><div class="g-section-title">⭐ MoneyMap Pro</div><p class="g-p">The free version covers the basics: accounts, transactions, budgets, commitments, basic reports, and Google Drive sync. Older backups whose timestamps are stored as text are converted automatically on sync or import instead of being rejected. Pro features are: gold, silver, diamonds and zakat, required income, recurring, goals, split, bulk edit, PIN/biometric lock, and CSV export.</p><div class="g-card"><div class="g-card-body">💳 <strong>Price:</strong> message our Facebook page facebook.com/moneymap.app.eg for the price and activation, with no monthly subscription.<br>📲 <strong>Activate:</strong> message the page first for the price and payment details, then send your transfer screenshot to receive your code.<br>🔑 <strong>Activate:</strong> you receive a code bound to your email; enter the email and code on the upgrade screen. The code works on your devices with the same email. Paste the code exactly as received (new codes are grouped with dots, older ones with hyphens, and spaces or line breaks are accepted); do not remove any character from it. After successful activation a confirmation email is sent to that address; the confirmation request sends only your email, interface language, and activation status for that purpose — never your code or any financial data.<br>🎁 <strong>Free trial:</strong> on the upgrade screen tap Try Pro free for 14 days, once, with no payment or card; you get a reminder before it ends. During the trial a banner shows how many days are left with an Activate Pro button, and you are reminded 3 days and 1 day before it ends. After the trial, Pro features become read-only and your data stays visible; message our Facebook page for the price and activation; after payment, enter your email and code on the upgrade screen.<br>⛔ <strong>Leaked codes:</strong> a leaked or shared code may be revoked; you will see a notice to contact support for a replacement. Offline, the app keeps working normally.<br>👑 <strong>Owner dashboard:</strong> only the system owner can view the anonymous trial/activation counters from Settings after entering a private read key on their own device; other users never see any entry for it.<br>👀 <strong>Your data is never locked:</strong> existing Pro-feature data stays readable always; activation only unlocks adding and editing.</div></div>'}
+      ar: {'guide-content-drive': '<div class="g-section-title">☁️ ربط Google Drive بضغطة واحدة</div><p class="g-p">بياناتك بتتسجل على جهازك. ربط Drive اختياري، وفايدته المزامنة بين أجهزتك ونسخة احتياطية دايمًا موجودة.</p><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">دوس زرار الإعدادات ⚙️ فوق، وبعدين ربط Google Drive 🔗</div><div class="g-step-desc">زرار الربط موجود جوه قائمة الإعدادات ⚙️ اللي فوق.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">وافق في نافذة Google</div><div class="g-step-desc">اختار حسابك ووافق على صلاحية واحدة بس: رؤية وتعديل الملفات اللي أنشأها التطبيق نفسه.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">خلاص، اتربط ✓</div><div class="g-step-desc">بيتنشأ ملف <code>moneymap-data.json</code> في Drive بتاعك انت، وكل تغيير بعد كده بيتزامن تلقائيًا. ولو عندك من قبل ملف <code>fintrack-data.json</code> من النسخة القديمة، النظام هيكمل مزامنة عليه زي ما هو من غير ما يعمل ملف جديد.</div></div></div></div><div class="g-callout tip">✓ النظام بيشوف ملف البيانات بتاعه بس، مش أي ملفات تانية في Drive بتاعك.</div><div class="g-section-title">مؤشرات حالة الـ Sync</div><div class="g-card"><div class="g-card-body">🟢 <strong>Google Drive: synced</strong> — كل حاجة متزامنة<br>🟡 <strong>Google Drive: syncing…</strong> — بيرفع دلوقتي<br>🔴 <strong>Google Drive: sync error</strong> — في مشكلة (تحقق من الانترنت)<br>⚪ <strong>Google Drive: not connected</strong> — مش مربوط بـ Drive</div></div><div class="g-section-title">أسئلة شائعة</div><div class="g-faq"><div class="g-faq-item"><div class="g-faq-q">بياناتي بتروح فين؟</div><div class="g-faq-a">على جهازك، ولو ربطت Drive ففي ملف واحد في Drive بتاعك انت. مفيش سيرفر بيستقبل بياناتك.</div></div><div class="g-faq-item"><div class="g-faq-q">صاحب النظام يقدر يشوف بياناتي؟</div><div class="g-faq-a">لا. ملف البيانات في حسابك انت، والنظام بيطلب صلاحية <code>drive.file</code> فقط، يعني الملف اللي أنشأه هو بس.</div></div><div class="g-faq-item"><div class="g-faq-q">إيه اللي بيحصل لو انقطع الانترنت؟</div><div class="g-faq-a">النظام بيكمل شغلك عادي وبياناتك بتتحفظ محليًا، والمزامنة بتتم تلقائيًا لما النت يرجع.</div></div><div class="g-faq-item"><div class="g-faq-q">النافذة مش بتظهر لما أضغط زرار الربط</div><div class="g-faq-a">المتصفح غالبًا بيمنع النوافذ المنبثقة. اسمح لـ MoneyMap بفتح النوافذ المنبثقة من إعدادات المتصفح وحاول تاني.</div></div></div><div class="g-section-title">🔒 الخصوصية</div><p class="g-p">MoneyMap بيشتغل بالكامل على جهازك. بياناتك المالية بتتسجل في متصفحك، ولو فعّلت مزامنة Drive بتتسجل كمان في ملف واحد داخل Google Drive الخاص بيك. لا يوجد سيرفر تابع لصاحب النظام يستقبل بياناتك أو يخزنها، وصاحب النظام لا يستطيع الوصول إليها. تقدر في أي وقت تقطع اتصال Drive من داخل النظام، أو تمسح بياناتك من جهازك وDrive بتاعك بنفسك. للتواصل: <a href="mailto:hosam.elzomor@gmail.com">hosam.elzomor@gmail.com</a></p><div class="g-section-title">المزامنة والتعارض والتحكم اليدوي</div><p class="g-p">بعد الربط، كل تغيير بيتزامن تلقائيًا، ولما تفتح النظام ونسخة Drive أحدث وانت معندكش تغييرات محلية غير متزامنة، بيجلبها لوحده ويقولك «اتحدّثت بياناتك من Drive تلقائيًا». لو فيه تغييرات محلية لسه ما اتزامنتش ونسخة Drive أحدث، بيظهر تحذير تعارض بدل ما يمسح شغلك، وانت تختار. من نافذة المزامنة (زرار الإعدادات ⚙️ فوق، وبعدين ربط Google Drive) تقدر تعمل «⬇ جلب من Drive» أو «⬆ رفع على Drive» يدويًا، وتقطع الاتصال في أي وقت. خلي بالك: تصدير واستيراد النسخة الاحتياطية في الإعدادات دول ملف نسخة احتياطية، مش Drive. وفيه إعداد متقدم اختياري لو عايز تستخدم OAuth Client ID خاص بيك بدل الافتراضي. مؤشر الحالة فوق بيوريك متزامن أو بيزامن أو فيه خطأ أو تعارض أو تغييرات غير متزامنة، مع وقت آخر مزامنة.</p><div class="g-section-title">🛡️ الأمان والخصوصية</div><p class="g-p">بياناتك المالية بتتسجل على جهازك في المتصفح، ولو فعّلت المزامنة بتتسجل كمان في ملف واحد داخل Google Drive بتاعك انت. مفيش سيرفر تابع لصاحب النظام بيستقبل بياناتك أو يخزنها، وصاحب النظام ما يقدرش يوصلها.</p><div class="g-card"><div class="g-card-body">🚫 <strong>مفيش تتبع ولا تحليلات:</strong> النظام ما بيستخدمش أدوات تتبع أو إعلانات أو تحليلات استخدام. الاستثناء الوحيد تحليلات استخدام مجهولة مجمعة: مرات فتح النظام (جديد/راجع)، خطوات البداية (إكمال الإعداد، أول معاملة، بدء التجربة، تفعيل Pro)، المميزات المستخدمة، آخر صفحة قبل الخروج، ونوع الجهاز والمتصفح والدولة بشكل تقريبي من المنطقة الزمنية. بيتبعت معاها بصمة مشفرة (هاش) لمعرّف عشوائي متخزن على جهازك عشان نعد الأجهزة الفريدة من غير ما نعرف انت مين. مفيش إيميل أو اسم أو عنوان IP أو أي بيانات مالية بتتبعت أو تتخزن في التحليلات دي.<br>🌐 <strong>اتصالات خارجية محدودة:</strong> أسعار الدهب والفضة والصرف والخطوط وGoogle لتسجيل الدخول والمزامنة بس، وكلها من غير أي بيانات مالية من عندك.<br>🔑 <strong>صلاحية Drive الأضيق:</strong> النظام بيطلب صلاحية <code>drive.file</code> فقط، يعني يقدر يشوف ويعدّل الملف اللي أنشأه هو بس، مش أي ملفات تانية في Drive بتاعك. وتقدر تقطع الاتصال وإلغاء الصلاحية من داخل النظام في أي وقت.<br>🔒 <strong>القفل شاشة خصوصية، مش تشفير:</strong> الرقم السري والبصمة بيمنعوا فتح الواجهة على الجهاز، لكنهم ما بيشفّروش البيانات نفسها. الرقم الجديد من ٦ لـ١٢ رقم وبيتخزن بصورة مشفرة الاتجاه (PBKDF2 مع ملح عشوائي)، والمحاولات الغلط المتكررة بتقفل مؤقتًا. لو حد وصل لجهازك وملفات المتصفح يقدر يوصل للبيانات، فحافظ على قفل جهازك نفسه.<br>📥 <strong>استيراد النسخ الاحتياطية:</strong> أي نسخة مستوردة أو جاية من Drive أو لقطة محلية بتتفحص بنيتها وحجمها قبل ما تتحفظ، والنسخة غير الصالحة بتترفض من غير ما تمس بياناتك الحالية. ملف النسخة الاحتياطية نفسه فيه كل بياناتك، فاحفظه في مكان آمن وما تبعتوش لحد.</div></div><div class="g-section-title">⭐ MoneyMap Pro</div><p class="g-p">النسخة المجانية فيها الأساسيات: الحسابات والمعاملات والميزانيات والالتزامات والتقارير الأساسية والمزامنة مع Google Drive. مزايا Pro هي: الدهب والفضة والألماظ والزكاة، الدخل المفروض، المتكرر، الأهداف، التقسيم، التعديل الجماعي، القفل بالبصمة والرقم السري، وتصدير CSV.</p><div class="g-card"><div class="g-card-body">💳 <strong>السعر:</strong> لمعرفة السعر والتفعيل كلمنا رسائل الصفحة facebook.com/moneymap.app.eg، من غير اشتراك شهري.<br>📲 <strong>التفعيل:</strong> كلمنا رسائل الصفحة الأول لمعرفة السعر وتفاصيل الدفع، وبعد التحويل ابعت سكرين شوت وهيوصلك كود التفعيل.<br>🔑 <strong>التفعيل:</strong> هيوصلك كود مربوط بإيميلك، دخّل الإيميل والكود في شاشة الترقية. الكود يشتغل على أجهزتك بنفس الإيميل. الصق الكود زي ما وصلك بالظبط (الأكواد الجديدة متقسمة بنقط، والقديمة بشرطات، والمسافات والسطور الجديدة مقبولة) وما تحذفش أي علامة منه. وبعد التفعيل الناجح بيوصلك إيميل تأكيد على نفس الإيميل؛ طلب التأكيد بيبعت إيميلك ولغة الواجهة وحالة التفعيل بس لغرض إرسال التأكيد، ومش بيبعت الكود ولا أي بيانات مالية.<br>🎁 <strong>تجربة مجانية:</strong> من شاشة الترقية دوس «جرّب Pro مجانًا 14 يوم» مرة واحدة من غير دفع ولا كارت، وهيوصلك تذكير قبل ما تخلص. أثناء التجربة هيظهر شريط تحت بيقولك فاضل كام يوم وفيه زرار «فعّل Pro»، وهنفكرك قبل الانتهاء بـ٣ أيام ويوم. وبعد التجربة مزايا Pro بتبقى للقراءة فقط وبياناتك ظاهرة، ولمعرفة السعر والتفعيل كلمنا رسائل الصفحة، وبعد الدفع استلم الكود وأدخل الإيميل والكود في شاشة الترقية.<br>⛔ <strong>الأكواد المسربة:</strong> أي كود يتسرب أو يتنشر ممكن يتوقف، وساعتها هيظهر تنبيه للتواصل مع الدعم لإصدار بديل لصاحبه. من غير نت النظام بيكمل شغله عادي.<br>👑 <strong>داشبورد المالك:</strong> صاحب النظام بس يقدر يشوف عدّادات التجربة والتفعيل المجهولة من الإعدادات بعد إدخال مفتاح قراءة خاص بيه على جهازه؛ باقي المستخدمين ما بيظهرلهمش أي مدخل لها.<br>👀 <strong>بياناتك مش محبوسة:</strong> أي بيانات موجودة في مزايا Pro تفضل ظاهرة للقراءة دايمًا، والتفعيل بيفتح الإضافة والتعديل بس.</div></div>'},
+      en: {'guide-content-drive': '<div class="g-section-title">☁️ Connect Google Drive in one tap</div><p class="g-p">Your data is saved on your device. Connecting Drive is optional; it adds sync across your devices and an always-on backup.</p><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">Tap Settings ⚙️ at the top, then Connect Google Drive 🔗</div><div class="g-step-desc">The Connect button is inside the Settings ⚙️ menu at the top.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">Approve in the Google window</div><div class="g-step-desc">Pick your account and approve a single permission: view and edit only the files this app created.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">Done ✓</div><div class="g-step-desc">A <code>moneymap-data.json</code> file is created in YOUR Drive, and every change syncs automatically from then on. If you already have a <code>fintrack-data.json</code> from the old version, the app keeps syncing that same file instead of creating a new one.</div></div></div></div><div class="g-callout tip">✓ The app can only see its own data file — never any other files in your Drive.</div><div class="g-section-title">Sync status indicators</div><div class="g-card"><div class="g-card-body">🟢 <strong>Google Drive: synced</strong> — everything is in sync<br>🟡 <strong>Google Drive: syncing…</strong> — uploading now<br>🔴 <strong>Google Drive: sync error</strong> — something is wrong (check your connection)<br>⚪ <strong>Google Drive: not connected</strong> — Drive is not linked</div></div><div class="g-section-title">FAQ</div><div class="g-faq"><div class="g-faq-item"><div class="g-faq-q">Where does my data go?</div><div class="g-faq-a">On your device, and if you connect Drive, in a single file in your own Drive. No server receives your data.</div></div><div class="g-faq-item"><div class="g-faq-q">Can the system owner see my data?</div><div class="g-faq-a">No. The data file lives in your account, and the app only requests the <code>drive.file</code> permission — its own file only.</div></div><div class="g-faq-item"><div class="g-faq-q">What happens if the internet drops?</div><div class="g-faq-a">The app keeps working and saves locally; sync resumes automatically when you are back online.</div></div><div class="g-faq-item"><div class="g-faq-q">The Google window does not appear</div><div class="g-faq-a">Your browser is probably blocking popups. Allow popups for MoneyMap in your browser settings and try again.</div></div></div><div class="g-section-title">🔒 Privacy</div><p class="g-p">MoneyMap runs entirely on your device. Your financial data is stored in your browser, and if you enable Drive sync, also in a single file inside your own Google Drive. There is no server run by the system owner that receives or stores your data, and the owner cannot access it. You can disconnect Drive inside the app at any time, or delete your data from your device and your Drive yourself. Contact: <a href="mailto:hosam.elzomor@gmail.com">hosam.elzomor@gmail.com</a></p><div class="g-section-title">Sync, conflicts and manual control</div><p class="g-p">After connecting, every change syncs automatically, and when you open the app with a newer Drive copy and no unsynced local changes, it pulls it by itself and tells you your data was updated from Drive. If you have unsynced local changes and Drive is newer, a conflict warning appears instead of overwriting your work, and you choose. From the sync window (Settings ⚙️ at the top, then Connect Google Drive) you can Force Pull from Drive or Force Push to Drive manually, and disconnect at any time. Note: export and import in Settings handle a backup file, they are not Drive. An optional advanced setting lets you use your own OAuth Client ID instead of the built-in one. The status indicator at the top shows synced, syncing, error, conflict or unsynced changes, with the last sync time.</p><div class="g-section-title">🛡️ Security &amp; privacy</div><p class="g-p">Your financial data is stored on your device in your browser, and if you enable sync, also in a single file inside your own Google Drive. There is no server run by the system owner that receives or stores your data, and the owner cannot access it.</p><div class="g-card"><div class="g-card-body">🚫 <strong>No tracking or analytics:</strong> the app uses no trackers, ads, or usage analytics. The only exception is anonymous aggregate usage analytics: app opens (new/returning), onboarding steps (setup done, first transaction, trial start, Pro activation), features used, last page before exit, and coarse device/browser/country (from timezone). A SHA-256 hash of a random on-device id is sent so unique devices can be counted without knowing who you are. No email, name, IP address, or financial data is ever sent or stored in these analytics.<br>🌐 <strong>Limited external connections:</strong> gold/silver/FX prices, fonts, and Google for sign-in and sync only — none of them receive any of your financial data.<br>🔑 <strong>Narrowest Drive permission:</strong> the app requests only the <code>drive.file</code> scope, so it can see and edit only the file it created itself, never your other Drive files. You can disconnect and revoke that permission inside the app at any time.<br>🔒 <strong>The lock is a privacy screen, not encryption:</strong> the PIN and biometric stop the interface from opening on the device, but they do not encrypt the data itself. A new PIN is 6–12 digits, stored as a salted PBKDF2 hash, and repeated wrong attempts lock temporarily. Anyone with access to your device and browser files could reach the data, so keep your device itself locked.<br>📥 <strong>Backup imports:</strong> any imported backup, Drive copy, or local snapshot is structurally validated and size-checked before it is saved; an invalid copy is rejected without touching your current data. The backup file itself contains all your data — keep it somewhere safe and do not send it to anyone.</div></div><div class="g-section-title">⭐ MoneyMap Pro</div><p class="g-p">The free version covers the basics: accounts, transactions, budgets, commitments, basic reports, and Google Drive sync. Older backups whose timestamps are stored as text are converted automatically on sync or import instead of being rejected. Pro features are: gold, silver, diamonds and zakat, required income, recurring, goals, split, bulk edit, PIN/biometric lock, and CSV export.</p><div class="g-card"><div class="g-card-body">💳 <strong>Price:</strong> message our Facebook page facebook.com/moneymap.app.eg for the price and activation, with no monthly subscription.<br>📲 <strong>Activate:</strong> message the page first for the price and payment details, then send your transfer screenshot to receive your code.<br>🔑 <strong>Activate:</strong> you receive a code bound to your email; enter the email and code on the upgrade screen. The code works on your devices with the same email. Paste the code exactly as received (new codes are grouped with dots, older ones with hyphens, and spaces or line breaks are accepted); do not remove any character from it. After successful activation a confirmation email is sent to that address; the confirmation request sends only your email, interface language, and activation status for that purpose — never your code or any financial data.<br>🎁 <strong>Free trial:</strong> on the upgrade screen tap Try Pro free for 14 days, once, with no payment or card; you get a reminder before it ends. During the trial a banner shows how many days are left with an Activate Pro button, and you are reminded 3 days and 1 day before it ends. After the trial, Pro features become read-only and your data stays visible; message our Facebook page for the price and activation; after payment, enter your email and code on the upgrade screen.<br>⛔ <strong>Leaked codes:</strong> a leaked or shared code may be revoked; you will see a notice to contact support for a replacement. Offline, the app keeps working normally.<br>👑 <strong>Owner dashboard:</strong> only the system owner can view the anonymous trial/activation counters from Settings after entering a private read key on their own device; other users never see any entry for it.<br>👀 <strong>Your data is never locked:</strong> existing Pro-feature data stays readable always; activation only unlocks adding and editing.</div></div>'}
     }
   };
 </script>
@@ -2178,7 +2264,7 @@
         <div class="guide-panel" id="guide-tab-drive">
           <div id="guide-content-drive">
           <div class="g-section-title">☁️ ربط Google Drive بضغطة واحدة</div><p class="g-p">بياناتك بتتسجل على جهازك. ربط Drive اختياري، وفايدته المزامنة بين أجهزتك ونسخة احتياطية دايمًا موجودة.</p><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">دوس زرار الإعدادات ⚙️ فوق، وبعدين ربط Google Drive 🔗</div><div class="g-step-desc">زرار الربط موجود جوه قائمة الإعدادات ⚙️ اللي فوق.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">وافق في نافذة Google</div><div class="g-step-desc">اختار حسابك ووافق على صلاحية واحدة بس: رؤية وتعديل الملفات اللي أنشأها التطبيق نفسه.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">خلاص، اتربط ✓</div><div class="g-step-desc">بيتنشأ ملف <code>moneymap-data.json</code> في Drive بتاعك انت، وكل تغيير بعد كده بيتزامن تلقائيًا. ولو عندك من قبل ملف <code>fintrack-data.json</code> من النسخة القديمة، النظام هيكمل مزامنة عليه زي ما هو من غير ما يعمل ملف جديد.</div></div></div></div><div class="g-callout tip">✓ النظام بيشوف ملف البيانات بتاعه بس، مش أي ملفات تانية في Drive بتاعك.</div><div class="g-section-title">مؤشرات حالة الـ Sync</div><div class="g-card"><div class="g-card-body">🟢 <strong>Google Drive: synced</strong> — كل حاجة متزامنة<br>🟡 <strong>Google Drive: syncing…</strong> — بيرفع دلوقتي<br>🔴 <strong>Google Drive: sync error</strong> — في مشكلة (تحقق من الانترنت)<br>⚪ <strong>Google Drive: not connected</strong> — مش مربوط بـ Drive</div></div><div class="g-section-title">أسئلة شائعة</div><div class="g-faq"><div class="g-faq-item"><div class="g-faq-q">بياناتي بتروح فين؟</div><div class="g-faq-a">على جهازك، ولو ربطت Drive ففي ملف واحد في Drive بتاعك انت. مفيش سيرفر بيستقبل بياناتك.</div></div><div class="g-faq-item"><div class="g-faq-q">صاحب النظام يقدر يشوف بياناتي؟</div><div class="g-faq-a">لا. ملف البيانات في حسابك انت، والنظام بيطلب صلاحية <code>drive.file</code> فقط، يعني الملف اللي أنشأه هو بس.</div></div><div class="g-faq-item"><div class="g-faq-q">إيه اللي بيحصل لو انقطع الانترنت؟</div><div class="g-faq-a">النظام بيكمل شغلك عادي وبياناتك بتتحفظ محليًا، والمزامنة بتتم تلقائيًا لما النت يرجع.</div></div><div class="g-faq-item"><div class="g-faq-q">النافذة مش بتظهر لما أضغط زرار الربط</div><div class="g-faq-a">المتصفح غالبًا بيمنع النوافذ المنبثقة. اسمح لـ MoneyMap بفتح النوافذ المنبثقة من إعدادات المتصفح وحاول تاني.</div></div></div><div class="g-section-title">🔒 الخصوصية</div><p class="g-p">MoneyMap بيشتغل بالكامل على جهازك. بياناتك المالية بتتسجل في متصفحك، ولو فعّلت مزامنة Drive بتتسجل كمان في ملف واحد داخل Google Drive الخاص بيك. لا يوجد سيرفر تابع لصاحب النظام يستقبل بياناتك أو يخزنها، وصاحب النظام لا يستطيع الوصول إليها. تقدر في أي وقت تقطع اتصال Drive من داخل النظام، أو تمسح بياناتك من جهازك وDrive بتاعك بنفسك. للتواصل: <a href="mailto:hosam.elzomor@gmail.com">hosam.elzomor@gmail.com</a></p>
-<div class="g-section-title">🛡️ الأمان والخصوصية</div><p class="g-p">بياناتك المالية بتتسجل على جهازك في المتصفح، ولو فعّلت المزامنة بتتسجل كمان في ملف واحد داخل Google Drive بتاعك انت. مفيش سيرفر تابع لصاحب النظام بيستقبل بياناتك أو يخزنها، وصاحب النظام ما يقدرش يوصلها.</p><div class="g-card"><div class="g-card-body">🚫 <strong>مفيش تتبع ولا تحليلات:</strong> النظام ما بيستخدمش أدوات تتبع أو إعلانات أو تحليلات استخدام. الاستثناء الوحيد عدّاد مجهول تمامًا بيعد بس عدد مرات بدء التجربة المجانية وعدد مرات تفعيل Pro (نوع الحدث والتاريخ فقط)، من غير إيميل أو اسم أو جهاز أو أي معرّف أو بيانات مالية، عشان صاحب النظام يعرف كام واحد جرّب.<br>🌐 <strong>اتصالات خارجية محدودة:</strong> أسعار الدهب والفضة والصرف والخطوط وGoogle لتسجيل الدخول والمزامنة بس، وكلها من غير أي بيانات مالية من عندك.<br>🔑 <strong>صلاحية Drive الأضيق:</strong> النظام بيطلب صلاحية <code>drive.file</code> فقط، يعني يقدر يشوف ويعدّل الملف اللي أنشأه هو بس، مش أي ملفات تانية في Drive بتاعك. وتقدر تقطع الاتصال وإلغاء الصلاحية من داخل النظام في أي وقت.<br>🔒 <strong>القفل شاشة خصوصية، مش تشفير:</strong> الرقم السري والبصمة بيمنعوا فتح الواجهة على الجهاز، لكنهم ما بيشفّروش البيانات نفسها. الرقم الجديد من ٦ لـ١٢ رقم وبيتخزن بصورة مشفرة الاتجاه (PBKDF2 مع ملح عشوائي)، والمحاولات الغلط المتكررة بتقفل مؤقتًا. لو حد وصل لجهازك وملفات المتصفح يقدر يوصل للبيانات، فحافظ على قفل جهازك نفسه.<br>📥 <strong>استيراد النسخ الاحتياطية:</strong> أي نسخة مستوردة أو جاية من Drive أو لقطة محلية بتتفحص بنيتها وحجمها قبل ما تتحفظ، والنسخة غير الصالحة بتترفض من غير ما تمس بياناتك الحالية. ملف النسخة الاحتياطية نفسه فيه كل بياناتك، فاحفظه في مكان آمن وما تبعتوش لحد.</div></div>
+<div class="g-section-title">🛡️ الأمان والخصوصية</div><p class="g-p">بياناتك المالية بتتسجل على جهازك في المتصفح، ولو فعّلت المزامنة بتتسجل كمان في ملف واحد داخل Google Drive بتاعك انت. مفيش سيرفر تابع لصاحب النظام بيستقبل بياناتك أو يخزنها، وصاحب النظام ما يقدرش يوصلها.</p><div class="g-card"><div class="g-card-body">🚫 <strong>مفيش تتبع ولا تحليلات:</strong> النظام ما بيستخدمش أدوات تتبع أو إعلانات أو تحليلات استخدام. الاستثناء الوحيد تحليلات استخدام مجهولة مجمعة: مرات فتح النظام (جديد/راجع)، خطوات البداية (إكمال الإعداد، أول معاملة، بدء التجربة، تفعيل Pro)، المميزات المستخدمة، آخر صفحة قبل الخروج، ونوع الجهاز والمتصفح والدولة بشكل تقريبي من المنطقة الزمنية. بيتبعت معاها بصمة مشفرة (هاش) لمعرّف عشوائي متخزن على جهازك عشان نعد الأجهزة الفريدة من غير ما نعرف انت مين. مفيش إيميل أو اسم أو عنوان IP أو أي بيانات مالية بتتبعت أو تتخزن في التحليلات دي.<br>🌐 <strong>اتصالات خارجية محدودة:</strong> أسعار الدهب والفضة والصرف والخطوط وGoogle لتسجيل الدخول والمزامنة بس، وكلها من غير أي بيانات مالية من عندك.<br>🔑 <strong>صلاحية Drive الأضيق:</strong> النظام بيطلب صلاحية <code>drive.file</code> فقط، يعني يقدر يشوف ويعدّل الملف اللي أنشأه هو بس، مش أي ملفات تانية في Drive بتاعك. وتقدر تقطع الاتصال وإلغاء الصلاحية من داخل النظام في أي وقت.<br>🔒 <strong>القفل شاشة خصوصية، مش تشفير:</strong> الرقم السري والبصمة بيمنعوا فتح الواجهة على الجهاز، لكنهم ما بيشفّروش البيانات نفسها. الرقم الجديد من ٦ لـ١٢ رقم وبيتخزن بصورة مشفرة الاتجاه (PBKDF2 مع ملح عشوائي)، والمحاولات الغلط المتكررة بتقفل مؤقتًا. لو حد وصل لجهازك وملفات المتصفح يقدر يوصل للبيانات، فحافظ على قفل جهازك نفسه.<br>📥 <strong>استيراد النسخ الاحتياطية:</strong> أي نسخة مستوردة أو جاية من Drive أو لقطة محلية بتتفحص بنيتها وحجمها قبل ما تتحفظ، والنسخة غير الصالحة بتترفض من غير ما تمس بياناتك الحالية. ملف النسخة الاحتياطية نفسه فيه كل بياناتك، فاحفظه في مكان آمن وما تبعتوش لحد.</div></div>
 <div class="g-section-title">⭐ MoneyMap Pro</div><p class="g-p">النسخة المجانية فيها الأساسيات: الحسابات والمعاملات والميزانيات والالتزامات والتقارير الأساسية والمزامنة مع Google Drive. مزايا Pro هي: الدهب والفضة والألماظ والزكاة، الدخل المفروض، المتكرر، الأهداف، التقسيم، التعديل الجماعي، القفل بالبصمة والرقم السري، وتصدير CSV.</p><div class="g-card"><div class="g-card-body">💳 <strong>السعر:</strong> لمعرفة السعر والتفعيل كلمنا رسائل الصفحة facebook.com/moneymap.app.eg، من غير اشتراك شهري.<br>📲 <strong>التفعيل:</strong> كلمنا رسائل الصفحة الأول لمعرفة السعر وتفاصيل الدفع، وبعد التحويل ابعت سكرين شوت وهيوصلك كود التفعيل.<br>🔑 <strong>التفعيل:</strong> هيوصلك كود مربوط بإيميلك، دخّل الإيميل والكود في شاشة الترقية. الكود يشتغل على أجهزتك بنفس الإيميل. الصق الكود زي ما وصلك بالظبط (الأكواد الجديدة متقسمة بنقط، والقديمة بشرطات، والمسافات والسطور الجديدة مقبولة) وما تحذفش أي علامة منه. وبعد التفعيل الناجح بيوصلك إيميل تأكيد على نفس الإيميل؛ طلب التأكيد بيبعت إيميلك ولغة الواجهة وحالة التفعيل بس لغرض إرسال التأكيد، ومش بيبعت الكود ولا أي بيانات مالية.<br>🎁 <strong>تجربة مجانية:</strong> من شاشة الترقية دوس «جرّب Pro مجانًا 14 يوم» مرة واحدة من غير دفع ولا كارت، وهيوصلك تذكير قبل ما تخلص. أثناء التجربة هيظهر شريط تحت بيقولك فاضل كام يوم وفيه زرار «فعّل Pro»، وهنفكرك قبل الانتهاء بـ٣ أيام ويوم. وبعد التجربة مزايا Pro بتبقى للقراءة فقط وبياناتك ظاهرة، ولمعرفة السعر والتفعيل كلمنا رسائل الصفحة، وبعد الدفع استلم الكود وأدخل الإيميل والكود في شاشة الترقية.<br>⛔ <strong>الأكواد المسربة:</strong> أي كود يتسرب أو يتنشر ممكن يتوقف، وساعتها هيظهر تنبيه للتواصل مع الدعم لإصدار بديل لصاحبه. من غير نت النظام بيكمل شغله عادي.<br>👀 <strong>بياناتك مش محبوسة:</strong> أي بيانات موجودة في مزايا Pro تفضل ظاهرة للقراءة دايمًا، والتفعيل بيفتح الإضافة والتعديل بس.</div></div>
           </div>
         </div>
@@ -6456,13 +6542,11 @@ function openModal(kind, ctx={}){
       <form id="form-reconcile-all">
         ${accounts.map(a=>{
           const computed = accountBalance(a);
-          return `<div class="field-row" style="align-items:flex-end;">
-            <div class="field" style="flex:1.4;margin-bottom:14px;">
-              <label>${esc(a.name)} <span style="color:var(--text-faint);">(${tt('النظام','system')}: ${esc(a.currency)} ${fmtMoney(computed)})</span></label>
+          return `<div class="rec-row">
+            <div class="field">
+              <label>${esc(a.name)} <span class="rec-sys">${tt('النظام','system')}: ${esc(a.currency)} ${fmtMoney(computed)}</span></label>
               <input type="number" step="0.01" name="actual_${esc(a.id)}" data-recall-actual="${esc(a.id)}" data-recall-computed="${computed}" data-recall-currency="${esc(a.currency)}" placeholder="${tt('الفعلي','actual')} ${esc(a.currency)}">
-            </div>
-            <div class="field" style="margin-bottom:14px;">
-              <div class="num" data-recall-diff="${esc(a.id)}" style="text-align:right;color:var(--text-faint);padding-bottom:9px;">—</div>
+              <div class="num rec-diff" data-recall-diff="${esc(a.id)}"></div>
             </div>
           </div>`;
         }).join('')}
@@ -7214,11 +7298,11 @@ function openModal(kind, ctx={}){
       inputs.forEach(inp=>{
         const accId = inp.dataset.recallActual;
         const diffEl = backdrop.querySelector(`[data-recall-diff="${accId}"]`);
-        if(inp.value === ''){ diffEl.textContent = '—'; diffEl.style.color = 'var(--text-faint)'; return; }
+        if(inp.value === ''){ diffEl.textContent = ''; diffEl.style.color = 'var(--text-faint)'; return; }
         const computed = Number(inp.dataset.recallComputed);
         const currency = inp.dataset.recallCurrency;
         const diff = Number(inp.value) - computed;
-        diffEl.textContent = (diff>=0?'+':'') + fmtMoney(diff);
+        diffEl.textContent = tt('الفرق','Difference') + ': ' + (diff>=0?'+':'') + fmtMoney(diff) + ' ' + currency;
         diffEl.style.color = Math.abs(diff) < 0.01 ? 'var(--positive)' : (diff>0 ? 'var(--positive)' : 'var(--negative)');
         total += toEGP(diff, currency);
       });
@@ -10898,7 +10982,7 @@ function showLock(){
    (bioEnabled?'<div class="f16-row" style="justify-content:center;margin-top:6px"><button type="button" class="btn" id="f16-bio2" onclick="window.__mmLockBio&&window.__mmLockBio()">👆 '+T('الفتح بالبصمة','Unlock with fingerprint')+'</button></div>':'')+
    '</div>'+
    '<p id="f16-lock-msg" aria-live="polite"></p>'+
-   '<p style="font-size:11px;opacity:.55">v91</p></div>';
+   '<p style="font-size:11px;opacity:.55">v92</p></div>';
   document.body.appendChild(el);
   var pin='',bioInFlight=false,bioAbort=null,bioWatchdog=null;
   function msgEl(){return document.getElementById('f16-lock-msg');}
@@ -12808,9 +12892,10 @@ window.MMPro={isPro:function(){return refreshPro();},verifyCode:verifyCode,norma
 </script>
 
 <script>
-/* Owner dashboard v70: only for the owner's activated email + read key. */
+/* Owner dashboard v92: only for the owner's activated email + read key.
+   Anonymous analytics only: opens, funnel, features, coarse dims, exits. */
 (function(){
-var OWNER='hosam.elzomor@gmail.com', EP='https://script.google.com/macros/s/AKfycbwzq813Lcczrgg8CNtWNLQamKuJ8SwdmpATp6stpGaEWQkdURaLiJLeLgNC4gGEi_Te/exec', LS='mm_owner_read_key';
+var OWNER='hosam.elzomor@gmail.com', EP='https://script.google.com/macros/s/AKfycbwzq813Lcczrgg8CNtWNLQamKuJ8SwdmpATp6stpGaEWQkdURaLiJLeLgNC4gGEi_Te/exec', LS='mm_owner_read_key', range=14, lastData=null, lastKey='';
 function isOwner(){ try{ if(typeof paidPro!=='undefined'&&paidPro&&typeof proEmail!=='undefined'&&String(proEmail).trim().toLowerCase()===OWNER)return true; var sv=JSON.parse(localStorage.getItem('moneymap_pro')||'null'); return !!(sv&&sv.email&&String(sv.email).trim().toLowerCase()===OWNER); }catch(e){ return false; } }
 function tt(ar,en){ return (typeof LANG!=='undefined'&&LANG==='ar')?ar:en; }
 function esc(v){ return String(v==null?'':v).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -12830,10 +12915,10 @@ function closeOwner(){ var m=document.getElementById('mm-owner-modal'); if(m)m.r
 function openOwner(){
   if(!isOwner())return; closeOwner();
   var m=document.createElement('div'); m.id='mm-owner-modal';
-  m.style.cssText='position:fixed;inset:0;z-index:10050;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px';
-  m.innerHTML='<div style="background:var(--surface,#141a26);color:var(--text,#fff);border-radius:16px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:20px">'
-    +'<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">'+tt('👑 داشبورد المالك','👑 Owner dashboard')+'</h3>'
-    +'<button type="button" id="mm-owner-close" class="btn sm">✕</button></div>'
+  m.style.cssText='position:fixed;inset:0;z-index:10050;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:12px';
+  m.innerHTML='<div style="background:var(--surface,#141a26);color:var(--text,#fff);border:1px solid var(--border,#333);border-radius:16px;max-width:560px;width:100%;max-height:92dvh;overflow:auto;padding:18px 16px">'
+    +'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">'+tt('👑 داشبورد المالك','👑 Owner dashboard')+'</h3>'
+    +'<button type="button" id="mm-owner-close" class="btn sm" style="min-width:44px">✕</button></div>'
     +'<div id="mm-owner-body" style="margin-top:14px"></div>'
     +'<div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">'
     +'<a class="btn sm" target="_blank" rel="noopener" href="https://www.facebook.com/moneymap.app.eg">📘 '+tt('صفحة فيسبوك','Facebook Page')+'</a>'
@@ -12849,36 +12934,111 @@ function askKey(msg){
   var body=document.getElementById('mm-owner-body'); if(!body)return;
   body.innerHTML=(msg?'<p style="color:var(--negative,#f66)">'+esc(msg)+'</p>':'')
     +'<p>'+tt('اكتب مفتاح القراءة مرة واحدة، هيتخزن على جهازك بس.','Enter the read key once; it is stored only on this device.')+'</p>'
-    +'<input id="mm-owner-key" type="password" dir="ltr" autocomplete="off" style="width:100%;min-height:44px;margin:8px 0">'
+    +'<input id="mm-owner-key" type="password" dir="ltr" autocomplete="off" style="width:100%;min-height:44px;margin:8px 0;box-sizing:border-box">'
     +'<button type="button" class="btn sm" id="mm-owner-go" style="width:100%;min-height:46px;font-weight:800">'+tt('افتح الداشبورد','Open dashboard')+'</button>';
   body.querySelector('#mm-owner-go').addEventListener('click',function(){
     var k=body.querySelector('#mm-owner-key').value.trim();
     if(k)load(k,true);
   });
 }
+function cairoDay(offset){
+  var d=new Date(Date.now()+(offset||0)*86400000);
+  return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+}
+function card(v,label){ return '<div style="flex:1 1 30%;min-width:92px;text-align:center;padding:12px 8px;border:1px solid var(--border,#333);border-radius:12px;background:var(--surface-2,#1a2130)"><div style="font-size:24px;font-weight:900">'+esc(v)+'</div><div style="font-size:11.5px;color:var(--text-muted,#aaa)">'+esc(label)+'</div></div>'; }
+function pct(a,b){ return b>0?Math.round(a/b*1000)/10+'%':'—'; }
+function bars(title,obj,prefix){
+  var rows=Object.keys(obj||{}).filter(function(k){return k.indexOf(prefix)===0;})
+    .map(function(k){return [k.slice(prefix.length),Number(obj[k])||0];})
+    .sort(function(a,b){return b[1]-a[1];}).slice(0,10);
+  if(!rows.length)return '';
+  var max=Math.max.apply(null,rows.map(function(r){return r[1];}))||1;
+  return '<h4 style="margin:18px 0 8px">'+esc(title)+'</h4>'+rows.map(function(r){
+    return '<div style="display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12px">'
+      +'<span style="flex:0 0 38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(r[0])+'</span>'
+      +'<span style="flex:1;height:10px;border-radius:5px;background:var(--surface-3,#242c3d);overflow:hidden"><span style="display:block;height:100%;width:'+Math.round(r[1]/max*100)+'%;background:var(--accent,#2fbf9b)"></span></span>'
+      +'<strong>'+esc(r[1])+'</strong></div>'; }).join('');
+}
+function chart(d){
+  var days=[]; for(var i=range-1;i>=0;i--)days.push(cairoDay(-i));
+  var series=[['open','#5aa9e6',tt('فتح','Opens')],['trial_start','#f2c14e',tt('تجربة','Trials')],['activation','#2fbf9b',tt('تفعيل','Activations')]];
+  var max=1; days.forEach(function(day){ series.forEach(function(s){ max=Math.max(max,Number((d.by_day[day]||{})[s[0]])||0); }); });
+  var W=520,H=170,P=24,bw=(W-P*2)/days.length;
+  var svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img">';
+  days.forEach(function(day,di){
+    series.forEach(function(s,si){
+      var v=Number((d.by_day[day]||{})[s[0]])||0, h=v/max*(H-50);
+      var x=P+di*bw+si*(bw/3)+1;
+      svg+='<rect x="'+x.toFixed(1)+'" y="'+(H-28-h).toFixed(1)+'" width="'+Math.max(2,bw/3-2).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="2" fill="'+s[1]+'"><title>'+day+' '+s[2]+': '+v+'</title></rect>';
+    });
+    if(di%Math.ceil(range/7)===0)svg+='<text x="'+(P+di*bw+bw/2)+'" y="'+(H-8)+'" font-size="9" fill="currentColor" opacity=".6" text-anchor="middle">'+day.slice(5)+'</text>';
+  });
+  svg+='</svg>';
+  var legend=series.map(function(s){return '<span style="margin-inline-end:12px"><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:'+s[1]+'"></span> '+esc(s[2])+'</span>';}).join('');
+  return '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:18px">'
+    +'<h4 style="margin:0">'+tt('آخر ','Last ')+range+tt(' يوم',' days')+'</h4>'
+    +'<span><button type="button" class="btn sm" data-mm-range="14" style="min-height:36px">14</button> '
+    +'<button type="button" class="btn sm" data-mm-range="30" style="min-height:36px">30</button></span></div>'
+    +'<div style="font-size:12px;margin:8px 0">'+legend+'</div>'+svg;
+}
+function sumDays(d,offsets,event){
+  return offsets.reduce(function(a,o){ return a+(Number((d.by_day[cairoDay(o)]||{})[event])||0); },0);
+}
+function render(d){
+  var body=document.getElementById('mm-owner-body'); if(!body)return;
+  var t=d.totals||{}; t.trial_start=t.trial_start!=null?t.trial_start:d.trial_start; t.activation=t.activation!=null?t.activation:d.activation;
+  var week=[0,-1,-2,-3,-4,-5,-6];
+  var funnel=[['open_new',tt('أجهزة جديدة','New devices')],['setup_done',tt('خلصوا الإعداد','Setup done')],
+    ['first_tx',tt('أول معاملة','First transaction')],['trial_start',tt('بدأوا التجربة','Trial starts')],
+    ['activation',tt('فعّلوا Pro','Pro activations')]];
+  var fmax=Math.max(1,Number(t.open_new)||0);
+  var funnelHtml='<h4 style="margin:18px 0 8px">'+tt('قمع التحويل','Funnel')+'</h4>'+funnel.map(function(s){
+    var v=Number(t[s[0]])||0;
+    return '<div style="display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12px">'
+      +'<span style="flex:0 0 38%">'+esc(s[1])+'</span>'
+      +'<span style="flex:1;height:12px;border-radius:6px;background:var(--surface-3,#242c3d);overflow:hidden"><span style="display:block;height:100%;width:'+Math.min(100,Math.round(v/fmax*100))+'%;background:var(--accent,#2fbf9b)"></span></span>'
+      +'<strong>'+esc(v)+'</strong><span style="color:var(--text-muted,#aaa)">'+pct(v,Number(t.open_new)||0)+'</span></div>'; }).join('');
+  var dims=d.dims||{};
+  body.innerHTML=
+    '<div style="display:flex;gap:8px;flex-wrap:wrap">'
+    +card(t.open||0,tt('مرات الفتح','Opens'))+card(t.open_new||0,tt('جديد','New'))+card(t.open_returning||0,tt('راجع','Returning'))
+    +card(d.uniques_total||0,tt('أجهزة فريدة','Unique devices'))+card(t.trial_start||0,tt('بدأوا التجربة','Trial starts'))
+    +card(t.activation||0,tt('فعّلوا Pro','Pro activations'))+'</div>'
+    +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">'
+    +card(pct(Number(t.activation)||0,Number(t.trial_start)||0),tt('تحويل تجربة ← تفعيل','Trial → activation'))
+    +card(pct(Number(t.trial_start)||0,Number(t.open)||0),tt('تحويل فتح ← تجربة','Open → trial'))
+    +card(pct(Number(t.activation)||0,Number(t.open_new)||0),tt('تحويل جديد ← تفعيل','New → activation'))+'</div>'
+    +'<h4 style="margin:18px 0 8px">'+tt('النهاردة / امبارح / آخر 7 أيام','Today / yesterday / last 7 days')+'</h4>'
+    +'<table style="width:100%;text-align:center;font-size:12.5px;border-collapse:collapse"><thead><tr><th></th><th>'+tt('النهاردة','Today')+'</th><th>'+tt('امبارح','Yesterday')+'</th><th>'+tt('7 أيام','7 days')+'</th></tr></thead><tbody>'
+    +[['open',tt('فتح','Opens')],['open_new',tt('جديد','New')],['trial_start',tt('تجربة','Trials')],['activation',tt('تفعيل','Activations')]].map(function(r){
+      return '<tr><td style="text-align:start;padding:5px">'+esc(r[1])+'</td><td>'+sumDays(d,[0],r[0])+'</td><td>'+sumDays(d,[-1],r[0])+'</td><td>'+sumDays(d,week,r[0])+'</td></tr>'; }).join('')
+    +'</tbody></table>'
+    +chart(d)+funnelHtml
+    +bars(tt('استخدام المميزات','Feature usage'),t,'feature_')
+    +bars(tt('آخر صفحة قبل الخروج','Exit page'),t,'exit_')
+    +bars(tt('الجهاز','Device'),dims,'device_')
+    +bars(tt('المتصفح','Browser'),dims,'browser_')
+    +bars(tt('الدولة (تقريبي)','Country (coarse)'),dims,'country_')
+    +'<p style="font-size:11.5px;color:var(--text-muted,#aaa);margin-top:16px">'+tt('بيانات مجهولة مجمعة بس: مفيش إيميلات ولا بيانات مالية ولا IP.','Anonymous aggregates only: no emails, financial data, or IPs.')+'</p>'
+    +'<button type="button" class="btn sm" id="mm-owner-refresh" style="width:100%;min-height:44px;margin-top:10px">↻ '+tt('تحديث','Refresh')+'</button>'
+    +'<button type="button" class="btn sm" id="mm-owner-forget" style="width:100%;min-height:44px;margin-top:8px">'+tt('امسح المفتاح من الجهاز','Remove key from device')+'</button>';
+  body.querySelectorAll('[data-mm-range]').forEach(function(b){ b.addEventListener('click',function(){ range=Number(b.dataset.mmRange); render(lastData); }); });
+  body.querySelector('#mm-owner-refresh').addEventListener('click',function(){load(lastKey);});
+  body.querySelector('#mm-owner-forget').addEventListener('click',function(){
+    try{ localStorage.removeItem(LS); }catch(e){} askKey('');
+  });
+}
 function load(key,saveOnOk){
   var body=document.getElementById('mm-owner-body'); if(!body)return;
+  lastKey=key;
   body.innerHTML='<p>'+tt('جاري التحميل…','Loading…')+'</p>';
   fetch(EP+'?key='+encodeURIComponent(key)).then(function(r){return r.json();}).then(function(d){
     if(!d||typeof d.trial_start==='undefined'){ askKey(tt('المفتاح غلط، جرّب تاني.','Wrong key, try again.')); return; }
     if(saveOnOk){ try{ localStorage.setItem(LS,key); }catch(e){} }
-    var days=Object.keys(d.by_day||{}).sort().reverse();
-    var rows=days.map(function(day){ var v=d.by_day[day]||{};
-      return '<tr><td dir="ltr">'+esc(day)+'</td><td>'+esc(v.trial_start||0)+'</td><td>'+esc(v.activation||0)+'</td></tr>'; }).join('');
-    body.innerHTML='<div style="display:flex;gap:10px">'
-      +'<div style="flex:1;text-align:center;padding:14px;border:1px solid var(--border,#333);border-radius:12px"><div style="font-size:30px;font-weight:900">'+esc(d.trial_start||0)+'</div><div>'+tt('بدأوا التجربة','Trial starts')+'</div></div>'
-      +'<div style="flex:1;text-align:center;padding:14px;border:1px solid var(--border,#333);border-radius:12px"><div style="font-size:30px;font-weight:900">'+esc(d.activation||0)+'</div><div>'+tt('فعّلوا Pro','Pro activations')+'</div></div></div>'
-      +(rows?'<table style="width:100%;margin-top:14px;text-align:center"><thead><tr><th>'+tt('اليوم','Day')+'</th><th>'+tt('تجربة','Trials')+'</th><th>'+tt('تفعيل','Activations')+'</th></tr></thead><tbody>'+rows+'</tbody></table>'
-             :'<p style="margin-top:12px">'+tt('لسه مفيش بيانات يومية.','No daily data yet.')+'</p>')
-      +'<button type="button" class="btn sm" id="mm-owner-refresh" style="width:100%;min-height:44px;margin-top:14px">↻ '+tt('تحديث','Refresh')+'</button>'
-      +'<button type="button" class="btn sm" id="mm-owner-forget" style="width:100%;min-height:44px;margin-top:8px">'+tt('امسح المفتاح من الجهاز','Remove key from device')+'</button>';
-    body.querySelector('#mm-owner-refresh').addEventListener('click',function(){load(key);});
-    body.querySelector('#mm-owner-forget').addEventListener('click',function(){
-      try{ localStorage.removeItem(LS); }catch(e){} askKey('');
-    });
+    d.by_day=d.by_day||{}; lastData=d; render(d);
   }).catch(function(){ askKey(tt('ما قدرناش نوصل للعدّاد، اتأكد من النت وجرّب تاني.','Could not reach the counter; check connection and retry.')); });
 }
-window.__mmOwner={isOwner:isOwner,ensureBtn:ensureBtn,openOwner:openOwner};
+window.__mmOwner={isOwner:isOwner,ensureBtn:ensureBtn,openOwner:openOwner,render:render};
 setInterval(ensureBtn,1000); ensureBtn(); setTimeout(ensureBtn,300); setTimeout(ensureBtn,1200);
 document.addEventListener('click',function(e){ if(e.target&&e.target.closest&&e.target.closest('#btn-settings')){ setTimeout(ensureBtn,0); setTimeout(ensureBtn,150); } },true);
 })();
@@ -13448,6 +13608,115 @@ if(typeof document!=='undefined'){
   setTimeout(tagCards91,450); setInterval(tagCards91,1500);
 }
 if(typeof window!=='undefined')window.MM91={breakdown:breakdown91,breakdownKind:breakdownKind91,open:openKind91};
+})();
+
+</script>
+
+<script>
+/* design-v92 guide note */
+try{
+  if(typeof GUIDE_CONTENT!=='undefined'&&GUIDE_CONTENT.overview.ar['guide-ov-rest'].indexOf('design-v92')<0){
+    var gAr92='<p class="g-p"><!--design-v92-->في <strong>مطابقة الأرصدة الفعلية</strong> كل حساب في كارت لوحده: اسم الحساب ورصيد النظام فوق، وخانة الرصيد الفعلي بعرض الكارت، وأول ما تكتب الرقم يظهر تحتها <strong>الفرق</strong> بين الفعلي والنظام. سيب أي حساب فاضي عشان تتخطاه.</p>';
+    var gEn92='<p class="g-p"><!--design-v92-->In <strong>Reconcile with real balances</strong> each account sits in its own card: account name and system balance on top, the actual-balance field full width, and the <strong>difference</strong> appears under it as soon as you type. Leave an account blank to skip it.</p>';
+    GUIDE_CONTENT.overview.ar['guide-ov-rest']+=gAr92;
+    GUIDE_CONTENT.overview.en['guide-ov-rest']+=gEn92;
+    var host92=document.getElementById('guide-ov-rest');
+    if(host92&&host92.innerHTML.indexOf('design-v92')<0)host92.innerHTML+=((typeof LANG!=='undefined'&&LANG==='en')?gEn92:gAr92);
+  }
+}catch(e){}
+</script>
+<script>
+/* analytics-v92: anonymous usage analytics.
+   Sends ONLY: event name, coarse device/browser/country, and a SHA-256 hash
+   of a random on-device id. No email, name, IP, or financial data, ever. */
+(function(){
+'use strict';
+var EP='https://script.google.com/macros/s/AKfycbwzq813Lcczrgg8CNtWNLQamKuJ8SwdmpATp6stpGaEWQkdURaLiJLeLgNC4gGEi_Te/exec', KEY='hB6Zs7LdGYL0OmTWjl6FK1Ou1EV1YwYe';
+var LS_ID='mm_anon_id', LS_FLAGS='mm_anon_flags', SS_OPEN='mm_anon_open';
+var queue=[], timer=null, lastView='dashboard', exitSent=false;
+function ls(k,v){ try{ if(v===undefined)return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
+function flags(){ try{ return JSON.parse(ls(LS_FLAGS)||'{}'); }catch(e){ return {}; } }
+function setFlag(k){ var f=flags(); f[k]=1; ls(LS_FLAGS,JSON.stringify(f)); }
+var isNewDevice=!ls(LS_ID);
+if(isNewDevice){ var rid=''; try{ rid=crypto.randomUUID(); }catch(e){ rid='r'+Date.now()+'-'+Math.random().toString(36).slice(2); } ls(LS_ID,rid); }
+var hashPromise=(async function(){
+  try{ var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('moneymap-anon:'+ls(LS_ID)));
+    return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+  }catch(e){ return ''; }
+})();
+function device(){ var w=Math.min(screen.width||innerWidth,innerWidth||9999);
+  if(/iPad|Tablet/i.test(navigator.userAgent)||(w>=768&&w<1024&&'ontouchstart' in window))return 'tablet';
+  return w<768?'mobile':'desktop'; }
+function browser(){ var u=navigator.userAgent;
+  if(/Edg\//.test(u))return 'edge'; if(/SamsungBrowser/.test(u))return 'samsung';
+  if(/Firefox\//.test(u))return 'firefox'; if(/Chrome\//.test(u))return 'chrome';
+  if(/Safari\//.test(u))return 'safari'; return 'other'; }
+function country(){ var tz=''; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''; }catch(e){}
+  var map={'Africa/Cairo':'EG','Asia/Riyadh':'SA','Asia/Dubai':'AE','Asia/Kuwait':'KW','Asia/Qatar':'QA',
+    'Asia/Bahrain':'BH','Asia/Muscat':'OM','Asia/Amman':'JO','Asia/Beirut':'LB','Asia/Baghdad':'IQ',
+    'Africa/Casablanca':'MA','Africa/Algiers':'DZ','Africa/Tunis':'TN','Africa/Tripoli':'LY',
+    'Africa/Khartoum':'SD','Asia/Hebron':'PS','Asia/Gaza':'PS','Asia/Aden':'YE','Asia/Damascus':'SY'};
+  return map[tz]||'other'; }
+var DIMS={device:device(),browser:browser(),country:country()};
+async function payload(events){ return JSON.stringify({key:KEY,hash:await hashPromise,dims:DIMS,events:events}); }
+async function flush(beacon){
+  if(!queue.length)return; var events=queue.splice(0,25);
+  try{ var body=await payload(events);
+    if(beacon&&navigator.sendBeacon){ navigator.sendBeacon(EP,new Blob([body],{type:'text/plain;charset=UTF-8'})); }
+    else fetch(EP,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:body}).catch(function(){});
+  }catch(e){}
+}
+function track(event){
+  if(!/^[a-z_]{2,40}$/.test(event))return;
+  queue.push(event);
+  if(queue.length>=10){ flush(false); return; }
+  clearTimeout(timer); timer=setTimeout(function(){flush(false);},3000);
+}
+var seenFeature={};
+function feature(name){ if(seenFeature[name])return; seenFeature[name]=1; track('feature_'+name); }
+/* open: once per session, new vs returning device */
+try{
+  if(!sessionStorage.getItem(SS_OPEN)){
+    sessionStorage.setItem(SS_OPEN,'1');
+    track('open'); track(isNewDevice?'open_new':'open_returning');
+  }
+}catch(e){ track('open'); }
+/* funnel baseline: existing users are marked silently, never counted */
+function funnelCheck(){
+  try{
+    var f=flags(), db=(typeof DB!=='undefined')?DB:null; if(!db)return;
+    var hasTx=db.transactions&&db.transactions.length>0;
+    var setupDone=!!(db.settings&&db.settings.setupDoneAt);
+    if(!f.baseline){ setFlag('baseline');
+      if(setupDone)setFlag('setup_done');
+      if(hasTx)setFlag('first_tx');
+      return; }
+    if(setupDone&&!flags().setup_done){ setFlag('setup_done'); track('setup_done'); }
+    if(hasTx&&!flags().first_tx){ setFlag('first_tx'); track('first_tx'); }
+  }catch(e){}
+}
+setTimeout(funnelCheck,1500); setInterval(funnelCheck,8000);
+/* page / feature usage */
+function wrapShowView(){
+  if(typeof showView!=='function'||showView.__mm92)return false;
+  var orig=showView;
+  window.showView=function(name){ lastView=name; feature(name); return orig.apply(this,arguments); };
+  window.showView.__mm92=true; return true;
+}
+if(!wrapShowView()){ var iv=setInterval(function(){ if(wrapShowView())clearInterval(iv); },500); setTimeout(function(){clearInterval(iv);},10000); }
+document.addEventListener('click',function(e){
+  var t=e.target; if(!t||!t.closest)return;
+  var m=t.closest('[data-open-modal]');
+  if(m)feature('modal_'+String(m.dataset.openModal).replace(/-/g,'_'));
+  if(t.closest('#mm-voice-btn')||/voice/.test((t.closest('button')||{}).id||''))feature('voice');
+  if(t.closest('#mm-ask-btn'))feature('assistant');
+  if(t.closest('[data-recall-actual]'))feature('reconcile');
+},true);
+/* exit page: last view, once per session */
+function exit(){ if(exitSent)return; exitSent=true; track('exit_'+lastView); flush(true); }
+document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden')exit(); });
+window.addEventListener('pagehide',exit);
+window.__mmAnalytics={track:track,flush:flush,dims:DIMS};
 })();
 
 </script>
