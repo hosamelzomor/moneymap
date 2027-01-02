@@ -10991,7 +10991,7 @@ function showLock(){
    (bioEnabled?'<div class="f16-row" style="justify-content:center;margin-top:6px"><button type="button" class="btn" id="f16-bio2" onclick="window.__mmLockBio&&window.__mmLockBio()">👆 '+T('الفتح بالبصمة','Unlock with fingerprint')+'</button></div>':'')+
    '</div>'+
    '<p id="f16-lock-msg" aria-live="polite"></p>'+
-   '<p style="font-size:11px;opacity:.55">v94</p></div>';
+   '<p style="font-size:11px;opacity:.55">v95</p></div>';
   document.body.appendChild(el);
   var pin='',bioInFlight=false,bioAbort=null,bioWatchdog=null;
   function msgEl(){return document.getElementById('f16-lock-msg');}
@@ -13305,8 +13305,33 @@ function bar90(pct){
   return '<div style="height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden;flex:1;min-width:80px">'
     +'<div style="height:100%;width:'+w+'%;background:'+col+'"></div></div>';
 }
+var incomeDraft90=null;
+function parseIncome90(v){
+  var s=String(v==null?'':v).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);})
+    .replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);})
+    .replace(/[,،\s]/g,'');
+  return Math.abs(Number(s)||0);
+}
+function saveIncome90(inputEl){
+  var v=parseIncome90(inputEl&&inputEl.value);
+  if(!v){if(typeof toast==='function')toast(T('اكتب دخلك الشهري الثابت','Enter your fixed monthly income'));return;}
+  DB.settings=DB.settings||{};DB.settings.planMonthlyIncome=v;incomeDraft90=null;
+  if(typeof saveDB==='function')saveDB();
+  if(typeof toast==='function')toast(T('اتحفظ دخلك الشهري الثابت','Fixed monthly income saved'));
+  if(typeof renderAll==='function')renderAll();
+}
+function bindIncome90(panelEl,inputId,saveId){
+  if(!panelEl)return;
+  var inp=panelEl.querySelector('#'+inputId), btn=panelEl.querySelector('#'+saveId);
+  if(inp)inp.addEventListener('input',function(){incomeDraft90=inp.value;});
+  if(btn)btn.addEventListener('click',function(){saveIncome90(inp);});
+}
 function render90(){
   if(typeof DB==='undefined'||typeof document==='undefined')return;
+  /* fix-v95: never rebuild panels under the user's fingers while typing */
+  var ae95=document.activeElement;
+  if(ae95&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae95.tagName)&&ae95.closest&&
+     ae95.closest('#mm-plan90,#mm-income95,#mm-subcal90'))return;
   /* mic: dashboard next to + معاملة جديدة, transactions topbar, inside modal */
   var dashBtn=document.getElementById('dash-new-txn-btn');
   if(dashBtn&&!document.getElementById('mm-mic-dash'))dashBtn.parentNode.insertBefore(micBtn90('mm-mic-dash'),dashBtn.nextSibling);
@@ -13331,7 +13356,7 @@ function render90(){
   var planEl=panel90('mm-plan90','view-budgets',
     '<h3>🗓️ '+T('خطة الشهر','Monthly plan')+'</h3>'
     +'<div class="f16-grid"><label>'+T('دخلك الشهري الثابت','Your fixed monthly income')
-    +'<input id="mm-plan-income" type="number" min="0" step="any" inputmode="decimal" value="'+(plan.income||'')+'" placeholder="'+T('اكتب دخلك الشهري الثابت','Enter your fixed monthly income')+'"></label>'
+    +'<input id="mm-plan-income" type="text" inputmode="decimal" autocomplete="off" dir="ltr" value="'+(incomeDraft90!=null?esc90(incomeDraft90):(plan.income||''))+'" placeholder="'+T('اكتب دخلك الشهري الثابت','Enter your fixed monthly income')+'"></label>'
     +'<button class="btn sm" id="mm-plan-income-save">'+T('حفظ الدخل','Save income')+'</button></div>'
     +(plan.incomeSource!=='saved'&&plan.income>0?'<p style="color:var(--text-muted);font-size:12.5px">'+T('مقترح من مرتبك المسجل — عدّله واحفظه لو مش مظبوط.','Suggested from your recorded salary — edit and save if it is not right.')+'</p>':'')
     +(plan.income<=0?'<p style="color:var(--negative);font-weight:700">'+T('اكتب دخلك الشهري الثابت فوق واحفظه عشان الخطة تتحسب.','Enter your fixed monthly income above and save it so the plan can be calculated.')+'</p>':'')
@@ -13343,15 +13368,7 @@ function render90(){
     +'<p style="color:var(--text-muted);font-size:12.5px">'+T('الحدود متقسمة بنسب بنودك وميزانياتك، ومجموعها ما يعديش المتاح للبنود أبدًا.','Limits are split by your category proportions and their total never exceeds the amount available.')+'</p>'
     +planRows
     +'<div class="f16-row"><button class="btn sm" id="mm-plan-apply">'+T('اعتمد الحدود دي كميزانيات','Apply these limits as budgets')+'</button></div>',true);
-  if(planEl){var isv=planEl.querySelector('#mm-plan-income-save');
-    if(isv)isv.addEventListener('click',function(){
-      var v=Math.abs(Number(planEl.querySelector('#mm-plan-income').value)||0);
-      if(!v){if(typeof toast==='function')toast(T('اكتب دخلك الشهري الثابت','Enter your fixed monthly income'));return;}
-      DB.settings=DB.settings||{};DB.settings.planMonthlyIncome=v;
-      if(typeof saveDB==='function')saveDB();
-      if(typeof toast==='function')toast(T('اتحفظ دخلك الشهري الثابت','Fixed monthly income saved'));
-      if(typeof renderAll==='function')renderAll();
-    });
+  if(planEl){bindIncome90(planEl,'mm-plan-income','mm-plan-income-save');
     var ap=planEl.querySelector('#mm-plan-apply');
     if(ap)ap.addEventListener('click',function(){
       DB.budgets=DB.budgets||[];
@@ -13364,6 +13381,14 @@ function render90(){
       if(typeof toast==='function')toast(T('اتعتمدت حدود الخطة','Plan limits applied'));
       if(typeof renderAll==='function')renderAll();
     });}
+  /* fix-v95: same fixed-income field on Commitments, where users look for it */
+  var incEl=panel90('mm-income95','view-commitments',
+    '<h3>💼 '+T('دخلك الشهري الثابت','Your fixed monthly income')+'</h3>'
+    +'<p style="color:var(--text-muted);font-size:12.5px">'+T('خطة الشهر في الميزانيات بتتحسب على الرقم ده. اكتبه واحفظه، وتقدر تعدّله أي وقت.','The monthly plan in Budgets is calculated from this amount. Enter and save it; you can change it any time.')+'</p>'
+    +'<div class="f16-grid"><label>'+T('دخلك الشهري الثابت','Your fixed monthly income')
+    +'<input id="mm-plan-income-c" type="text" inputmode="decimal" autocomplete="off" dir="ltr" value="'+(incomeDraft90!=null?esc90(incomeDraft90):(plan.income||''))+'" placeholder="'+T('اكتب دخلك الشهري الثابت','Enter your fixed monthly income')+'"></label>'
+    +'<button class="btn sm" id="mm-plan-income-save-c">'+T('حفظ الدخل','Save income')+'</button></div>',true);
+  bindIncome90(incEl,'mm-plan-income-c','mm-plan-income-save-c');
   /* subscriptions calendar in commitments */
   var mk=monthKey90(calOffset90), occ=subOccurrences90(mk);
   var total=occ.reduce(function(s,o){return s+o.amount;},0);
@@ -13415,7 +13440,12 @@ if(typeof document!=='undefined'){
     var _orig90=renderAll;
     renderAll=function(){_orig90();try{render90();}catch(e){console.error('MM v90',e);}};
   }
-  document.addEventListener('click',function(){setTimeout(render90,120);});
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t&&t.closest&&(t.closest('input,textarea,select')||
+       (t.closest('label')&&t.closest('label').querySelector('input,textarea,select'))))return;
+    setTimeout(render90,120);
+  });
   setTimeout(render90,400);
 }
 if(typeof window!=='undefined')window.MM90={parseVoice:parseVoice90,plan:plan90,insights:insights90,subOccurrences:subOccurrences90};
@@ -13796,6 +13826,20 @@ try{
     GUIDE_CONTENT.overview.en['guide-ov-rest']+=gEn94;
     var host94=document.getElementById('guide-ov-rest');
     if(host94&&host94.innerHTML.indexOf('fix-v94')<0)host94.innerHTML+=((typeof LANG!=='undefined'&&LANG==='en')?gEn94:gAr94);
+  }
+}catch(e){}
+</script>
+
+<script>
+/* fix-v95 guide note */
+try{
+  if(typeof GUIDE_CONTENT!=='undefined'&&GUIDE_CONTENT.overview.ar['guide-ov-rest'].indexOf('fix-v95')<0){
+    var gAr95='<p class="g-p"><!--fix-v95-->خانة <strong>دخلك الشهري الثابت</strong> موجودة في كارت خطة الشهر في الميزانيات وكمان في أول صفحة الالتزامات: دوس عليها واكتب الرقم عادي (أرقام عربية أو إنجليزية) وبعدين «حفظ الدخل»، والخطة هتتحسب عليه فورًا.</p>';
+    var gEn95='<p class="g-p"><!--fix-v95-->The <strong>fixed monthly income</strong> field is in the Monthly plan card in Budgets and also at the top of Commitments: tap it, type the amount (Arabic or English digits), then tap Save income and the plan recalculates immediately.</p>';
+    GUIDE_CONTENT.overview.ar['guide-ov-rest']+=gAr95;
+    GUIDE_CONTENT.overview.en['guide-ov-rest']+=gEn95;
+    var host95=document.getElementById('guide-ov-rest');
+    if(host95&&host95.innerHTML.indexOf('fix-v95')<0)host95.innerHTML+=((typeof LANG!=='undefined'&&LANG==='en')?gEn95:gAr95);
   }
 }catch(e){}
 </script>
