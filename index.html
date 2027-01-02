@@ -82,6 +82,15 @@
   button{font-family:inherit;cursor:pointer;}
   input,select,textarea{font-family:inherit;font-size:14px;}
 
+  /* fix-v93: unify all inputs with theme (white inputs in dark mode) */
+  :root{color-scheme:dark;} body.light{color-scheme:light;}
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),
+  select,textarea{background:var(--surface-2);border:1px solid var(--border);
+    color:var(--text);border-radius:10px;padding:10px 12px;box-sizing:border-box;}
+  input::placeholder,textarea::placeholder{color:var(--text-faint);opacity:1;}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);}
+  .f16-grid input,.f16-grid select,.f16-grid textarea{width:100%;min-height:44px;margin-top:4px;}
+
   .num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;}
 
   /* ---------- Layout ---------- */
@@ -10982,7 +10991,7 @@ function showLock(){
    (bioEnabled?'<div class="f16-row" style="justify-content:center;margin-top:6px"><button type="button" class="btn" id="f16-bio2" onclick="window.__mmLockBio&&window.__mmLockBio()">👆 '+T('الفتح بالبصمة','Unlock with fingerprint')+'</button></div>':'')+
    '</div>'+
    '<p id="f16-lock-msg" aria-live="polite"></p>'+
-   '<p style="font-size:11px;opacity:.55">v92</p></div>';
+   '<p style="font-size:11px;opacity:.55">v93</p></div>';
   document.body.appendChild(el);
   var pin='',bioInFlight=false,bioAbort=null,bioWatchdog=null;
   function msgEl(){return document.getElementById('f16-lock-msg');}
@@ -12005,8 +12014,9 @@ setTimeout(renderTrialBanner,600);
     var free=balance-bills;
     var cap=budgetLeft>0?Math.min(free,budgetLeft):free;
     var perDay=cap/cyc.daysLeft;
-    return {balance:balance,bills:bills,budgetLeft:budgetLeft,free:free,
-      perDay:perDay,safeToday:Math.max(0,perDay),cycle:cyc};
+    return {balance:balance,bills:bills,budgetLeft:budgetLeft,free:free,cap:cap,
+      perDay:perDay,safeToday:Math.max(0,perDay),cycle:cyc,
+      cappedBy:(free<=0?'bills':(budgetLeft>0&&budgetLeft<free?'budgets':'balance'))};
   }
 
   /* --- 1) SMS parser --- */
@@ -12133,8 +12143,16 @@ setTimeout(renderTrialBanner,600);
     var st=safeToday();
     var dash=panel('mm-safe-today','view-dashboard',
       '<h3>🛟 '+tt('تصرف كام النهاردة؟','Safe to spend today')+'</h3>'
-      +'<div class="f16-row"><span style="font-size:1.4em;font-weight:800">EGP '+fmtMoney(st.safeToday)+'</span>'
+      +'<div class="f16-row"><button type="button" id="mm-safe-num" title="'+tt('دوس للتفاصيل','Tap for details')+'" style="background:none;border:none;color:var(--text);font:inherit;font-size:1.4em;font-weight:800;cursor:pointer;padding:0">EGP '+fmtMoney(st.safeToday)+' ⓘ</button>'
       +'<span>'+tt('من غير ما تزنق نفسك لآخر الدورة','without squeezing yourself before cycle end')+'</span></div>'
+      +(st.safeToday<=0?'<p style="color:var(--negative);font-weight:700">'+tt('صفر لأن التزامات الدورة (EGP '+fmtMoney(st.bills)+') أكبر من اللي معاك (EGP '+fmtMoney(st.balance)+')، فمفيش مبلغ آمن تصرفه النهاردة.','Zero because this cycle bills (EGP '+fmtMoney(st.bills)+') exceed your balance (EGP '+fmtMoney(st.balance)+'), so nothing is safe to spend today.')+'</p>':'')
+      +'<div id="mm-safe-details" hidden style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:8px 0">'
+      +'<div class="f16-row"><span>'+tt('معاك (كل الحسابات)','Balance (all accounts)')+'</span><b>EGP '+fmtMoney(st.balance)+'</b></div>'
+      +'<div class="f16-row"><span>'+tt('− التزامات الدورة لآخرها','− Cycle bills to cycle end')+'</span><b>EGP '+fmtMoney(st.bills)+'</b></div>'
+      +'<div class="f16-row"><span>'+tt('= الحر بعد الالتزامات',' = Free after bills')+'</span><b>EGP '+fmtMoney(st.free)+'</b></div>'
+      +(st.budgetLeft>0?'<div class="f16-row"><span>'+tt('متبقي الميزانيات (سقف إضافي)','Budget left (extra cap)')+'</span><b>EGP '+fmtMoney(st.budgetLeft)+'</b></div>':'')
+      +'<div class="f16-row"><span>'+tt('÷ الأيام اللي فاضلة في الدورة','÷ Days left in cycle')+'</span><b>'+st.cycle.daysLeft+'</b></div>'
+      +'<div class="f16-row"><span>'+tt('= الآمن النهاردة (ما ينزلش تحت صفر)',' = Safe today (floored at zero)')+'</span><b>EGP '+fmtMoney(st.safeToday)+'</b></div></div>'
       +'<div class="f16-row"><span>'+tt('معاك','Balance')+' EGP '+fmtMoney(st.balance)
       +' · '+tt('التزامات الدورة','Cycle bills')+' EGP '+fmtMoney(st.bills)
       +(st.budgetLeft>0?' · '+tt('متبقي ميزانيات','Budget left')+' EGP '+fmtMoney(st.budgetLeft):'')
@@ -12143,7 +12161,9 @@ setTimeout(renderTrialBanner,600);
       +'<div class="f16-grid"><label>'+tt('الشهر يبدأ يوم القبض (1-28)','Month starts on payday (1-28)')
       +'<input id="mm-cycle-day" type="number" min="1" max="28" value="'+cycleStartDay()+'"></label>'
       +'<button class="btn sm" id="mm-cycle-save">'+tt('حفظ يوم القبض','Save payday')+'</button></div>');
-    if(dash){ var b=dash.querySelector('#mm-cycle-save');
+    if(dash){ var sn=dash.querySelector('#mm-safe-num'), sd=dash.querySelector('#mm-safe-details');
+      if(sn&&sd)sn.addEventListener('click',function(){sd.hidden=!sd.hidden;});
+      var b=dash.querySelector('#mm-cycle-save');
       if(b)b.addEventListener('click',function(){
         var v=parseInt(dash.querySelector('#mm-cycle-day').value,10);
         if(!(v>=1&&v<=28)){ if(typeof toast==='function')toast(tt('اكتب يوم من 1 لـ28','Enter a day 1-28')); return; }
@@ -13213,14 +13233,19 @@ function plan90(){
   var cats=(DB.categories||[]).filter(function(c){return c.type==='expense'&&!c.parentId;});
   var weights=cats.map(function(c){return budgetMap[c.id]||hist[c.id]||spent[c.id]||0;});
   var totalW=weights.reduce(function(a,b){return a+b;},0);
+  var rawLimits=cats.map(function(c,i){return totalW>0?available*weights[i]/totalW:0;});
   var rows=cats.map(function(c,i){
-    var limit=budgetMap[c.id]||(totalW>0?Math.round(available*weights[i]/totalW/10)*10:0);
+    var limit=Math.floor(rawLimits[i]/10)*10;
     var sp=spent[c.id]||0;
     return {categoryId:c.id,name:(typeof categoryLabel==='function')?categoryLabel(c.id):c.name,
       limit:limit,spent:sp,remaining:limit-sp,pct:limit>0?Math.round(sp/limit*100):0};
   }).filter(function(r){return r.limit>0||r.spent>0;}).sort(function(a,b){return b.limit-a.limit;});
+  var allocated=rows.reduce(function(s,r){return s+r.limit;},0);
+  var remainder=Math.floor((available-allocated)/10)*10, ri=0;
+  while(remainder>=10&&rows.length){rows[ri%rows.length].limit+=10;allocated+=10;remainder-=10;ri++;}
+  rows.forEach(function(r){r.remaining=r.limit-r.spent;r.pct=r.limit>0?Math.round(r.spent/r.limit*100):0;});
   return {income:income,commitments:commitments,subscriptions:subs,fixed:fixed,available:available,rows:rows,
-    savings:Math.max(0,available-rows.reduce(function(s,r){return s+r.limit;},0))};
+    allocated:allocated,savings:Math.max(0,available-allocated)};
 }
 function insights90(){
   var cur=catSpend90(monthKey90(0)), prev=catSpend90(monthKey90(-1)), out=[];
@@ -13298,7 +13323,9 @@ function render90(){
     +'<p>'+T('دخلك','Income')+' EGP '+money90(plan.income)+' − '+T('أقساط وجمعيات','installments & groups')+' EGP '+money90(plan.commitments)
     +' − '+T('اشتراكات','subscriptions')+' EGP '+money90(plan.subscriptions)
     +' = '+T('المتاح للبنود','available for categories')+' <b>EGP '+money90(plan.available)+'</b>'
+    +' · '+T('مجموع حدود البنود','category limits total')+' <b>EGP '+money90(plan.allocated||0)+'</b>'
     +(plan.savings>0?' · '+T('تحويش مقترح','suggested saving')+' EGP '+money90(plan.savings):'')+'</p>'
+    +'<p style="color:var(--text-muted);font-size:12.5px">'+T('الحدود متقسمة بنسب بنودك وميزانياتك، ومجموعها ما يعديش المتاح للبنود أبدًا.','Limits are split by your category proportions and their total never exceeds the amount available.')+'</p>'
     +planRows
     +'<div class="f16-row"><button class="btn sm" id="mm-plan-apply">'+T('اعتمد الحدود دي كميزانيات','Apply these limits as budgets')+'</button></div>',true);
   if(planEl){var ap=planEl.querySelector('#mm-plan-apply');
@@ -13719,6 +13746,20 @@ window.addEventListener('pagehide',exit);
 window.__mmAnalytics={track:track,flush:flush,dims:DIMS};
 })();
 
+</script>
+
+<script>
+/* fix-v93 guide note */
+try{
+  if(typeof GUIDE_CONTENT!=='undefined'&&GUIDE_CONTENT.overview.ar['guide-ov-rest'].indexOf('fix-v93')<0){
+    var gAr93='<p class="g-p"><!--fix-v93-->في <strong>خطة الشهر</strong> حدود البنود متقسمة بنسب بنودك وميزانياتك، ومجموعها ما يعديش «المتاح للبنود» أبدًا، والمجموع باين فوق الخطة. ورقم <strong>تصرف كام النهاردة؟</strong> دوس عليه يفتح تفصيله: معاك ناقص التزامات الدورة، وسقف متبقي الميزانيات، على الأيام اللي فاضلة — ولو الالتزامات أكبر من اللي معاك هيبقى صفر وهيتقالك السبب.</p>';
+    var gEn93='<p class="g-p"><!--fix-v93-->In the <strong>Monthly plan</strong>, category limits are split by your category proportions and their total never exceeds the amount available for categories; the total is shown above the plan. Tap the <strong>Safe to spend today</strong> number for its breakdown: balance minus cycle bills, capped by budget left, divided by days left — and if bills exceed your balance it shows zero with the reason.</p>';
+    GUIDE_CONTENT.overview.ar['guide-ov-rest']+=gAr93;
+    GUIDE_CONTENT.overview.en['guide-ov-rest']+=gEn93;
+    var host93=document.getElementById('guide-ov-rest');
+    if(host93&&host93.innerHTML.indexOf('fix-v93')<0)host93.innerHTML+=((typeof LANG!=='undefined'&&LANG==='en')?gEn93:gAr93);
+  }
+}catch(e){}
 </script>
 </body>
 </html>
