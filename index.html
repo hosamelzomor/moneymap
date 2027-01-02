@@ -10898,7 +10898,7 @@ function showLock(){
    (bioEnabled?'<div class="f16-row" style="justify-content:center;margin-top:6px"><button type="button" class="btn" id="f16-bio2" onclick="window.__mmLockBio&&window.__mmLockBio()">👆 '+T('الفتح بالبصمة','Unlock with fingerprint')+'</button></div>':'')+
    '</div>'+
    '<p id="f16-lock-msg" aria-live="polite"></p>'+
-   '<p style="font-size:11px;opacity:.55">v90</p></div>';
+   '<p style="font-size:11px;opacity:.55">v91</p></div>';
   document.body.appendChild(el);
   var pin='',bioInFlight=false,bioAbort=null,bioWatchdog=null;
   function msgEl(){return document.getElementById('f16-lock-msg');}
@@ -13208,6 +13208,246 @@ if(typeof document!=='undefined'){
   setTimeout(render90,400);
 }
 if(typeof window!=='undefined')window.MM90={parseVoice:parseVoice90,plan:plan90,insights:insights90,subOccurrences:subOccurrences90};
+})();
+
+</script>
+<script>
+/* card-details-v91: tap ليا بره / عليا / صافي الثروة for breakdown */
+(function(){
+'use strict';
+function T(ar,en){return (typeof tt==='function')?tt(ar,en):ar;}
+function esc91(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function m91(v){return (typeof fmtMoney==='function')?fmtMoney(v):Number(v||0).toFixed(2);}
+function egp91(v,cur){return (typeof toEGP==='function')?toEGP(Number(v)||0,cur||'EGP'):(Number(v)||0);}
+function breakdown91(kind){
+  var rows=[];
+  function add(label,amount){if(Math.abs(amount)>0.004)rows.push({label:label,amount:amount});}
+  if(kind==='owed'){
+    (DB.accounts||[]).filter(function(a){return !a.excludeFromNetWorth&&accountGroup(a)==='owed';})
+      .forEach(function(a){add(a.name+' ('+T('حساب شخص','person account')+')',egp91(accountBalance(a),a.currency));});
+    (DB.debts||[]).filter(function(d){return !d.settled&&d.direction!=='by_me';})
+      .forEach(function(d){add((d.person||'')+' ('+T('ليا عنده','owed to me')+')',egp91(d.amount,d.currency));});
+    (DB.commitments||[]).filter(function(c){return c.type==='rotating_saving'&&!c.payoutReceived;})
+      .forEach(function(c){var paid=(typeof commitmentPaidEGP==='function')?commitmentPaidEGP(c):0;
+        add((c.name||'')+' ('+T('جمعية دفعتها ولسه ما قبضتش','gam3eya paid, payout pending')+')',
+          Math.min(paid,Number(c.totalAmount)||paid));});
+  }else if(kind==='owe'){
+    (DB.accounts||[]).filter(function(a){return !a.excludeFromNetWorth&&accountGroup(a)==='owe';})
+      .forEach(function(a){add(a.name+' ('+T('حساب بالسالب','negative account')+')',Math.abs(egp91(accountBalance(a),a.currency)));});
+    (DB.debts||[]).filter(function(d){return !d.settled&&d.direction==='by_me';})
+      .forEach(function(d){add((d.person||'')+' ('+T('عليا ليه','I owe')+')',egp91(d.amount,d.currency));});
+    (DB.liabilities||[]).forEach(function(l){add((l.name||'')+' ('+T('التزام','liability')+')',egp91(l.value,l.currency));});
+    (DB.commitments||[]).filter(function(c){return c.status!=='completed';}).forEach(function(c){
+      var rem=(typeof commitmentRemainingEGP==='function')?commitmentRemainingEGP(c):0;
+      add((c.name||'')+' ('+(c.type==='rotating_saving'?T('جمعية متبقي','gam3eya remaining'):T('قسط متبقي','installment remaining'))+')',rem);
+    });
+  }else{
+    (DB.accounts||[]).filter(function(a){return !a.excludeFromNetWorth&&accountGroup(a)==='mine';})
+      .forEach(function(a){add(a.name+' ('+T('متاح','available')+')',egp91(accountBalance(a),a.currency));});
+    add(T('ليا بره','Owed to me'),(typeof owedToMeEGP==='function')?owedToMeEGP():0);
+    add(T('عليا','I owe'),-((typeof iOweEGP==='function')?iOweEGP():0));
+  }
+  var total=rows.reduce(function(s,r){return s+r.amount;},0);
+  return {rows:rows,total:total};
+}
+function openDetails91(kind){
+  var titles={owed:T('ليا بره — التفاصيل','Owed to me — details'),
+    owe:T('عليا — التفاصيل','I owe — details'),
+    net:T('صافي الثروة — التفاصيل','Net worth — details')};
+  var data=breakdown91(kind);
+  var old=document.getElementById('mm-card-details91'); if(old)old.remove();
+  var ov=document.createElement('div'); ov.id='mm-card-details91';
+  ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:flex;align-items:flex-end;justify-content:center';
+  var rows=data.rows.map(function(r){
+    return '<div style="display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)">'
+      +'<span>'+esc91(r.label)+'</span><b style="white-space:nowrap;color:'+(r.amount<0?'var(--negative)':'var(--positive)')+'">'
+      +(r.amount<0?'−':'+')+' EGP '+m91(Math.abs(r.amount))+'</b></div>';
+  }).join('')||'<p>'+T('مفيش بنود هنا.','Nothing here.')+'</p>';
+  ov.innerHTML='<div role="dialog" aria-modal="true" style="background:var(--surface);color:var(--text);width:min(560px,100%);max-height:82vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px">'
+    +'<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">'+esc91(titles[kind])+'</h3>'
+    +'<button class="btn ghost sm" id="mm-details-close91">✕</button></div>'
+    +rows
+    +'<div style="display:flex;justify-content:space-between;padding:12px 0 2px;font-size:17px"><b>'+T('الإجمالي','Total')+'</b>'
+    +'<b style="color:'+(data.total<0?'var(--negative)':'var(--positive)')+'">'+(data.total<0?'−':'+')+' EGP '+m91(Math.abs(data.total))+'</b></div></div>';
+  document.body.appendChild(ov);
+  ov.addEventListener('click',function(e){if(e.target===ov||e.target.id==='mm-details-close91')ov.remove();});
+}
+
+function monthTx91(type){
+  var mk=new Date().toISOString().slice(0,7), byCat={};
+  (DB.transactions||[]).forEach(function(t){
+    if(t.deletedAt||t.type!==type||String(t.date||'').slice(0,7)!==mk)return;
+    if(t.categoryId==='cat_adjustment'||t.categoryId==='cat_adjustment_inc')return;
+    byCat[t.categoryId]=(byCat[t.categoryId]||0)+egp91(Math.abs(Number(t.amount)||0),t.currency);
+  });
+  return Object.keys(byCat).map(function(id){
+    return {label:(typeof categoryLabel==='function')?categoryLabel(id):id,amount:byCat[id]};
+  }).sort(function(a,b){return b.amount-a.amount;});
+}
+function breakdownKind91(kind){
+  if(kind==='owed'||kind==='owe'||kind==='net')return breakdown91(kind);
+  var rows=[]; function add(l,a){if(Math.abs(a)>0.004)rows.push({label:l,amount:a});}
+  if(kind==='available'){
+    (DB.accounts||[]).filter(function(a){return !a.excludeFromNetWorth&&accountGroup(a)==='mine';})
+      .forEach(function(a){add(a.name,egp91(accountBalance(a),a.currency));});
+  }else if(kind==='income'||kind==='expense'){
+    rows=monthTx91(kind);
+  }else if(kind==='savings'){
+    var inc=monthTx91('income').reduce(function(s,r){return s+r.amount;},0);
+    var exp=monthTx91('expense').reduce(function(s,r){return s+r.amount;},0);
+    add(T('دخل الشهر','Month income'),inc); add(T('مصاريف الشهر','Month expenses'),-exp);
+    rows.push({label:T('نسبة الادخار = الصافي ÷ الدخل','Savings rate = net / income'),amount:0,note:inc>0?Math.round((inc-exp)/inc*100)+'%':'—'});
+  }else if(kind==='forecast'&&window.MM16&&MM16.forecast){
+    var f=MM16.forecast();
+    add(T('رصيدك الحالي (المتاح)','Current balance'),f.balance);
+    add(T('متكرر جاي لآخر الشهر','Upcoming recurring'),f.recurringNet);
+    add(T('أقساط مستحقة الشهر ده','Commitments due'),-f.commitments);
+    add(T('صرف متوقع (متوسط يومي × أيام فاضلة)','Expected spend (daily avg x days left)'),-f.avgDaily*f.remainingDays);
+  }else if(kind==='required'&&window.MM16&&MM16.requiredIncome){
+    var r=MM16.requiredIncome();
+    if(r.ready){
+      add(T('متوسط مصاريفك الفعلي','Average actual expenses'),r.avgExpenses);
+      add(T('التزامات ثابتة شهرية','Fixed monthly commitments'),r.commitmentsMonthly);
+      rows.push({label:T('دخل البقاء (أساسيات + التزامات)','Survival income'),amount:0,note:'EGP '+m91(r.survival)});
+      rows.push({label:T('دخل مريح (+ ادخار ٢٠٪)','Comfortable income (+20% saving)'),amount:0,note:'EGP '+m91(r.comfort)});
+      rows.push({label:T('دخلك الفعلي المتوسط','Your average income'),amount:0,note:'EGP '+m91(r.actualIncome)+' ('+Math.round(r.coverage)+'%)'});
+    }else rows.push({label:T('محتاج ٣ شهور مسجلة، عندك','Needs 3 recorded months, you have')+' '+r.monthsRecorded,amount:0,note:''});
+  }else if(kind==='wealth-net'||kind==='wealth-balances'||kind==='wealth-assets'||kind==='wealth-gold'||kind==='wealth-silver'||kind==='wealth-diamonds'||kind==='wealth-liabilities'){
+    if(kind==='wealth-balances'||kind==='wealth-net')
+      (DB.accounts||[]).filter(function(a){return !a.excludeFromNetWorth;})
+        .forEach(function(a){add(a.name+' ('+T('حساب','account')+')',egp91(accountBalance(a),a.currency));});
+    if(kind==='wealth-assets'||kind==='wealth-net'){
+      (DB.assets||[]).forEach(function(a){add((a.name||'')+' ('+T('أصل','asset')+')',egp91(a.value,a.currency));});
+      (DB.vehicles||[]).forEach(function(v){add((v.name||v.model||T('عربية','Vehicle'))+' ('+T('قيمة سوقية','market value')+')',Number(v.currentValue)||0);});
+    }
+    if(kind==='wealth-gold'||kind==='wealth-net')
+      (DB.gold||[]).forEach(function(g){add((g.name||T('دهب','Gold'))+' '+(g.weight||'')+'g '+(g.karat||'')+'k',(typeof goldItemValueEGP==='function')?goldItemValueEGP(g):0);});
+    if(kind==='wealth-silver'||kind==='wealth-net')
+      (DB.silver||[]).forEach(function(g){add((g.name||T('فضة','Silver'))+' '+(g.weight||'')+'g',(typeof silverItemValueEGP==='function')?silverItemValueEGP(g):0);});
+    if(kind==='wealth-diamonds'||kind==='wealth-net')
+      (DB.diamonds||[]).forEach(function(g){add(g.name||T('ألماس','Diamond'),(typeof diamondItemValueEGP==='function')?diamondItemValueEGP(g):0);});
+    if(kind==='wealth-liabilities'||kind==='wealth-net'){
+      var sign=kind==='wealth-net'?-1:1;
+      (DB.liabilities||[]).forEach(function(l){add((l.name||'')+' ('+T('التزام','liability')+')',sign*egp91(l.value,l.currency));});
+      (DB.commitments||[]).filter(function(c){return c.status!=='completed';}).forEach(function(c){
+        add((c.name||'')+' ('+T('متبقي','remaining')+')',sign*((typeof commitmentRemainingEGP==='function')?commitmentRemainingEGP(c):0));});
+      (DB.debts||[]).filter(function(d){return !d.settled;}).forEach(function(d){
+        add((d.person||'')+' ('+(d.direction==='by_me'?T('عليا ليه','I owe'):T('ليا عنده','owed to me'))+')',
+          (d.direction==='by_me'?sign:-sign)*egp91(d.amount,d.currency));});
+    }
+  }else if(kind.indexOf('account:')===0){
+    var acc=(DB.accounts||[]).find(function(a){return a.id===kind.slice(8);});
+    if(acc){
+      add(T('رصيد افتتاحي','Opening balance'),egp91(acc.openingBalance||0,acc.currency));
+      var inc2=0,exp2=0;
+      (DB.transactions||[]).forEach(function(t){if(t.deletedAt||t.accountId!==acc.id)return;
+        var v=egp91(Math.abs(Number(t.amount)||0),t.currency);
+        if(t.type==='income'||t.type==='transfer_in')inc2+=v;
+        else if(t.type==='expense'||t.type==='transfer_out')exp2+=v;});
+      add(T('كل الدخل والتحويلات الداخلة','All income & transfers in'),inc2);
+      add(T('كل المصاريف والتحويلات الخارجة','All expenses & transfers out'),-exp2);
+    }
+  }else if(kind.indexOf('commitment:')===0){
+    var c=(DB.commitments||[]).find(function(x){return x.id===kind.slice(11);});
+    if(c){
+      add(T('إجمالي الالتزام','Commitment total'),(typeof commitmentTotalEGP==='function')?commitmentTotalEGP(c):0);
+      add(T('المدفوع لحد دلوقتي','Paid so far'),-((typeof commitmentPaidEGP==='function')?commitmentPaidEGP(c):0));
+      ((typeof commitmentPayments==='function')?commitmentPayments(c.id):[]).slice(-12).forEach(function(p){
+        rows.push({label:T('دفعة','Payment')+' '+(p.date||''),amount:0,note:'EGP '+m91(p.amount)});});
+    }
+  }else if(kind.indexOf('category:')===0){
+    var cid=kind.slice(9), mk2=new Date().toISOString().slice(0,7);
+    (DB.transactions||[]).filter(function(t){return !t.deletedAt&&t.categoryId===cid&&String(t.date||'').slice(0,7)===mk2;})
+      .slice(-30).forEach(function(t){add((t.date||'')+' '+(t.note||''),(t.type==='income'?1:-1)*egp91(Math.abs(Number(t.amount)||0),t.currency));});
+  }
+  return {rows:rows,total:rows.reduce(function(s,r){return s+r.amount;},0)};
+}
+var TITLES91={available:'المتاح فعلًا — التفاصيل',income:'دخل الشهر — التفاصيل',expense:'مصاريف الشهر — التفاصيل',
+ savings:'نسبة الادخار — التفاصيل',forecast:'توقع نهاية الشهر — التفاصيل',required:'الدخل المطلوب — التفاصيل',
+ 'wealth-net':'صافي الثروة — التفاصيل','wealth-balances':'أرصدة الحسابات — التفاصيل','wealth-assets':'الأصول — التفاصيل',
+ 'wealth-gold':'الدهب — التفاصيل','wealth-silver':'الفضة — التفاصيل','wealth-diamonds':'الألماس — التفاصيل',
+ 'wealth-liabilities':'الالتزامات — التفاصيل'};
+function openKind91(kind){
+  if(kind==='owed'||kind==='owe'||kind==='net'){openDetails91(kind);return;}
+  var data=breakdownKind91(kind);
+  var old=document.getElementById('mm-card-details91'); if(old)old.remove();
+  var ov=document.createElement('div'); ov.id='mm-card-details91';
+  ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:flex;align-items:flex-end;justify-content:center';
+  var rows=data.rows.map(function(r){
+    var val=r.note!=null?esc91(r.note):((r.amount<0?'−':'+')+' EGP '+m91(Math.abs(r.amount)));
+    return '<div style="display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)">'
+      +'<span>'+esc91(r.label)+'</span><b style="white-space:nowrap;color:'+(r.amount<0?'var(--negative)':'var(--positive)')+'">'+val+'</b></div>';
+  }).join('')||'<p>'+T('مفيش بنود هنا.','Nothing here.')+'</p>';
+  ov.innerHTML='<div role="dialog" aria-modal="true" style="background:var(--surface);color:var(--text);width:min(560px,100%);max-height:82vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px">'
+    +'<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">'+esc91(TITLES91[kind]||T('التفاصيل','Details'))+'</h3>'
+    +'<button class="btn ghost sm" id="mm-details-close91">✕</button></div>'+rows
+    +'<div style="display:flex;justify-content:space-between;padding:12px 0 2px;font-size:17px"><b>'+T('الإجمالي','Total')+'</b>'
+    +'<b style="color:'+(data.total<0?'var(--negative)':'var(--positive)')+'">'+(data.total<0?'−':'+')+' EGP '+m91(Math.abs(data.total))+'</b></div></div>';
+  document.body.appendChild(ov);
+  ov.addEventListener('click',function(e){if(e.target===ov||e.target.id==='mm-details-close91')ov.remove();});
+}
+function tagCards91(){
+  document.querySelectorAll('.dash-strip .card').forEach(function(card,i){
+    card.style.cursor='pointer';
+    card.setAttribute('data-mm-detail91',['owed','owe','net'][i]||'');
+    card.title=T('دوس للتفاصيل','Tap for details');
+  });
+  var hero=document.querySelector('#view-dashboard .dash-hero .big');
+  if(hero){hero.style.cursor='pointer';hero.setAttribute('data-mm-detail91','available');}
+  var fc=document.getElementById('f16-forecast-line');
+  if(fc){fc.style.cursor='pointer';fc.setAttribute('data-mm-detail91','forecast');}
+  document.querySelectorAll('#dash-month-cards .mstat').forEach(function(el,i){
+    el.style.cursor='pointer';
+    if(i===2)el.setAttribute('data-mm-detail91','savings');
+    /* income/expense keep their existing month-detail modal */
+  });
+  var req=document.getElementById('dash-required-income');
+  if(req){req.style.cursor='pointer';req.setAttribute('data-mm-detail91','required');}
+  document.querySelectorAll('#wealth-cards .card').forEach(function(card,i){
+    card.style.cursor='pointer';
+    card.setAttribute('data-mm-detail91',['wealth-net','wealth-balances','wealth-assets','wealth-gold','wealth-silver','wealth-diamonds','wealth-liabilities'][i]||'wealth-net');
+  });
+  document.querySelectorAll('#rep-summary-strip > *').forEach(function(el,i){
+    el.style.cursor='pointer';
+    el.setAttribute('data-mm-detail91',['income','expense','savings'][i]||'income');
+  });
+
+  document.querySelectorAll('#commitments-grid .card').forEach(function(el,i){
+    var c=(DB.commitments||[])[i]; if(!c)return;
+    el.style.cursor='pointer'; el.setAttribute('data-mm-detail91','commitment:'+c.id);
+  });
+  document.querySelectorAll('#accounts-body tr, #dash-accounts-body tr').forEach(function(tr){
+    var txt=tr.textContent||'';
+    var acc=(DB.accounts||[]).find(function(a){return txt.indexOf(a.name)>=0;});
+    if(acc){tr.style.cursor='pointer';tr.setAttribute('data-mm-detail91','account:'+acc.id);}
+  });
+  document.querySelectorAll('#budgets-grid .card, #budgets-summary-strip .card').forEach(function(el){
+    el.style.cursor='pointer';
+    if(!el.getAttribute('data-mm-detail91'))el.setAttribute('data-mm-detail91','expense');
+  });
+}
+if(typeof document!=='undefined'){
+  document.addEventListener('click',function(e){
+    var card=e.target.closest&&e.target.closest('[data-mm-detail91]');
+    if(card&&card.dataset.mmDetail91){
+      if(e.target.closest('button,a,input,select,details summary')&&card.dataset.mmDetail91!=='forecast')return;
+      openKind91(card.dataset.mmDetail91);
+    }
+    setTimeout(tagCards91,80);
+  });
+  try{
+    if(typeof GUIDE_CONTENT!=='undefined'&&GUIDE_CONTENT.overview.ar['guide-ov-rest'].indexOf('card-details-v91')<0){
+      var gAr='<p class="g-p"><!--card-details-v91-->دوس على كارت <strong>ليا بره</strong> أو <strong>عليا</strong> أو <strong>صافي الثروة</strong> في الداشبورد وهيفتح تفصيل كل بند وحساب بالمبلغ، والإجمالي تحت بيجمعهم.</p>';
+      var gEn='<p class="g-p"><!--card-details-v91-->Tap the <strong>Owed to me</strong>, <strong>I owe</strong> or <strong>Net worth</strong> card on the dashboard to see every component and account with its amount, summed to the total below.</p>';
+      GUIDE_CONTENT.overview.ar['guide-ov-rest']+=gAr;
+      GUIDE_CONTENT.overview.en['guide-ov-rest']+=gEn;
+      var host=document.getElementById('guide-ov-rest');
+      if(host&&host.innerHTML.indexOf('card-details-v91')<0)host.innerHTML+=((typeof LANG!=='undefined'&&LANG==='en')?gEn:gAr);
+    }
+  }catch(e){}
+  setTimeout(tagCards91,450); setInterval(tagCards91,1500);
+}
+if(typeof window!=='undefined')window.MM91={breakdown:breakdown91,breakdownKind:breakdownKind91,open:openKind91};
 })();
 
 </script>
