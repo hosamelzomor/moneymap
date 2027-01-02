@@ -10991,7 +10991,7 @@ function showLock(){
    (bioEnabled?'<div class="f16-row" style="justify-content:center;margin-top:6px"><button type="button" class="btn" id="f16-bio2" onclick="window.__mmLockBio&&window.__mmLockBio()">👆 '+T('الفتح بالبصمة','Unlock with fingerprint')+'</button></div>':'')+
    '</div>'+
    '<p id="f16-lock-msg" aria-live="polite"></p>'+
-   '<p style="font-size:11px;opacity:.55">v93</p></div>';
+   '<p style="font-size:11px;opacity:.55">v94</p></div>';
   document.body.appendChild(el);
   var pin='',bioInFlight=false,bioAbort=null,bioWatchdog=null;
   function msgEl(){return document.getElementById('f16-lock-msg');}
@@ -13216,11 +13216,21 @@ function catSpend90(mk){
     out[t.categoryId]=(out[t.categoryId]||0)+Math.abs(Number(t.amount)||0);
   }); return out;
 }
+function planIncome90(){
+  DB.settings=DB.settings||{};
+  var saved=Number(DB.settings.planMonthlyIncome)||0;
+  if(saved>0)return {amount:saved,source:'saved'};
+  var recs=(DB.recurring||[]).filter(function(r){return !r.paused&&r.type==='income'&&
+    /مرتب|راتب|salary/i.test(String(r.name||''))&&Number(r.amount)>0;});
+  if(recs.length===1){
+    var rec=recs[0];
+    var mo=rec.frequency==='yearly'?12:rec.frequency==='weekly'?0.25:1;
+    return {amount:Math.round((Number(rec.amount)||0)/mo),source:'recurring'};}
+  return {amount:0,source:'none'};
+}
 function plan90(){
   var mk=monthKey90(0);
-  var income=0;
-  (DB.transactions||[]).forEach(function(t){if(!t.deletedAt&&t.type==='income'&&String(t.date||'').slice(0,7)===mk)income+=Math.abs(Number(t.amount)||0);});
-  if(!income){var pm=monthKey90(-1);(DB.transactions||[]).forEach(function(t){if(!t.deletedAt&&t.type==='income'&&String(t.date||'').slice(0,7)===pm)income+=Math.abs(Number(t.amount)||0);});}
+  var incInfo=planIncome90(), income=incInfo.amount;
   var commitments=(DB.commitments||[]).filter(function(c){return c.status!=='completed';})
     .reduce(function(s,c){return s+(Number(c.installmentAmount)||0);},0);
   var subs=(DB.subscriptions||[]).filter(function(s){return !s.paused;})
@@ -13245,7 +13255,7 @@ function plan90(){
   while(remainder>=10&&rows.length){rows[ri%rows.length].limit+=10;allocated+=10;remainder-=10;ri++;}
   rows.forEach(function(r){r.remaining=r.limit-r.spent;r.pct=r.limit>0?Math.round(r.spent/r.limit*100):0;});
   return {income:income,commitments:commitments,subscriptions:subs,fixed:fixed,available:available,rows:rows,
-    allocated:allocated,savings:Math.max(0,available-allocated)};
+    allocated:allocated,incomeSource:incInfo.source,savings:Math.max(0,available-allocated)};
 }
 function insights90(){
   var cur=catSpend90(monthKey90(0)), prev=catSpend90(monthKey90(-1)), out=[];
@@ -13320,7 +13330,12 @@ function render90(){
   }).join('')||'<p>'+T('سجّل دخلك ومصاريفك وهنطلع لك خطة.','Record income and expenses and we will build your plan.')+'</p>';
   var planEl=panel90('mm-plan90','view-budgets',
     '<h3>🗓️ '+T('خطة الشهر','Monthly plan')+'</h3>'
-    +'<p>'+T('دخلك','Income')+' EGP '+money90(plan.income)+' − '+T('أقساط وجمعيات','installments & groups')+' EGP '+money90(plan.commitments)
+    +'<div class="f16-grid"><label>'+T('دخلك الشهري الثابت','Your fixed monthly income')
+    +'<input id="mm-plan-income" type="number" min="0" step="any" inputmode="decimal" value="'+(plan.income||'')+'" placeholder="'+T('اكتب دخلك الشهري الثابت','Enter your fixed monthly income')+'"></label>'
+    +'<button class="btn sm" id="mm-plan-income-save">'+T('حفظ الدخل','Save income')+'</button></div>'
+    +(plan.incomeSource!=='saved'&&plan.income>0?'<p style="color:var(--text-muted);font-size:12.5px">'+T('مقترح من مرتبك المسجل — عدّله واحفظه لو مش مظبوط.','Suggested from your recorded salary — edit and save if it is not right.')+'</p>':'')
+    +(plan.income<=0?'<p style="color:var(--negative);font-weight:700">'+T('اكتب دخلك الشهري الثابت فوق واحفظه عشان الخطة تتحسب.','Enter your fixed monthly income above and save it so the plan can be calculated.')+'</p>':'')
+    +'<p>'+T('دخلك الشهري الثابت','Your fixed monthly income')+' EGP '+money90(plan.income)+' − '+T('أقساط وجمعيات','installments & groups')+' EGP '+money90(plan.commitments)
     +' − '+T('اشتراكات','subscriptions')+' EGP '+money90(plan.subscriptions)
     +' = '+T('المتاح للبنود','available for categories')+' <b>EGP '+money90(plan.available)+'</b>'
     +' · '+T('مجموع حدود البنود','category limits total')+' <b>EGP '+money90(plan.allocated||0)+'</b>'
@@ -13328,7 +13343,16 @@ function render90(){
     +'<p style="color:var(--text-muted);font-size:12.5px">'+T('الحدود متقسمة بنسب بنودك وميزانياتك، ومجموعها ما يعديش المتاح للبنود أبدًا.','Limits are split by your category proportions and their total never exceeds the amount available.')+'</p>'
     +planRows
     +'<div class="f16-row"><button class="btn sm" id="mm-plan-apply">'+T('اعتمد الحدود دي كميزانيات','Apply these limits as budgets')+'</button></div>',true);
-  if(planEl){var ap=planEl.querySelector('#mm-plan-apply');
+  if(planEl){var isv=planEl.querySelector('#mm-plan-income-save');
+    if(isv)isv.addEventListener('click',function(){
+      var v=Math.abs(Number(planEl.querySelector('#mm-plan-income').value)||0);
+      if(!v){if(typeof toast==='function')toast(T('اكتب دخلك الشهري الثابت','Enter your fixed monthly income'));return;}
+      DB.settings=DB.settings||{};DB.settings.planMonthlyIncome=v;
+      if(typeof saveDB==='function')saveDB();
+      if(typeof toast==='function')toast(T('اتحفظ دخلك الشهري الثابت','Fixed monthly income saved'));
+      if(typeof renderAll==='function')renderAll();
+    });
+    var ap=planEl.querySelector('#mm-plan-apply');
     if(ap)ap.addEventListener('click',function(){
       DB.budgets=DB.budgets||[];
       plan.rows.forEach(function(r){if(r.limit<=0)return;
@@ -13758,6 +13782,20 @@ try{
     GUIDE_CONTENT.overview.en['guide-ov-rest']+=gEn93;
     var host93=document.getElementById('guide-ov-rest');
     if(host93&&host93.innerHTML.indexOf('fix-v93')<0)host93.innerHTML+=((typeof LANG!=='undefined'&&LANG==='en')?gEn93:gAr93);
+  }
+}catch(e){}
+</script>
+
+<script>
+/* fix-v94 guide note */
+try{
+  if(typeof GUIDE_CONTENT!=='undefined'&&GUIDE_CONTENT.overview.ar['guide-ov-rest'].indexOf('fix-v94')<0){
+    var gAr94='<p class="g-p"><!--fix-v94-->خطة الشهر بتتحسب على <strong>دخلك الشهري الثابت</strong> اللي بتكتبه وتحفظه في كارت الخطة نفسه، مش على مجموع معاملات الدخل المسجلة. لو عندك مرتب متكرر واحد واضح هيتقترح الرقم عليك وانت تعدّله وتحفظه، وتقدر تغيّره أي وقت.</p>';
+    var gEn94='<p class="g-p"><!--fix-v94-->The monthly plan is calculated from your <strong>fixed monthly income</strong>, which you enter and save in the plan card itself — not from the sum of recorded income transactions. If you have one clear recurring salary, the amount is suggested for you to edit and save, and you can change it any time.</p>';
+    GUIDE_CONTENT.overview.ar['guide-ov-rest']+=gAr94;
+    GUIDE_CONTENT.overview.en['guide-ov-rest']+=gEn94;
+    var host94=document.getElementById('guide-ov-rest');
+    if(host94&&host94.innerHTML.indexOf('fix-v94')<0)host94.innerHTML+=((typeof LANG!=='undefined'&&LANG==='en')?gEn94:gAr94);
   }
 }catch(e){}
 </script>
